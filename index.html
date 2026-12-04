@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nayi Panchayat</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="Nayi Panchayat: Palm Paradise ka digital adda. अपनी पंचायत, अपनी मस्ती!">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: a friendly club invite: playful and warm, never a society notice board.
+   IDEA: the evening chaupal under a big tree, with string lights, a durrie, chai and friends.
+   PICTURE: a night scene of the adda under a banyan, lights twinkling, speech bubbles in Hinglish.
+   COLOUR and TYPE: the brief's palette: navy fields, electric orange actions, warm yellow light, purple support. Baloo 2 + Mukta (Devanagari-ready).
+   LAYOUT: public site of full-width bands; members' area as a 3-column dashboard that becomes a bottom tab bar on phones. */
+:root{color-scheme:light dark;--navy:#17233B;--or:#FF7849;--ye:#FFC857;--pu:#8B7CF6;
+--bg:light-dark(#F7F8FA,#0c1322);--card:light-dark(#fff,#151f37);--ink:light-dark(#17233B,#eef1f8);--mut:light-dark(#5a6680,#9ca8c2);
+--line:light-dark(#e3e7ef,#25304c);--soft:light-dark(#fff1e9,#2a2233);--soft2:light-dark(#f1efff,#211f3d);--sh:0 1px 2px #17233b14,0 8px 24px #17233b12;
+--fd:'Baloo 2',system-ui,sans-serif;--fb:'Mukta',system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 var(--fb);overflow-x:clip}
+h1,h2,h3,h4{font-family:var(--fd);line-height:1.08;margin:0;text-wrap:balance}
+h2{font-size:clamp(28px,4vw,40px)}h3{font-size:22px}h4{font-size:18px}
+p{margin:0}a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--sh)}
+.mut{color:var(--mut)}.sm{font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--or);color:#fff;font:700 16px/1 var(--fd);cursor:pointer;text-decoration:none;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px)}.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,button:focus-visible{outline:3px solid var(--pu);outline-offset:2px}
+.btn.alt{background:var(--ye);color:var(--navy)}.btn.gh{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.btn.q{background:var(--soft2);color:var(--ink)}.btn.s{min-height:38px;padding:0 14px;font-size:15px}
+.btn.on{background:var(--navy);color:#fff}:root[data-theme=dark] .btn.on{background:var(--pu)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn.on{background:var(--pu)}}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:2px 10px;border-radius:999px;font-size:13px;font-weight:600;background:var(--soft2);color:var(--ink);white-space:nowrap}
+.chip.o{background:var(--soft);color:light-dark(#c2410c,#ffab85)}.chip.y{background:light-dark(#fff6dc,#3a3018);color:light-dark(#8a5a00,#ffd877)}
+.av{--c:#8B7CF6;display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--c);color:#fff;font:700 15px/1 var(--fd);flex:none;border:2px solid var(--card)}
+.av.l{width:64px;height:64px;font-size:22px}.av.xs{width:30px;height:30px;font-size:12px}
+.stack-av{display:flex}.stack-av .av{margin-left:-8px}.stack-av .av:first-child{margin-left:0}
+input,select,textarea{width:100%;font:16px/1.4 var(--fb);color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:11px 14px;min-height:44px}
+textarea{resize:vertical;min-height:90px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.fld{margin-bottom:14px}
+.f2{display:grid;gap:0 14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+svg.lucide{width:18px;height:18px;flex:none}
+/* public header */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--navy) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 21px/1 var(--fd);letter-spacing:.2px;white-space:nowrap}
+.mark{width:38px;height:38px;flex:none}
+.pnav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.pnav a{padding:8px 12px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:#dfe5f3}
+.pnav a.cur,.pnav a:hover{background:#ffffff1a;color:#fff}
+.mbtn{display:none;margin-left:auto;background:#ffffff1a;color:#fff;border:0;border-radius:12px;width:44px;height:44px;cursor:pointer}
+@media(max-width:980px){.mbtn{display:grid;place-items:center}.pnav{display:none;position:absolute;left:0;right:0;top:100%;background:var(--navy);flex-direction:column;padding:8px 16px 16px}.pnav.open{display:flex}.pnav a{padding:12px}}
+/* hero */
+.hero{background:var(--navy);color:#fff;overflow:hidden}
+.hin{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(44px,7vw,84px);letter-spacing:.5px;color:#fff}
+.hero .tag{font:700 clamp(24px,3.2vw,34px)/1.25 var(--fd);color:var(--ye);margin:6px 0 14px}
+.hero .lead{color:#cfd6e6;max-width:52ch;margin-bottom:24px}
+.kick{color:var(--or);font-weight:700;margin-bottom:6px}
+.hpic svg{width:100%;height:auto;display:block;filter:drop-shadow(0 24px 40px #0007)}
+.bulb{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.bulb{animation:none}.btn{transition:none}}
+@media(max-width:760px){.hin{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;max-width:1240px;margin:0 auto}
+.stat{background:var(--card);border-radius:18px;padding:16px 18px;border:1px solid var(--line)}
+.stat b{display:block;font:800 clamp(28px,4vw,40px)/1 var(--fd);color:var(--or)}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap;margin-bottom:20px}
+.adda{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start}
+.dbox{background:var(--or);color:#fff;border-radius:16px;padding:10px 14px;text-align:center;min-width:78px}
+.dbox b{display:block;font:800 34px/1 var(--fd)}.dbox span{font-size:14px;font-weight:600}
+.act{display:flex;gap:14px;align-items:flex-start}
+.ico{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--soft);color:var(--or)}
+.ico.p{background:var(--soft2);color:var(--pu)}.ico.y{background:light-dark(#fff6dc,#3a3018);color:light-dark(#b7791f,#ffc857)}
+.tiles{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.tile{border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);cursor:pointer;text-align:left;padding:0;color:inherit;font:inherit}
+.tile .art{aspect-ratio:16/11;display:block}.tile .art svg,.tile .art img{width:100%;height:100%;object-fit:cover;display:block}
+.tile div{padding:10px 14px}
+.cta{background:var(--or);color:#fff}
+.cta .wrap{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+footer{background:var(--navy);color:#c9d1e3;padding:32px max(5vw,16px);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.note{font-size:14px;color:var(--mut);margin-top:12px}
+.done{background:light-dark(#eaf8f1,#16302a);border:1px solid light-dark(#b9e7cf,#24564a);border-radius:16px;padding:16px}
+/* app */
+.app{display:grid;grid-template-columns:236px minmax(0,1fr) 290px;min-height:100vh}
+.side{background:var(--navy);color:#dfe5f3;padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:6px;overflow:auto}
+.side .logo{color:#fff;padding:4px 8px 14px}
+.side nav{display:flex;flex-direction:column;gap:2px}
+.side nav a,.side .out{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;text-decoration:none;font-weight:600;font-size:15px;color:#cfd6e6;background:none;border:0;cursor:pointer;font-family:var(--fb);min-height:44px}
+.side nav a:hover{background:#ffffff12;color:#fff}.side nav a.cur{background:var(--or);color:#fff}
+.side .out{margin-top:auto}
+.main{padding:22px clamp(14px,2.4vw,32px) 40px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px;flex-wrap:wrap}
+.bar h2{font-size:clamp(26px,3vw,34px)}
+.who{display:flex;align-items:center;gap:10px;font-weight:600}
+.rp{padding:22px 18px;border-left:1px solid var(--line);display:flex;flex-direction:column;gap:16px}
+.rp .card{padding:16px}
+.col{display:flex;flex-direction:column;gap:18px}
+.two{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))}
+.welcome{background:linear-gradient(120deg,var(--navy),#2b2e63);color:#fff;border:0}
+.welcome h3{font-size:clamp(24px,3vw,30px)}
+.post .ph{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.post .media{margin:12px 0;border-radius:14px;overflow:hidden;background:var(--bg)}
+.post .media img,.post .media video,.post .media svg{width:100%;max-height:420px;object-fit:cover;display:block}
+.reacts{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0;padding-top:10px;border-top:1px solid var(--line)}
+.rb{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:none;color:inherit;font:600 14px var(--fb);cursor:pointer}
+.rb.on{background:var(--soft);border-color:var(--or);color:light-dark(#c2410c,#ffab85)}
+.cm{display:flex;gap:10px;margin-top:10px}.cm .bub{background:var(--bg);border-radius:14px;padding:8px 12px;font-size:15px;flex:1}
+.cform{display:flex;gap:8px;margin-top:10px}.cform input{min-height:40px;padding:8px 12px}
+.bar2{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}.bar2 i{display:block;height:100%;background:var(--or);border-radius:99px}
+.opt{width:100%;text-align:left;border:1.5px solid var(--line);background:none;color:inherit;border-radius:14px;padding:10px 14px;margin-bottom:8px;cursor:pointer;font:500 16px var(--fb)}
+.opt.on{border-color:var(--or);background:var(--soft)}
+.opt .row{justify-content:space-between}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chat{display:grid;grid-template-columns:220px minmax(0,1fr);gap:0;height:min(640px,calc(100vh - 160px));padding:0;overflow:hidden}
+.chl{border-right:1px solid var(--line);padding:12px;overflow:auto;display:flex;flex-direction:column;gap:4px}
+.chl button{display:flex;align-items:center;gap:10px;text-align:left;border:0;background:none;color:inherit;padding:8px 10px;border-radius:12px;font:600 15px var(--fb);cursor:pointer;min-height:44px}
+.chl button.cur{background:var(--soft)}
+.msgs{display:flex;flex-direction:column;min-height:0}
+.ml{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:10px}
+.msg{display:flex;gap:8px;max-width:82%}.msg .b{background:var(--bg);border-radius:16px;padding:8px 12px}
+.msg.me{align-self:flex-end;flex-direction:row-reverse}.msg.me .b{background:var(--or);color:#fff}
+.msgs form{display:flex;gap:8px;padding:12px;border-top:1px solid var(--line)}
+.lst{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.lst li{display:flex;gap:10px;align-items:center}
+.demo{margin-top:28px;font-size:14px;color:var(--mut);border-top:1px dashed var(--line);padding-top:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+dialog{border:0;border-radius:22px;padding:0;max-width:min(860px,94vw);width:100%;background:var(--card);color:var(--ink);box-shadow:0 30px 80px #0006}
+dialog::backdrop{background:#0b1220b3}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.db{padding:20px;max-height:75vh;overflow:auto}
+.x{width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);color:inherit;cursor:pointer;display:grid;place-items:center}
+#toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:999px;font-weight:600;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s;max-width:92vw;text-align:center}
+#toast.show{opacity:1}
+@media(max-width:1180px){.app{grid-template-columns:220px minmax(0,1fr)}.rp{grid-column:2;border-left:0;padding-top:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}}
+@media(max-width:760px){
+.app{grid-template-columns:1fr;padding-bottom:76px}.rp{grid-column:1;padding:0 14px 20px}
+.side{position:fixed;top:auto;bottom:0;left:0;right:0;height:auto;z-index:30;flex-direction:row;padding:6px;overflow-x:auto;gap:0}
+.side .logo,.side .out{display:none}.side nav{flex-direction:row;gap:2px}
+.side nav a{flex-direction:column;gap:2px;font-size:11px;padding:6px 8px;min-width:64px;text-align:center;white-space:nowrap}
+.chat{grid-template-columns:1fr;height:auto}.chl{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.chl button{white-space:nowrap}.ml{height:52vh}
+.adda{grid-template-columns:1fr}.dbox{display:inline-block}
+}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top" id="top"><div class="wrap">
+<a class="logo" href="#home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FF7849"/><path d="M8 27c4-9 20-9 24 0" fill="none" stroke="#FFC857" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="17" r="3.4" fill="#17233B"/><circle cx="20" cy="14" r="3.4" fill="#fff"/><circle cx="27" cy="17" r="3.4" fill="#17233B"/></svg>Nayi Panchayat</a>
+<button class="mbtn" id="mbtn" aria-label="Open menu" aria-expanded="false"><i data-lucide="menu"></i></button>
+<nav class="pnav" id="pnav"></nav>
+</div></header>
+<main id="view"></main>
+<dialog id="dlg"><div class="dh"><h3 id="dlgT"></h3><button class="x" data-act="close" aria-label="Close"><i data-lucide="x"></i></button></div><div class="db" id="dlgB"></div></dialog>
+<div id="toast" role="status"></div>
+
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script>
+{
+const K='np-demo-v3';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const addDays=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d};
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d,12)};
+const fmt=s=>pd(s).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short'});
+const dnum=s=>pd(s).getDate(), mon=s=>pd(s).toLocaleDateString('en-IN',{month:'short'});
+const sunK=(7-new Date().getDay())%7||7;
+const uid=()=>Math.random().toString(36).slice(2,9);
+const strip=n=>n.replace(/^Dr\.?\s+/i,'');
+const ini=n=>strip(n).split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+const first=n=>strip(n).split(' ')[0];
+const ago=t=>{const s=(Date.now()-t)/1000;if(s<60)return'just now';if(s<3600)return Math.floor(s/60)+' min ago';if(s<86400)return Math.floor(s/3600)+' h ago';return Math.floor(s/86400)+' d ago'};
+const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
+const ROLE={super:'Super Admin',admin:'Community Admin',member:'Member'};
+
+function seed(){
+ const H=3600e3,now=Date.now();
+ const names=['Durgesh Rai','Ranjeet Singh','Dr. Shailendra Upadhyaya','Abhisek Ranjan Dwivedi','Dr. Rajeev Kumar Gupta','Balbeer Singh','Ritesh Srivastava','Umesh Jaiswal','Anjani Kumar Singh','Amrendra Singh','Sivendra Kumar Singh','Sunil Kumar Singh','Anurag Singh'];
+ const cols=['#E8603A','#7B6CF0','#23907F','#D9466F','#3A6FD0','#C08A0A','#6352D9','#D7701C','#138A72','#B93A2E','#4F6189','#A24DBB','#2E8BC0'];
+ const members=names.map((name,i)=>({id:'m'+(i+1),name,role:i===4?'super':'member',c:cols[i],bio:'',int:[],bday:'',on:false,rel:'Panchayat member',status:'approved',joined:now-30*24*H}));
+ members.push({id:'m99',name:'Demo Guest',role:'member',c:'#5B6C8F',bio:'Sample join request to try the approval flow. Approve or decline it from the Admin page.',int:[],bday:'',on:false,rel:'Friend of a member',ref:'',email:'guest@example.com',status:'pending',joined:now-5*H});
+ const sun=ymd(addDays(sunK)),R='m5';
+ return {v:3,session:null,members,
+ adda:[{id:'a1',title:'Sunday Chai Adda',date:sun,time:'5:30 PM',venue:'Clubhouse lawn, Palm Paradise',note:'Chai, gupshup aur agle trip ki planning.',rsvp:{}}],
+ outings:[{id:'o1',title:'Lakeside Sunset Ride',dest:'Lakeside promenade',date:ymd(addDays(sunK+6)),cost:650,it:['3:30 PM: meet at the main gate','4:30 PM: boating','6:00 PM: sunset chai','8:00 PM: dinner on the way back'],going:[],int:[],done:false,by:R}],
+ events:[{id:'e3',type:'Gathering',title:'Welcome Evening: Panchayat Goes Online',date:ymd(addDays(16)),time:'6:00 PM',venue:'Clubhouse lawn',pub:true,going:[]},
+  {id:'e4',type:'Festival',title:'Winter Bonfire Night',date:ymd(addDays(28)),time:'7:30 PM',venue:'Central park, Palm Paradise',pub:true,going:[]},
+  {id:'e2',type:'Dinner',title:'Potluck Dinner',date:ymd(addDays(9)),time:'8:30 PM',venue:'Clubhouse',pub:false,going:[]}],
+ polls:[{id:'p1',q:'Where should we go this Sunday?',opts:['Clubhouse lawn','Terrace','A café in the market','Lakeside promenade'],votes:{},open:true,by:R,ts:now-2*H},
+  {id:'p2',q:'Which destination for the next outing?',opts:['Hill station weekend','Wildlife safari','Heritage city day trip'],votes:{},open:true,by:R,ts:now-3*H}],
+ posts:[{id:'x1',by:R,text:'Panchayat ab online hai! Photos daaliye, polls mein vote kijiye aur Sunday Adda ke liye RSVP kijiye. Apni profile mein apna parichay, shauk aur janamdin zaroor bhariye.',ts:now-H,r:{like:[],haha:[],wah:[]},cm:[]}],
+ albums:[{id:'g1',title:'Sunday Adda',kind:'adda',n:8,pub:true,date:ymd(addDays(-7)),up:[]},
+  {id:'g5',title:'Diwali Night',kind:'party',n:9,pub:true,date:ymd(addDays(-25)),up:[]},
+  {id:'g2',title:'Outings',kind:'lake',n:10,pub:true,date:ymd(addDays(-60)),up:[]},
+  {id:'g3',title:'Birthday Celebrations',kind:'party',n:6,pub:false,date:ymd(addDays(-90)),up:[]},
+  {id:'g4',title:'Holi Colours',kind:'holi',n:12,pub:true,date:ymd(addDays(-260)),up:[]}],
+ ann:[{id:'n1',title:'Welcome to Nayi Panchayat online!',body:'Our WhatsApp chaos now has a proper home. Post photos, vote in polls and RSVP for addas here. Be kind, be funny, no forwards.',by:R,ts:now-2*H,pin:true}],
+ chat:{general:[],trips:[],food:[]},
+ act:[],
+ contact:[]};
+}
+let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
+if(!S||S.v!==3)S=seed();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S,(k,v)=>k==='vid'?undefined:v))}catch(e){toast('Browser storage is full, so this change lasts for this visit only')}};
+const M=id=>S.members.find(m=>m.id===id)||{id:'',name:'Former member',c:'#888',int:[],role:'member'};
+const me=()=>S.session?S.members.find(m=>m.id===S.session):null;
+const ok=()=>{const m=me();return m&&m.status==='approved'};
+const isAdmin=()=>ok()&&['super','admin'].includes(me().role);
+const approved=()=>S.members.filter(m=>m.status==='approved');
+const av=(m,c='')=>`<span class="av ${c}" style="--c:${esc(m.c)}" title="${esc(m.name)}">${esc(ini(m.name))}</span>`;
+const ic=n=>`<i data-lucide="${n}"></i>`;
+const log=t=>{S.act.unshift({ts:Date.now(),text:t});S.act=S.act.slice(0,40)};
+let ui={ev:'All',q:'',ch:'general'};
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)}
+
+/* ---------- pictures ---------- */
+function heroSVG(){
+ const P=[[10,62],[300,175],[590,58]],b=[];
+ for(let i=1;i<18;i++){const t=i/18,u=1-t,x=u*u*P[0][0]+2*u*t*P[1][0]+t*t*P[2][0],y=u*u*P[0][1]+2*u*t*P[1][1]+t*t*P[2][1];b.push(`<circle class="bulb" style="animation-delay:${(i%5)*.4}s" cx="${x.toFixed(1)}" cy="${(y+6).toFixed(1)}" r="5.5" fill="${['#FFC857','#FF7849','#8B7CF6'][i%3]}"/>`)}
+ const ppl=[[300,358,'#8B7CF6','#8d5a3b'],[360,370,'#FFC857','#c68b59'],[436,370,'#2F9E8F','#e0a370'],[505,356,'#FF7849','#a86b43']];
+ return `<svg viewBox="0 0 600 440" role="img" aria-label="Friends sitting together on a rug under a big tree at night, with string lights and chai"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2b2f63"/><stop offset="1" stop-color="#17233B"/></linearGradient><radialGradient id="gl"><stop offset="0" stop-color="#FFC857" stop-opacity=".45"/><stop offset="1" stop-color="#FFC857" stop-opacity="0"/></radialGradient><clipPath id="cl"><rect width="600" height="440" rx="30"/></clipPath></defs>
+ <g clip-path="url(#cl)"><rect width="600" height="440" fill="url(#sk)"/>
+ ${[[60,40],[140,90],[250,30],[380,50],[540,150],[420,120],[330,95]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.8" fill="#fff" opacity=".7"/>`).join('')}
+ <circle cx="505" cy="78" r="80" fill="url(#gl)"/><circle cx="505" cy="78" r="30" fill="#FFC857"/><circle cx="516" cy="70" r="27" fill="#2b2f63" opacity=".25"/>
+ <path d="M0 318 Q300 288 600 318 V440 H0Z" fill="#101a30"/>
+ <path d="M150 335 C160 270 150 228 118 196 L146 192 C168 220 178 238 184 206 L204 204 C198 262 210 300 226 335Z" fill="#0b1426"/>
+ <g fill="#1d2b50"><ellipse cx="95" cy="150" rx="95" ry="62"/><ellipse cx="200" cy="112" rx="115" ry="72"/><ellipse cx="300" cy="152" rx="80" ry="54"/><ellipse cx="175" cy="186" rx="130" ry="40"/></g>
+ <g fill="#2a3d6e"><ellipse cx="190" cy="92" rx="80" ry="36"/><ellipse cx="85" cy="130" rx="55" ry="26"/><ellipse cx="292" cy="134" rx="46" ry="20"/></g>
+ <g stroke="#0b1426" stroke-width="2.5"><path d="M70 200 V300"/><path d="M262 196 V292"/><path d="M110 210 V270"/></g>
+ <path d="M10 62 Q300 175 590 58" fill="none" stroke="#ffffff55" stroke-width="1.5"/>${b.join('')}
+ <g transform="translate(36 340)"><rect width="160" height="16" rx="4" fill="#c98b4f"/><path d="M8 4 H152 M8 12 H152 M30 0 V16 M60 0 V16 M90 0 V16 M120 0 V16" stroke="#8a5a2b" stroke-width="2"/><rect x="4" y="16" width="8" height="30" fill="#8a5a2b"/><rect x="148" y="16" width="8" height="30" fill="#8a5a2b"/></g>
+ <g transform="translate(70 312)"><ellipse cx="20" cy="22" rx="16" ry="12" fill="#e9e3d8"/><circle cx="34" cy="10" r="8" fill="#e9e3d8"/><path d="M29 4 l2-6 3 5 M36 4 l3-6 2 6" fill="#e9e3d8"/><path d="M5 24 q-10 -4 -6 -14" stroke="#e9e3d8" stroke-width="4" fill="none" stroke-linecap="round"/></g>
+ <polygon points="262,352 548,352 588,432 222,432" fill="#FF7849"/><polygon points="256,364 554,364 557,372 252,372" fill="#FFC857"/><polygon points="236,412 574,412 578,420 232,420" fill="#FFC857"/>
+ ${ppl.map(([x,y,c,s])=>`<ellipse cx="${x}" cy="${y+34}" rx="34" ry="12" fill="#00000033"/><path d="M${x-26} ${y+36} Q${x-26} ${y-4} ${x} ${y-4} Q${x+26} ${y-4} ${x+26} ${y+36}Z" fill="${c}"/><path d="M${x+10} ${y} q12 6 12 30" stroke="#ffffff40" stroke-width="3" fill="none"/><circle cx="${x}" cy="${y-20}" r="15" fill="${s}"/><path d="M${x-15} ${y-22} q2-16 15-16 q13 0 15 16 q-8-7-15-6 q-8-1-15 6z" fill="#1a1a2a"/>`).join('')}
+ <g transform="translate(398 392)"><ellipse cx="0" cy="16" rx="26" ry="6" fill="#00000033"/><path d="M-14 14 Q-16 -6 0 -8 Q16 -6 14 14Z" fill="#c9cfdc"/><path d="M14 2 l14 -8" stroke="#c9cfdc" stroke-width="4" stroke-linecap="round"/><rect x="-4" y="-14" width="8" height="6" rx="2" fill="#8B7CF6"/>
+ <path d="M-4 -20 q-4 -8 2 -14 M4 -20 q4 -8 -2 -14" stroke="#ffffff80" stroke-width="2" fill="none" class="bulb"/></g>
+ ${[[350,400],[450,402],[470,394]].map(([x,y])=>`<rect x="${x}" y="${y}" width="12" height="14" rx="3" fill="#fff"/><rect x="${x+1}" y="${y+2}" width="10" height="5" fill="#c68b59"/>`).join('')}
+ <g transform="translate(232 238)"><rect width="150" height="44" rx="22" fill="#fff"/><path d="M60 42 l10 16 l6 -16z" fill="#fff"/><text x="75" y="29" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="700" font-size="18" fill="#17233B">Sunday ka plan?</text></g>
+ <g transform="translate(430 230)"><rect width="128" height="44" rx="22" fill="#FFC857"/><path d="M50 42 l6 18 l12 -18z" fill="#FFC857"/><text x="64" y="30" text-anchor="middle" font-family="Baloo 2,sans-serif" font-weight="700" font-size="19" fill="#17233B">चाय तैयार!</text></g>
+ </g></svg>`;
+}
+function rnd(s){return()=>{s=(s*9301+49297)%233280;return s/233280}}
+function art(kind,seed){
+ const r=rnd(seed*37+11),x=n=>(r()*n).toFixed(0);
+ const sky={lake:['#FF9a62','#8B7CF6'],party:['#17233B','#2b2f63'],adda:['#FFE3A3','#FF9F6E'],holi:['#fdf6ee','#fde6d6']}[kind];
+ let g=`<defs><linearGradient id="k${kind}${seed}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${sky[0]}"/><stop offset="1" stop-color="${sky[1]}"/></linearGradient></defs><rect width="160" height="110" fill="url(#k${kind}${seed})"/>`;
+ if(kind==='lake'){g+=`<circle cx="${40+ +x(80)}" cy="52" r="${12+ +x(8)}" fill="#FFE08A"/><path d="M0 62 L${30+ +x(20)} ${36+ +x(10)} L70 62 L${100+ +x(20)} ${40+ +x(10)} L160 62Z" fill="#5b4bb0"/><rect y="62" width="160" height="48" fill="#3c3a8f"/>`+[0,1,2,3].map(i=>`<path d="M${20+i*30+ +x(10)} ${70+i*9} h${18+ +x(14)}" stroke="#FFC857" stroke-width="2" opacity=".7"/>`).join('')+`<path d="M${50+ +x(40)} 84 l18 0 l-4 6 h-10z" fill="#17233B"/>`}
+ if(kind==='party'){g+=Array.from({length:9},(_,i)=>`<circle cx="${8+i*18}" cy="${14+Math.sin(i)*5}" r="3" fill="${['#FFC857','#FF7849','#8B7CF6'][i%3]}"/>`).join('')+Array.from({length:22},()=>`<rect x="${x(160)}" y="${x(110)}" width="3" height="6" transform="rotate(${x(90)})" fill="${['#FFC857','#FF7849','#8B7CF6','#fff'][+x(3.9)]}"/>`).join('')+`<rect x="${55+ +x(20)}" y="62" width="44" height="30" rx="4" fill="#FF7849"/><rect x="${55+ +x(20)}" y="62" width="44" height="8" rx="3" fill="#fff"/><path d="M${77+ +x(20)} 62 v-10" stroke="#FFC857" stroke-width="3"/>`}
+ if(kind==='adda'){g+=`<rect x="0" y="74" width="160" height="36" fill="#17233B"/>`+Array.from({length:16},(_,i)=>`<rect x="${92+(i%4)*12}" y="${36+Math.floor(i/4)*9}" width="12" height="9" fill="${(i+Math.floor(i/4))%2?'#17233B':'#fff'}"/>`).join('')+`<path d="M${24+ +x(14)} 50 h34 l-4 30 h-26z" fill="#fff"/><rect x="${27+ +x(14)}" y="54" width="28" height="9" fill="#b5652b"/><path d="M${30+ +x(14)} 44 q-4-8 2-14 M${42+ +x(14)} 44 q4-8-2-14" stroke="#17233B" stroke-width="2" fill="none" opacity=".5"/>`}
+ if(kind==='holi'){g+=Array.from({length:9},()=>`<circle cx="${x(160)}" cy="${x(110)}" r="${8+ +x(22)}" fill="${['#FF7849','#FFC857','#8B7CF6','#E0567A','#2F9E8F'][+x(4.9)]}" opacity=".75"/>`).join('')}
+ return `<svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
+}
+const photos=a=>[...Array.from({length:a.n},(_,i)=>({art:[a.kind,i+a.id.charCodeAt(1)*3]})),...a.up.map(u=>({src:u}))];
+const pic=p=>p.src?`<img src="${esc(p.src)}" alt="Member photo">`:art(p.art[0],p.art[1]);
+
+/* ---------- public site ---------- */
+const PNAV=[['home','Home'],['about','About'],['community','Our Community'],['events','Events'],['gallery','Gallery'],['join','Join'],['contact','Contact']];
+const pubEvents=()=>S.events.filter(e=>e.pub&&pd(e.date)>=addDays(-1)).sort((a,b)=>a.date.localeCompare(b.date));
+const nextAdda=()=>S.adda.filter(a=>pd(a.date)>=addDays(-1)).sort((a,b)=>a.date.localeCompare(b.date))[0];
+const futureOut=()=>S.outings.filter(o=>!o.done).sort((a,b)=>a.date.localeCompare(b.date));
+const foot=()=>`<footer><div class="wrap"><div><b style="font-family:var(--fd);font-size:20px;color:#fff">Nayi Panchayat</b><p>अपनी पंचायत, अपनी मस्ती! · nayipanchayat.fun</p></div><p>A private club for Palm Paradise residents and invited friends.<br>Member names are real; photos shown are illustrations until members upload their own.</p></div></footer>`;
+const PUB={
+home(){const a=nextAdda(),ap=approved(),ph=S.albums.filter(x=>x.pub).reduce((s,x)=>s+x.n+x.up.length,0),ev=pubEvents();
+ const live=[...ev.slice(0,2).map(e=>({i:'party-popper',c:'',t:e.title,d:`${e.type} · ${fmt(e.date)}, ${e.time}`})),
+  ...S.polls.filter(p=>p.open).slice(0,1).map(p=>({i:'vote',c:'p',t:'Members are voting: '+p.q,d:Object.keys(p.votes).length+' votes so far'})),
+  ...futureOut().slice(0,1).map(o=>({i:'map',c:'y',t:o.title+' is filling up',d:o.going.length+' going · '+fmt(o.date)})),
+  ...S.albums.filter(x=>x.pub).slice(0,1).map(x=>({i:'images',c:'p',t:'New album: '+x.title,d:(x.n+x.up.length)+' photos'})),
+  {i:'users',c:'y',t:ap.length+' members and counting',d:'Residents, families and invited friends'}];
+ return `<section class="hero band"><div class="hin"><div><p class="kick">Palm Paradise ka digital adda</p><h1>NAYI PANCHAYAT</h1><p class="tag">जहाँ मिलते हैं यार, बनती हैं यादें!</p>
+ <p class="lead">A small community. Big connections. Unlimited fun. Sunday addas, weekend trips, birthday surprises and the group's best jokes, all in one place for residents and their invited friends.</p>
+ <div class="row"><a class="btn" href="#community">${ic('compass')}Explore Community</a><a class="btn alt" href="#join">${ic('user-plus')}Become a Member</a></div></div>
+ <div class="hpic">${heroSVG()}</div></div></section>
+ <section class="band" style="padding-block:28px 0"><div class="stats">
+ <div class="stat"><b>${ap.length}</b>members</div><div class="stat"><b>${S.adda.length+S.events.length}</b>plans on the calendar</div><div class="stat"><b>${S.outings.length}</b>outings planned or done</div><div class="stat"><b>${ph}</b>public photos</div></div></section>
+ <section class="band"><div class="wrap two">
+ <div class="card"><div class="sh"><h3>Upcoming Sunday Adda</h3><span class="chip o">${ic('coffee')}Every Sunday</span></div>
+ ${a?`<div class="adda"><div class="dbox"><b>${dnum(a.date)}</b><span>${mon(a.date)}</span></div><div><h4>${esc(a.title)}</h4><p class="mut">${fmt(a.date)} · ${esc(a.time)}</p><p style="margin-top:8px">${Object.values(a.rsvp).filter(v=>v==='going').length} friends going so far. Venue and RSVP are shared with members.</p></div></div>`:'<p class="mut">The next adda will be announced soon.</p>'}
+ <div class="row" style="margin-top:16px"><a class="btn s" href="#login">Member login to RSVP</a></div></div>
+ <div class="card"><div class="sh"><h3>Upcoming outings</h3><a class="sm" href="#events">All plans</a></div><ul class="lst">${futureOut().map(o=>`<li><span class="ico y">${ic('map')}</span><div><b>${esc(o.title)}</b><p class="mut sm">${fmt(o.date)} · ${o.going.length} going</p></div></li>`).join('')}</ul></div></div></section>
+ <section class="band" style="background:var(--soft2)"><div class="wrap"><div class="sh"><h2>पंचायत में क्या चल रहा है?</h2><p class="mut">What's buzzing in the panchayat this week</p></div>
+ <div class="grid">${live.map(l=>`<div class="card act"><span class="ico ${l.c}">${ic(l.i)}</span><div><h4>${esc(l.t)}</h4><p class="mut sm">${esc(l.d)}</p></div></div>`).join('')}</div></div></section>
+ <section class="band"><div class="wrap"><div class="sh"><h2>Recent photographs</h2><a class="btn gh s" href="#gallery">Open gallery</a></div>${albumTiles(S.albums.filter(x=>x.pub).slice(0,4))}</div></section>
+ <section class="band" style="padding-top:0"><div class="wrap card"><div class="sh"><h3>The people of the panchayat</h3><a class="sm" href="#community">How it works</a></div>
+ <div class="row">${ap.map(m=>`<div style="text-align:center;width:76px">${av(m,'l')}<p class="sm" style="margin-top:4px">${esc(first(m.name))}</p></div>`).join('')}</div>
+ <p class="note">Only first names appear publicly. Profiles, chats and private albums stay inside the members' area.</p></div></section>
+ <section class="band cta"><div class="wrap"><div><h2>Panchayat mein aapka swagat hai</h2><p>Live in Palm Paradise or know someone who does? Request an invite.</p></div><a class="btn alt" href="#join">Become a Member</a></div></section>${foot()}`},
+about(){return `<section class="band hero"><div class="wrap"><p class="kick">About us</p><h1 style="font-size:clamp(38px,5vw,60px)">Not a society portal. A Sunday habit.</h1><p class="lead" style="margin-top:14px">Nayi Panchayat began as a handful of Palm Paradise neighbours meeting on the lawn with chai. It grew into birthday surprises, potlucks, road trips and a lot of friendly arguments about where to go next. This site is where that habit lives online.</p></div></section>
+ <section class="band"><div class="wrap grid">${[['coffee','Sunday Adda','Every Sunday evening: chai, carrom, gossip and the occasional quiz.'],['map','Outings & trips','Sunset rides, picnics and the odd overnight trip, planned by the group.'],['cake','Celebrations','Birthdays, festivals and dinner parties. Nobody\'s birthday goes unnoticed.'],['vote','Panchayat polls','Big decisions, like samosa or momos, settled democratically.'],['heart-handshake','Friends welcome','Families and invited friends from outside the society are part of it too.'],['shield-check','Private by design','Member details, chats and private photos are never shown publicly.']].map(([i,t,d])=>`<div class="card act"><span class="ico">${ic(i)}</span><div><h4>${t}</h4><p class="mut">${d}</p></div></div>`).join('')}</div></section>
+ <section class="band" style="padding-top:0"><div class="wrap card"><h3>What we are not</h3><p style="margin-top:8px">No maintenance bills, no complaint registers, no notices about parking. Those belong elsewhere. Here it is plans, photos and fun.</p></div></section>${foot()}`},
+community(){return `<section class="band"><div class="wrap"><h2>How the community works</h2><p class="mut" style="margin-top:8px;max-width:60ch">An approval-based club: anyone can browse these public pages, and members get the full dashboard once an admin approves them.</p>
+ <div class="grid" style="margin-top:24px">${[['crown','Super Admin','Full website and member management, roles and settings.'],['shield','Community Admin','Approves members, manages events, posts and announcements.'],['user','Member','Posts, RSVPs, votes, chats and shares memories.'],['eye','Guest','Sees public pages and can request membership.']].map(([i,t,d],k)=>`<div class="card"><span class="ico ${['','p','y',''][k]}">${ic(i)}</span><h4 style="margin-top:12px">${t}</h4><p class="mut">${d}</p></div>`).join('')}</div></div></section>
+ <section class="band" style="background:var(--soft2)"><div class="wrap two"><div><h2>Our weekly rhythm</h2><ul class="lst" style="margin-top:18px">${[['Sunday','Adda on the lawn or terrace, 5:30 PM in winter'],['Midweek','Polls decide the venue, the food and the next trip'],['Weekends','Outings, potlucks and birthday plans'],['Always','Photos, jokes and memories in the feed']].map(([a,b])=>`<li><span class="chip o" style="min-width:86px;justify-content:center">${a}</span><span>${b}</span></li>`).join('')}</ul></div>
+ <div class="card"><h3>House rules</h3><ol style="margin:12px 0 0;padding-left:20px"><li>Be kind. Roast with love, never to hurt.</li><li>No forwards, no politics, no sales pitches.</li><li>Ask before posting someone else's photo publicly.</li><li>What's shared in the members' area stays there.</li><li>RSVP honestly. The samosa count depends on it.</li></ol></div></div></section>
+ <section class="band"><div class="wrap row" style="justify-content:space-between"><h3>Ready to join the adda?</h3><a class="btn" href="#join">Request membership</a></div></section>${foot()}`},
+events(){return `<section class="band"><div class="wrap"><h2>Events & activities</h2><p class="mut" style="margin-top:8px">Open community events. Private plans like birthdays and potlucks are visible to members only.</p>
+ <div class="grid" style="margin-top:24px">${pubEvents().map(e=>`<div class="card adda"><div class="dbox"><b>${dnum(e.date)}</b><span>${mon(e.date)}</span></div><div><span class="chip y">${esc(e.type)}</span><h4 style="margin-top:6px">${esc(e.title)}</h4><p class="mut sm">${fmt(e.date)} · ${esc(e.time)}<br>${esc(e.venue)}</p></div></div>`).join('')||'<p class="mut">No public events right now.</p>'}</div>
+ <h3 style="margin-top:40px">Upcoming outings</h3><div class="grid" style="margin-top:16px">${futureOut().map(o=>`<div class="card"><span class="ico y">${ic('map')}</span><h4 style="margin-top:10px">${esc(o.title)}</h4><p class="mut sm">${fmt(o.date)} · ${esc(o.dest)}</p><p class="sm" style="margin-top:6px">${o.going.length} going · about ${inr(o.cost)} per head</p></div>`).join('')}</div></div></section>${foot()}`},
+gallery(){return `<section class="band"><div class="wrap"><h2>Photo & video gallery</h2><p class="mut" style="margin:8px 0 24px">Albums the members chose to share publicly. Tap one to open it.</p>${albumTiles(S.albums.filter(x=>x.pub))}</div></section>${foot()}`},
+join(){return `<section class="band"><div class="wrap two" style="align-items:start"><div><h2>Join our community</h2><p class="mut" style="margin-top:10px;max-width:46ch">Send a request and a Community Admin will review it. Once approved, you can log in and see the members' area: feed, Sunday Adda RSVPs, polls, chat and private albums.</p>
+ <ul class="lst" style="margin-top:20px"><li><span class="ico">${ic('send')}</span>Submit this form</li><li><span class="ico p">${ic('shield-check')}</span>An admin checks who referred you</li><li><span class="ico y">${ic('party-popper')}</span>Approved: welcome to the adda</li></ul></div>
+ <form class="card" data-form="join" novalidate><div class="f2"><div class="fld"><label for="jn">Full name *</label><input id="jn" name="name" required autocomplete="name"></div><div class="fld"><label for="je">Email *</label><input id="je" name="email" type="email" required autocomplete="email"></div></div>
+ <div class="f2"><div class="fld"><label for="jr">How are you connected? *</label><select id="jr" name="rel"><option>Resident</option><option>Family of a member</option><option>Friend of a member</option></select></div><div class="fld"><label for="jf">Referred by</label><input id="jf" name="ref" placeholder="A member's name"></div></div>
+ <div class="fld"><label for="jb">Say hello in two lines *</label><textarea id="jb" name="bio" required maxlength="280"></textarea></div>
+ <div class="fld"><label for="ji">Interests (comma separated)</label><input id="ji" name="int" placeholder="Cricket, music, food walks"></div>
+ <p class="mut sm" id="jerr" role="alert"></p><button class="btn" type="submit">${ic('send')}Send join request</button></form></div></section>${foot()}`},
+contact(){return `<section class="band"><div class="wrap two" style="align-items:start"><div><h2>Contact the panchayat</h2><p class="mut" style="margin-top:10px">Questions, a collaboration idea, or want to bring a friend to an adda? Leave a message for the admins.</p><p style="margin-top:18px"><b>Planned email:</b> hello@nayipanchayat.fun</p><p class="note">The email address goes live once mail is set up on Hostinger. Until then, messages sent here go to the admin inbox in the members' area.</p></div>
+ <form class="card" data-form="contact" novalidate><div class="fld"><label for="cn">Name *</label><input id="cn" name="name" required></div><div class="fld"><label for="ce">Email *</label><input id="ce" name="email" type="email" required></div><div class="fld"><label for="cm">Message *</label><textarea id="cm" name="msg" required></textarea></div><p class="mut sm" id="cerr" role="alert"></p><button class="btn" type="submit">${ic('send')}Send message</button></form></div></section>${foot()}`},
+login(){const ms=S.members.filter(m=>m.status!=='rejected');return `<section class="band"><div class="wrap" style="max-width:760px"><h2>Member login</h2><p class="mut" style="margin:8px 0 20px">Demo mode: pick an account to see what each role sees. Real email-and-password sign-in through Supabase Auth replaces this picker in Phase 2.</p>
+ <div class="grid">${ms.map(m=>`<button class="card act" style="text-align:left;cursor:pointer;font:inherit;color:inherit" data-act="login" data-id="${m.id}">${av(m)}<div><b>${esc(m.name)}</b><p class="sm mut">${m.status==='pending'?'Join request pending':ROLE[m.role]}</p></div></button>`).join('')}</div>
+ <p class="note">Not a member yet? <a href="#join">Request to join</a>.</p></div></section>${foot()}`}};
+function albumTiles(list){return `<div class="tiles">${list.map(a=>{const p=photos(a);return `<button class="tile" data-act="album" data-id="${a.id}"><span class="art">${pic(p[p.length-1])}</span><div><b>${esc(a.title)}</b><p class="mut sm">${p.length} photos · ${fmt(a.date)}${a.pub?'':' · members only'}</p></div></button>`}).join('')}</div>`}
+
+/* ---------- members' area ---------- */
+const SECS=[['home','house','Home'],['feed','newspaper','Feed'],['adda','coffee','Sunday Adda'],['outings','map','Outings'],['events','party-popper','Events'],['polls','vote','Polls'],['members','users','Members'],['gallery','images','Gallery'],['chat','message-circle','Chat'],['announce','megaphone','Announcements'],['profile','settings','Settings']];
+function shell(sec){const m=me(),secs=isAdmin()?[...SECS,['admin','shield-check','Admin']]:SECS,t=secs.find(s=>s[0]===sec)||secs[0];
+ return `<div class="app"><aside class="side"><a class="logo" href="#home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FF7849"/><path d="M8 27c4-9 20-9 24 0" fill="none" stroke="#FFC857" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="17" r="3.4" fill="#17233B"/><circle cx="20" cy="14" r="3.4" fill="#fff"/><circle cx="27" cy="17" r="3.4" fill="#17233B"/></svg>Nayi Panchayat</a>
+ <nav>${secs.map(([k,i,l])=>`<a href="#app-${k}" class="${k===t[0]?'cur':''}">${ic(i)}<span>${l}</span></a>`).join('')}</nav><button class="out" data-act="logout">${ic('log-out')}Log out</button></aside>
+ <main class="main"><div class="bar"><h2>${t[0]==='home'?'Dashboard':t[2]}</h2><div class="who">${av(m)}<div><div>${esc(m.name)}</div><span class="chip ${m.role==='member'?'':'o'}">${ROLE[m.role]}</span></div><button class="btn q s" data-act="logout" aria-label="Log out">${ic('log-out')}</button></div></div>
+ ${(SEC[t[0]]||SEC.home)()}<p class="demo">Demo mode: everything you do here is saved in this browser only and is visible to nobody else. Shared data, real logins, media storage and live chat arrive when the Supabase backend is connected.</p></main>
+ <aside class="rp">${right()}</aside></div>`}
+function right(){const a=nextAdda(),soon=approved().filter(m=>m.bday).map(m=>{const[mo,d]=m.bday.split('-').map(Number);let x=new Date(new Date().getFullYear(),mo-1,d,12);if(x<addDays(-1))x.setFullYear(x.getFullYear()+1);return{m,x}}).sort((p,q)=>p.x-q.x).slice(0,4);
+ const tr=[...S.posts].sort((p,q)=>(q.cm.length*2+Object.values(q.r).flat().length)-(p.cm.length*2+Object.values(p.r).flat().length)).slice(0,3);
+ return `<div class="card"><h4>Next community meetup</h4>${a?`<p style="margin-top:6px"><b>${esc(a.title)}</b></p><p class="mut sm">${fmt(a.date)} · ${esc(a.time)}<br>${esc(a.venue)}</p><a class="btn s" style="margin-top:10px" href="#app-adda">RSVP</a>`:'<p class="mut sm">Nothing planned yet.</p>'}</div>
+ <div class="card"><h4>Upcoming birthdays</h4><ul class="lst" style="margin-top:10px">${soon.map(({m,x})=>`<li>${av(m,'xs')}<div><b class="sm">${esc(m.name)}</b><p class="mut sm">${x.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</p></div></li>`).join('')||'<li class="mut sm">No birthdays added yet. Members can add theirs in Settings.</li>'}</ul></div>
+ <div class="card"><h4>Online now</h4><div class="row" style="margin-top:10px">${approved().filter(m=>m.on||m.id===S.session).map(m=>`<span style="position:relative">${av(m,'xs')}<i style="position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#22c55e;border:2px solid var(--card)"></i></span>`).join('')}</div></div>
+ <div class="card"><h4>Trending discussions</h4><ul class="lst" style="margin-top:10px">${tr.map(p=>`<li><span class="ico p" style="width:34px;height:34px">${ic('trending-up')}</span><a class="sm" href="#app-feed" style="text-decoration:none">${esc(p.text.slice(0,58))}${p.text.length>58?'…':''}</a></li>`).join('')}</ul></div>`}
+const postForm=()=>`<form class="card" data-form="post"><div class="row" style="align-items:flex-start;flex-wrap:nowrap">${av(me())}<textarea name="text" placeholder="Kya chal raha hai, ${esc(first(me().name))}? Share a moment, a joke or a plan." aria-label="Write a post" style="min-height:70px"></textarea></div>
+ <div class="row" style="justify-content:space-between;margin-top:10px"><label class="btn q s" style="margin:0">${ic('image-plus')}Photo / video<input type="file" name="file" accept="image/*,video/*" hidden></label><span class="sm mut" id="fname"></span><button class="btn s" type="submit">${ic('send')}Post</button></div></form>`;
+function postHTML(p){const a=M(p.by),m=me(),R=[['like','thumbs-up','Like'],['haha','laugh','Haha'],['wah','sparkles','Wah!']];
+ return `<article class="card post"><div class="ph">${av(a)}<div style="flex:1"><b>${esc(a.name)}</b><p class="mut sm">${ago(p.ts)}</p></div>${p.by===m.id||isAdmin()?`<button class="x" data-act="delpost" data-id="${p.id}" aria-label="Delete post">${ic('trash-2')}</button>`:''}</div>
+ <p style="white-space:pre-wrap">${esc(p.text)}</p>${p.img?`<div class="media"><img src="${esc(p.img)}" alt="Photo shared by ${esc(a.name)}"></div>`:''}${p.art?`<div class="media">${art(p.art[0],p.art[1])}</div>`:''}${p.vid?`<div class="media"><video src="${esc(p.vid)}" controls></video></div>`:''}
+ <div class="reacts">${R.map(([k,i,l])=>`<button class="rb ${p.r[k].includes(m.id)?'on':''}" data-act="react" data-id="${p.id}" data-r="${k}">${ic(i)}${l} <b>${p.r[k].length||''}</b></button>`).join('')}<span class="mut sm" style="margin-left:auto;align-self:center">${p.cm.length} comments</span></div>
+ ${p.cm.map(c=>`<div class="cm">${av(M(c.by),'xs')}<div class="bub"><b>${esc(M(c.by).name)}</b> <span class="mut sm">${ago(c.ts)}</span><br>${esc(c.text)}</div></div>`).join('')}
+ <form class="cform" data-form="comment" data-id="${p.id}"><input name="text" placeholder="Write a comment" aria-label="Write a comment"><button class="btn s" type="submit" aria-label="Send comment">${ic('send')}</button></form></article>`}
+function addaCard(a){const me_=me().id,v=a.rsvp[me_],c=k=>Object.values(a.rsvp).filter(x=>x===k).length,g=Object.keys(a.rsvp).filter(k=>a.rsvp[k]==='going');
+ return `<div class="card adda"><div class="dbox"><b>${dnum(a.date)}</b><span>${mon(a.date)}</span></div><div><h3>${esc(a.title)}</h3><p class="mut">${ic('clock')} ${fmt(a.date)}, ${esc(a.time)} · ${ic('map-pin')} ${esc(a.venue)}</p>${a.note?`<p style="margin-top:6px">${esc(a.note)}</p>`:''}
+ <div class="row" style="margin-top:12px">${[['going','Going'],['interested','Interested'],['no','Not going']].map(([k,l])=>`<button class="btn s ${v===k?'on':'q'}" data-act="rsvp" data-id="${a.id}" data-v="${k}">${l} · ${c(k)}</button>`).join('')}</div>
+ <div class="row" style="margin-top:10px"><div class="stack-av">${g.slice(0,8).map(id=>av(M(id),'xs')).join('')}</div><span class="mut sm">${g.length} going</span></div></div></div>`}
+function pollHTML(p){const n=Object.keys(p.votes).length,mine=p.votes[me().id];
+ return `<div class="card"><div class="sh" style="margin-bottom:12px"><h4>${esc(p.q)}</h4><span class="chip ${p.open?'o':''}">${p.open?'Open':'Closed'}</span></div>
+ ${p.opts.map((o,i)=>{const c=Object.values(p.votes).filter(v=>v===i).length,pc=n?Math.round(c/n*100):0;return `<button class="opt ${mine===i?'on':''}" data-act="vote" data-id="${p.id}" data-i="${i}" ${p.open?'':'disabled'}><span class="row"><span>${mine===i?ic('check-circle-2'):''}${esc(o)}</span><b>${pc}%</b></span><span class="bar2"><i style="width:${pc}%"></i></span></button>`}).join('')}
+ <div class="row" style="justify-content:space-between"><p class="mut sm">${n} votes · started by ${esc(first(M(p.by).name))}</p>${isAdmin()&&p.open?`<button class="btn q s" data-act="closepoll" data-id="${p.id}">Close poll</button>`:''}</div></div>`}
+const fieldset=(id,html,btn)=>`<details class="card"><summary style="cursor:pointer;font:700 18px var(--fd);min-height:28px">${btn}</summary><form data-form="${id}" style="margin-top:14px">${html}<button class="btn" type="submit">Save</button></form></details>`;
+const inp=(n,l,t='text',extra='')=>`<div class="fld"><label for="f-${n}">${l}</label><input id="f-${n}" name="${n}" type="${t}" ${extra}></div>`;
+const SEC={
+home(){const m=me(),a=nextAdda(),p=S.polls.find(x=>x.open);return `<div class="col"><div class="card welcome"><h3>Namaste, ${esc(first(m.name))}! Panchayat is in session.</h3><p style="color:#cfd6e6;margin-top:6px">${S.posts.length} posts, ${S.polls.filter(x=>x.open).length} open polls and ${futureOut().length} outings in the works. Here is what needs you.</p></div>
+ ${a?addaCard(a):''}${postForm()}<div class="two"><div>${p?pollHTML(p):''}</div><div class="card"><h4>Community activity</h4><ul class="lst" style="margin-top:12px">${S.act.slice(0,6).map(x=>`<li><span class="ico p" style="width:34px;height:34px">${ic('activity')}</span><div><p class="sm">${esc(x.text)}</p><p class="mut sm">${ago(x.ts)}</p></div></li>`).join('')}</ul></div></div>
+ <div class="sh" style="margin:6px 0 0"><h3>Latest posts</h3><a href="#app-feed" class="sm">See all</a></div>${S.posts.slice(0,2).map(postHTML).join('')}</div>`},
+feed(){return `<div class="col">${postForm()}${S.posts.map(postHTML).join('')||'<p class="mut">No posts yet. Start the gupshup!</p>'}</div>`},
+adda(){const up=S.adda.filter(a=>pd(a.date)>=addDays(-1)).sort((a,b)=>a.date.localeCompare(b.date));return `<div class="col">${up.map(addaCard).join('')||'<p class="mut">No adda planned. Plan one below!</p>'}
+ ${fieldset('adda',`<div class="f2">${inp('title','What\'s the plan? *','text','required placeholder="Chai & cricket highlights"')}${inp('date','Date *','date','required value="'+ymd(addDays(sunK))+'"')}${inp('time','Time *','text','required value="5:30 PM"')}${inp('venue','Venue *','text','required value="Clubhouse lawn"')}</div>${inp('note','Note')}`,'Plan a Sunday Adda')}</div>`},
+outings(){const m=me().id;return `<div class="col">${S.outings.sort((a,b)=>a.done-b.done||a.date.localeCompare(b.date)).map(o=>{const al=o.album&&S.albums.find(x=>x.id===o.album);return `<div class="card"><div class="sh" style="margin-bottom:10px"><div><h3>${esc(o.title)}</h3><p class="mut">${ic('map-pin')} ${esc(o.dest)} · ${fmt(o.date)}</p></div><span class="chip ${o.done?'':'y'}">${o.done?'Completed':'Upcoming'}</span></div>
+ <div class="two"><div><h4>Itinerary</h4><ol style="margin:6px 0 0;padding-left:20px">${o.it.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div><div><h4>Estimated expenses</h4><p>${inr(o.cost)} per head</p><p class="mut sm">About ${inr(o.cost*Math.max(o.going.length,1))} for ${o.going.length} going</p><div class="row" style="margin-top:8px"><div class="stack-av">${o.going.map(id=>av(M(id),'xs')).join('')}</div><span class="sm mut">${o.going.length} going · ${o.int.length} interested</span></div></div></div>
+ ${o.done?(al?`<h4 style="margin:14px 0 8px">Trip photos</h4>${albumTiles([al])}`:''):`<div class="row" style="margin-top:14px"><button class="btn s ${o.going.includes(m)?'on':'q'}" data-act="trip" data-id="${o.id}" data-v="going">${o.going.includes(m)?'You\'re going':'Join trip'}</button><button class="btn s ${o.int.includes(m)?'on':'q'}" data-act="trip" data-id="${o.id}" data-v="int">Interested</button></div>`}</div>`}).join('')}
+ ${fieldset('outing',`<div class="f2">${inp('title','Trip name *','text','required')}${inp('dest','Destination *','text','required')}${inp('date','Date *','date','required')}${inp('cost','Estimated cost per head (₹) *','number','required min="0"')}</div><div class="fld"><label for="f-it">Itinerary, one stop per line *</label><textarea id="f-it" name="it" required></textarea></div>`,'Propose an outing')}</div>`},
+events(){const T=['All','Birthday','Festival','Dinner','Gathering'],m=me().id,l=S.events.filter(e=>ui.ev==='All'||e.type===ui.ev).sort((a,b)=>a.date.localeCompare(b.date));
+ return `<div class="tabs">${T.map(t=>`<button class="btn s ${ui.ev===t?'on':'q'}" data-act="evf" data-v="${t}">${t}</button>`).join('')}</div><div class="col">${l.map(e=>`<div class="card adda"><div class="dbox" style="background:${e.type==='Birthday'?'var(--pu)':'var(--or)'}"><b>${dnum(e.date)}</b><span>${mon(e.date)}</span></div><div><div class="row"><span class="chip y">${esc(e.type)}</span>${e.pub?'<span class="chip">Shown on public site</span>':'<span class="chip">Members only</span>'}</div><h3 style="margin-top:6px">${esc(e.title)}</h3><p class="mut">${fmt(e.date)}, ${esc(e.time)} · ${esc(e.venue)}</p>
+ <div class="row" style="margin-top:10px"><button class="btn s ${e.going.includes(m)?'on':'q'}" data-act="evgo" data-id="${e.id}">${e.going.includes(m)?'You\'re in':'Count me in'}</button><div class="stack-av">${e.going.slice(0,6).map(id=>av(M(id),'xs')).join('')}</div><span class="mut sm">${e.going.length} going</span>${isAdmin()?`<button class="btn q s" data-act="evpub" data-id="${e.id}">${e.pub?'Hide from public':'Show on public site'}</button>`:''}</div></div></div>`).join('')||'<p class="mut">Nothing in this category yet.</p>'}
+ ${isAdmin()?fieldset('event',`<div class="f2"><div class="fld"><label for="f-type">Type</label><select id="f-type" name="type">${T.slice(1).map(t=>`<option>${t}</option>`).join('')}</select></div>${inp('title','Title *','text','required')}${inp('date','Date *','date','required')}${inp('time','Time *','text','required value="7:00 PM"')}${inp('venue','Venue *','text','required')}</div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="pub" style="width:22px;min-height:22px"> Show on public website</label><br>`,'Create an event'):''}</div>`},
+polls(){return `<div class="two">${S.polls.map(pollHTML).join('')}</div><div style="margin-top:18px">${fieldset('poll',`${inp('q','Question *','text','required placeholder="Where should we go this Sunday?"')}<div class="fld"><label for="f-o">Options, one per line (2 to 6) *</label><textarea id="f-o" name="opts" required></textarea></div>`,'Start a Panchayat poll')}</div>`},
+members(){const ints=[...new Set(approved().flatMap(m=>m.int))].sort();return `<div class="row" style="margin-bottom:16px"><input id="msearch" placeholder="Search by name or interest" aria-label="Search members" value="${esc(ui.q)}" style="max-width:340px"><span class="mut sm">${approved().length} members</span></div><div class="row" style="margin-bottom:16px">${ints.slice(0,12).map(i=>`<button class="chip" style="border:0;cursor:pointer;min-height:32px" data-act="mq" data-v="${esc(i)}">${esc(i)}</button>`).join('')}</div><div class="grid" id="mgrid">${mgrid()}</div>`},
+gallery(){return `${albumTiles(S.albums)}<div style="margin-top:18px">${fieldset('album',`${inp('title','Album name *','text','required')}<div class="fld"><label for="f-k">Style of cover</label><select id="f-k" name="kind"><option value="adda">Adda</option><option value="party">Party</option><option value="lake">Outing</option><option value="holi">Festival</option></select></div>`,'Create a new album')}</div>`},
+chat(){const m=me().id,chs=[['general','Adda general'],['trips','Trip planning'],['food','Food committee']],dms=approved().filter(x=>x.id!==m),key=ui.ch,list=S.chat[key]||[],title=key.startsWith('dm-')?M(key.split('-').find(k=>k!=='dm'&&k!==m)).name:(chs.find(c=>c[0]===key)||chs[0])[1];
+ return `<div class="card chat"><div class="chl">${chs.map(([k,l])=>`<button class="${key===k?'cur':''}" data-act="ch" data-v="${k}">${ic('hash')}${l}</button>`).join('')}<p class="mut sm" style="padding:8px 10px 0">Direct messages</p>${dms.map(x=>{const k=dmKey(m,x.id);return `<button class="${key===k?'cur':''}" data-act="ch" data-v="${k}">${av(x,'xs')}${esc(first(x.name))}</button>`}).join('')}</div>
+ <div class="msgs"><div class="dh" style="padding:12px 16px"><b>${esc(title)}</b></div><div class="ml" id="ml">${list.map(x=>`<div class="msg ${x.by===m?'me':''}">${av(M(x.by),'xs')}<div class="b"><b class="sm">${esc(first(M(x.by).name))}</b> <span class="sm" style="opacity:.7">${ago(x.ts)}</span><br>${esc(x.text)}</div></div>`).join('')||'<p class="mut">No messages yet. Say namaste!</p>'}</div>
+ <form data-form="chat"><input name="text" placeholder="Type a message" aria-label="Type a message" autocomplete="off"><button class="btn s" type="submit" aria-label="Send">${ic('send')}</button></form></div></div>`},
+announce(){return `<div class="col">${isAdmin()?fieldset('ann',`${inp('title','Title *','text','required')}<div class="fld"><label for="f-b">Message *</label><textarea id="f-b" name="body" required></textarea></div><label style="display:flex;gap:8px;align-items:center"><input type="checkbox" name="pin" style="width:22px;min-height:22px"> Pin to top</label><br>`,'Post an announcement'):''}
+ ${[...S.ann].sort((a,b)=>b.pin-a.pin||b.ts-a.ts).map(n=>`<div class="card act"><span class="ico ${n.pin?'':'p'}">${ic(n.pin?'pin':'megaphone')}</span><div style="flex:1"><div class="row" style="justify-content:space-between"><h4>${esc(n.title)}</h4>${n.pin?'<span class="chip o">Pinned</span>':''}</div><p style="margin-top:4px">${esc(n.body)}</p><p class="mut sm" style="margin-top:6px">${esc(M(n.by).name)} · ${ago(n.ts)}</p>${isAdmin()?`<div class="row" style="margin-top:8px"><button class="btn q s" data-act="pin" data-id="${n.id}">${n.pin?'Unpin':'Pin'}</button><button class="btn q s" data-act="delann" data-id="${n.id}">Delete</button></div>`:''}</div></div>`).join('')}</div>`},
+profile(){const m=me();return `<div class="two" style="align-items:start"><form class="card" data-form="profile"><h3 style="margin-bottom:14px">Your profile</h3>${inp('name','Display name *','text','required value="'+esc(m.name)+'"')}<div class="fld"><label for="f-bio">Short introduction</label><textarea id="f-bio" name="bio" maxlength="280">${esc(m.bio)}</textarea></div>${inp('int','Interests (comma separated)','text','value="'+esc(m.int.join(', '))+'"')}
+ <div class="f2">${inp('bday','Birthday (day and month)','text','placeholder="MM-DD" value="'+esc(m.bday)+'" pattern="\\d{2}-\\d{2}"')}<div class="fld"><label for="f-c">Avatar colour</label><input id="f-c" name="c" type="color" value="${esc(m.c)}" style="padding:4px"></div></div><button class="btn" type="submit">Save profile</button></form>
+ <div class="col"><div class="card"><h3>Build status</h3><div class="scroll"><table class="stack" style="margin-top:10px"><thead><tr><th>Feature</th><th>In this demo</th><th>Needs backend</th></tr></thead><tbody>
+ ${[['Public site, 7 pages','Working','No'],['Join request + admin approval','Working','Supabase Auth + profiles table'],['Roles and permissions','Working in UI','Row-level security policies'],['Feed, reactions, comments','Working','posts, reactions, comments tables'],['Photo upload','Stored in this browser','Supabase Storage bucket'],['Video upload','Preview only','Supabase Storage + size limits'],['Adda RSVP, outings, events, polls','Working','Tables + realtime counts'],['Chat','Working, not live','Supabase Realtime'],['Email notifications','Not built','Phase 5']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
+ <div class="card"><h4>Reset demo</h4><p class="mut sm" style="margin:6px 0 10px">Clears everything you changed in this browser and restores the sample community.</p><button class="btn q s" data-act="reset">Reset sample data</button></div></div></div>`},
+admin(){if(!isAdmin())return '<p>Admins only.</p>';const pend=S.members.filter(m=>m.status==='pending'),sup=me().role==='super';
+ return `<div class="col"><div class="card"><h3>Join requests <span class="chip o">${pend.length}</span></h3>${pend.length?pend.map(m=>`<div class="act" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">${av(m)}<div style="flex:1"><b>${esc(m.name)}</b> <span class="chip">${esc(m.rel)}</span><p class="mut sm">${esc(m.email||'')}${m.ref?' · referred by '+esc(m.ref):''} · ${ago(m.joined)}</p><p style="margin-top:4px">${esc(m.bio)}</p><div class="row" style="margin-top:10px"><button class="btn s" data-act="approve" data-id="${m.id}">${ic('check')}Approve</button><button class="btn q s" data-act="reject" data-id="${m.id}">${ic('x')}Decline</button></div></div></div>`).join(''):'<p class="mut" style="margin-top:8px">No pending requests. All caught up!</p>'}</div>
+ <div class="card"><h3>Members & roles</h3><p class="mut sm">${sup?'As Super Admin you can change roles.':'Only the Super Admin can change roles.'}</p><div class="scroll"><table class="stack" style="margin-top:10px"><thead><tr><th>Member</th><th>Connection</th><th>Role</th></tr></thead><tbody>${approved().map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.rel)}</td><td>${sup&&m.id!==me().id?`<select data-act="role" data-id="${m.id}" aria-label="Role for ${esc(m.name)}" style="min-height:38px;padding:6px 10px">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}" ${m.role===k?'selected':''}>${v}</option>`).join('')}</select>`:ROLE[m.role]}</td></tr>`).join('')}</tbody></table></div></div>
+ <div class="card"><h3>Contact messages</h3>${S.contact.length?S.contact.map(c=>`<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><b>${esc(c.name)}</b> <span class="mut sm">${esc(c.email)} · ${ago(c.ts)}</span><p>${esc(c.msg)}</p></div>`).join(''):'<p class="mut" style="margin-top:8px">No messages from the contact page yet.</p>'}</div></div>`}};
+const dmKey=(a,b)=>'dm-'+[a,b].sort().join('-');
+function mgrid(){const q=ui.q.toLowerCase().trim();return approved().filter(m=>!q||m.name.toLowerCase().includes(q)||m.int.some(i=>i.toLowerCase().includes(q))).map(m=>`<div class="card"><div class="row">${av(m,'l')}<div><h4>${esc(m.name)}</h4><span class="chip ${m.role==='member'?'':'o'}">${ROLE[m.role]}</span> <span class="chip">${esc(m.rel)}</span></div></div><p style="margin-top:10px">${m.bio?esc(m.bio):'<span class="mut">Introduction not added yet.</span>'}</p><div class="row" style="margin-top:10px;gap:6px">${m.int.map(i=>`<span class="chip y">${esc(i)}</span>`).join('')}</div>${m.id!==S.session?`<button class="btn q s" style="margin-top:12px" data-act="dm" data-id="${m.id}">${ic('message-circle')}Message</button>`:''}</div>`).join('')||'<p class="mut">No one matches that search.</p>'}
+
+/* ---------- routing ---------- */
+let lastRoute='';
+function route(){const h=location.hash.slice(1)||'home',v=$('#view'),same=h===lastRoute,y=scrollY;lastRoute=h;$('#pnav').classList.remove('open');
+ if(h.startsWith('app-')){if(!me()){location.hash='login';return}
+  $('#top').hidden=true;
+  if(!ok()){v.innerHTML=`<section class="band"><div class="wrap card" style="max-width:640px;text-align:center"><span class="ico y" style="margin:0 auto">${ic('hourglass')}</span><h2 style="margin-top:12px">Almost there, ${esc(first(me().name))}!</h2><p class="mut" style="margin:10px 0 18px">Your join request is waiting for an admin. Once approved, the feed, Sunday Adda and polls open up here. (Demo tip: log in as Dr. Rajeev Kumar Gupta and approve it from the Admin page.)</p><div class="row" style="justify-content:center"><button class="btn" data-act="logout">Back to the public site</button><a class="btn q" href="#login">Switch account</a></div></div></section>`}
+  else v.innerHTML=shell(h.slice(4));
+ }else{$('#top').hidden=false;v.innerHTML=(PUB[h]||PUB.home)();$('#pnav').innerHTML=PNAV.map(([k,l])=>`<a href="#${k}" class="${k===h?'cur':''}">${l}</a>`).join('')+(me()&&ok()?`<a href="#app-home" class="btn s" style="color:#fff">Dashboard</a>`:`<a href="#login" class="btn s" style="color:#fff">Member login</a>`)}
+ window.lucide&&lucide.createIcons();
+ const ml=$('#ml');if(ml)ml.scrollTop=ml.scrollHeight;
+ scrollTo(0,same?y:0)}
+const rr=()=>{lastRoute=location.hash.slice(1)||'home';route()};
+addEventListener('hashchange',route);
+
+/* ---------- actions ---------- */
+function openAlbum(id){const a=S.albums.find(x=>x.id===id);if(!a)return;const inApp=location.hash.startsWith('#app-')&&ok();
+ $('#dlgT').textContent=a.title;
+ $('#dlgB').innerHTML=`<p class="mut sm" style="margin-bottom:12px">${fmt(a.date)} · ${a.pub?'Shown on public site':'Members only'}</p><div class="tiles">${photos(a).map(p=>`<div class="tile" style="cursor:default"><span class="art">${pic(p)}</span></div>`).join('')}</div>
+ ${inApp?`<div class="row" style="margin-top:16px"><label class="btn s" style="margin:0">${ic('image-plus')}Add photos<input type="file" accept="image/*" multiple hidden data-up="${a.id}"></label>${isAdmin()?`<button class="btn q s" data-act="albpub" data-id="${a.id}">${a.pub?'Make members-only':'Show on public site'}</button>`:''}</div><p class="note">Photos are resized and kept in this browser for the demo. With the backend they go to Supabase Storage.</p>`:''}`;
+ window.lucide&&lucide.createIcons();if(!$('#dlg').open)$('#dlg').showModal()}
+function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,900/i.width),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};i.onerror=rej;i.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');if(!b)return;const{act,id}=b.dataset,m=me();
+ if(act==='close'){$('#dlg').close();return}
+ if(act==='album'){openAlbum(id);return}
+ if(act==='login'){S.session=id;save();const u=me();toast(u.status==='approved'?'Welcome back, '+first(u.name)+'!':'Request still pending');location.hash='app-home';if(location.hash==='#app-home')rr();return}
+ if(act==='logout'){S.session=null;save();location.hash='home';rr();return}
+ if(act==='reset'){S=seed();save();toast('Sample data restored');location.hash='home';rr();return}
+ if(!ok())return;
+ if(act==='react'){const p=S.posts.find(x=>x.id===id),k=b.dataset.r,a=p.r[k];a.includes(m.id)?a.splice(a.indexOf(m.id),1):a.push(m.id)}
+ if(act==='delpost'){S.posts=S.posts.filter(x=>x.id!==id);toast('Post deleted')}
+ if(act==='rsvp'){const a=S.adda.find(x=>x.id===id),v=b.dataset.v;if(a.rsvp[m.id]===v)delete a.rsvp[m.id];else{a.rsvp[m.id]=v;if(v==='going')log(m.name+' is going to '+a.title)}}
+ if(act==='trip'){const o=S.outings.find(x=>x.id===id),k=b.dataset.v,other=k==='going'?'int':'going';o[other]=o[other].filter(x=>x!==m.id);if(o[k].includes(m.id))o[k]=o[k].filter(x=>x!==m.id);else{o[k].push(m.id);if(k==='going')log(m.name+' joined '+o.title)}}
+ if(act==='evgo'){const ev=S.events.find(x=>x.id===id);ev.going.includes(m.id)?ev.going=ev.going.filter(x=>x!==m.id):ev.going.push(m.id)}
+ if(act==='evpub'&&isAdmin()){const ev=S.events.find(x=>x.id===id);ev.pub=!ev.pub;toast(ev.pub?'Now visible on the public site':'Now members-only')}
+ if(act==='evf')ui.ev=b.dataset.v;
+ if(act==='vote'){const p=S.polls.find(x=>x.id===id);if(!p.open)return;const i=+b.dataset.i;if(p.votes[m.id]===i)delete p.votes[m.id];else p.votes[m.id]=i}
+ if(act==='closepoll'&&isAdmin())S.polls.find(x=>x.id===id).open=false;
+ if(act==='mq'){ui.q=b.dataset.v}
+ if(act==='ch')ui.ch=b.dataset.v;
+ if(act==='dm'){ui.ch=dmKey(m.id,id);location.hash='app-chat';save();return}
+ if(act==='pin'&&isAdmin()){const n=S.ann.find(x=>x.id===id);n.pin=!n.pin}
+ if(act==='delann'&&isAdmin())S.ann=S.ann.filter(x=>x.id!==id);
+ if(act==='albpub'&&isAdmin()){const a=S.albums.find(x=>x.id===id);a.pub=!a.pub;save();rr();openAlbum(id);toast(a.pub?'Album is now public':'Album is now members-only');return}
+ if(act==='approve'&&isAdmin()){const u=M(id);u.status='approved';u.joined=Date.now();log(u.name+' joined the panchayat. Swagat hai!');toast(u.name+' approved')}
+ if(act==='reject'&&isAdmin()){M(id).status='rejected';toast('Request declined')}
+ save();rr()});
+document.addEventListener('change',async e=>{const t=e.target;
+ if(t.dataset.act==='role'&&me()?.role==='super'){M(t.dataset.id).role=t.value;save();toast('Role updated');rr()}
+ if(t.name==='file'&&t.files[0]){$('#fname')&&($('#fname').textContent=t.files[0].name)}
+ if(t.dataset.up&&t.files.length){const a=S.albums.find(x=>x.id===t.dataset.up);for(const f of t.files){try{a.up.push(await shrink(f))}catch(err){toast('Could not read '+f.name)}}log(me().name+' added photos to '+a.title);save();rr();openAlbum(a.id);toast('Photos added')}});
+document.addEventListener('input',e=>{if(e.target.id==='msearch'){ui.q=e.target.value;$('#mgrid').innerHTML=mgrid();window.lucide&&lucide.createIcons()}});
+document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();const d=Object.fromEntries(new FormData(f)),m=me(),now=Date.now(),list=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
+ if(k==='join'){const em=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email||'');if(!d.name.trim()||!em||!d.bio.trim()){$('#jerr').textContent='Please fill in your name, a valid email and a short hello.';return}
+  if(S.members.some(x=>x.email&&x.email.toLowerCase()===d.email.toLowerCase())){$('#jerr').textContent='A request with this email already exists.';return}
+  const nid='m'+uid();S.members.push({id:nid,name:d.name.trim(),email:d.email.trim(),rel:d.rel,ref:d.ref.trim(),bio:d.bio.trim(),int:list(d.int),role:'member',c:['#2E8BC0','#D9466F','#23907F','#7B6CF0'][S.members.length%4],bday:'',on:false,status:'pending',joined:now});save();
+  f.outerHTML=`<div class="card done"><h3>Request sent!</h3><p style="margin-top:6px">Thanks, ${esc(first(d.name))}. An admin will review your request. In this demo you can <button class="btn s q" data-act="login" data-id="${nid}">see your pending account</button> or log in as an admin to approve yourself.</p></div>`;window.lucide&&lucide.createIcons();return}
+ if(k==='contact'){if(!d.name.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email||'')||!d.msg.trim()){$('#cerr').textContent='Please add your name, a valid email and a message.';return}
+  S.contact.unshift({name:d.name.trim(),email:d.email.trim(),msg:d.msg.trim(),ts:now});save();f.outerHTML=`<div class="card done"><h3>Message received</h3><p style="margin-top:6px">It is in the admins' inbox in the members' area. Nothing was emailed; that comes with the backend.</p></div>`;return}
+ if(!ok())return;
+ if(k==='post'){const file=f.file.files[0];if(!d.text.trim()&&!file){toast('Write something or add a photo');return}const p={id:uid(),by:m.id,text:d.text.trim(),ts:now,r:{like:[],haha:[],wah:[]},cm:[]};
+  if(file){if(file.type.startsWith('video/'))p.vid=URL.createObjectURL(file);else{try{p.img=await shrink(file)}catch(err){toast('Could not read that image');return}}}
+  S.posts.unshift(p);log(m.name+' shared a post');toast(p.vid?'Posted. The video is a preview for this visit only.':'Posted!')}
+ if(k==='comment'){if(!d.text.trim())return;S.posts.find(x=>x.id===f.dataset.id).cm.push({by:m.id,text:d.text.trim(),ts:now});log(m.name+' commented on a post')}
+ if(k==='adda'){S.adda.push({id:uid(),title:d.title,date:d.date,time:d.time,venue:d.venue,note:d.note,rsvp:{[m.id]:'going'}});log(m.name+' planned '+d.title);toast('Adda planned')}
+ if(k==='outing'){S.outings.push({id:uid(),title:d.title,dest:d.dest,date:d.date,cost:+d.cost||0,it:d.it.split('\n').map(s=>s.trim()).filter(Boolean),going:[m.id],int:[],done:false,by:m.id});log(m.name+' proposed an outing: '+d.title);toast('Outing proposed')}
+ if(k==='event'&&isAdmin()){S.events.push({id:uid(),type:d.type,title:d.title,date:d.date,time:d.time,venue:d.venue,pub:!!d.pub,going:[m.id]});log('New event: '+d.title);toast('Event created')}
+ if(k==='poll'){const o=d.opts.split('\n').map(s=>s.trim()).filter(Boolean);if(o.length<2||o.length>6){toast('Add between 2 and 6 options');return}S.polls.unshift({id:uid(),q:d.q,opts:o,votes:{},open:true,by:m.id,ts:now});log(m.name+' started a poll: '+d.q);toast('Poll is live')}
+ if(k==='album'){S.albums.unshift({id:'g'+uid(),title:d.title,kind:d.kind,n:0,pub:false,date:ymd(new Date()),up:[]});toast('Album created. Open it to add photos.')}
+ if(k==='chat'){if(!d.text.trim())return;(S.chat[ui.ch]=S.chat[ui.ch]||[]).push({by:m.id,text:d.text.trim(),ts:now});save();rr();$('#ml input,[data-form=chat] input')?.focus();return}
+ if(k==='ann'&&isAdmin()){S.ann.unshift({id:uid(),title:d.title,body:d.body,by:m.id,ts:now,pin:!!d.pin});toast('Announcement posted')}
+ if(k==='profile'){if(!d.name.trim())return;if(d.bday&&!/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d.bday)){toast('Birthday format: MM-DD, for example 08-24');return}Object.assign(m,{name:d.name.trim(),bio:d.bio.trim(),int:list(d.int),bday:d.bday,c:d.c});toast('Profile saved')}
+ save();rr()});
+$('#mbtn').addEventListener('click',()=>{const n=$('#pnav'),o=n.classList.toggle('open');$('#mbtn').setAttribute('aria-expanded',o)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pnav').classList.contains('open'))$('#pnav').classList.remove('open')});
+route();
+}
+</script>
+</body>
+</html>
