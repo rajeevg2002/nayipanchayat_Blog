@@ -167,9 +167,9 @@ pre,.scroll{overflow-x:auto}
 <div id="toast" role="status"></div>
 
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="pocketbase.umd.js"></script>
 <script>
 {
-const K='np-demo-v3';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
@@ -187,35 +187,39 @@ const ago=t=>{const s=(Date.now()-t)/1000;if(s<60)return'just now';if(s<3600)ret
 const inr=n=>'₹'+Number(n).toLocaleString('en-IN');
 const ROLE={super:'Super Admin',admin:'Community Admin',member:'Member'};
 
-function seed(){
- const H=3600e3,now=Date.now();
- const names=['Durgesh Rai','Ranjeet Singh','Dr. Shailendra Upadhyaya','Abhisek Ranjan Dwivedi','Dr. Rajeev Kumar Gupta','Balbeer Singh','Ritesh Srivastava','Umesh Jaiswal','Anjani Kumar Singh','Amrendra Singh','Sivendra Kumar Singh','Sunil Kumar Singh','Anurag Singh'];
- const cols=['#E8603A','#7B6CF0','#23907F','#D9466F','#3A6FD0','#C08A0A','#6352D9','#D7701C','#138A72','#B93A2E','#4F6189','#A24DBB','#2E8BC0'];
- const members=names.map((name,i)=>({id:'m'+(i+1),name,role:i===4?'super':'member',c:cols[i],bio:'',int:[],bday:'',on:false,rel:'Panchayat member',status:'approved',joined:now-30*24*H}));
- members.push({id:'m99',name:'Demo Guest',role:'member',c:'#5B6C8F',bio:'Sample join request to try the approval flow. Approve or decline it from the Admin page.',int:[],bday:'',on:false,rel:'Friend of a member',ref:'',email:'guest@example.com',status:'pending',joined:now-5*H});
- const sun=ymd(addDays(sunK)),R='m5';
- return {v:3,session:null,members,
- adda:[{id:'a1',title:'Sunday Chai Adda',date:sun,time:'5:30 PM',venue:'Clubhouse lawn, Palm Paradise',note:'Chai, gupshup aur agle trip ki planning.',rsvp:{}}],
- outings:[{id:'o1',title:'Lakeside Sunset Ride',dest:'Lakeside promenade',date:ymd(addDays(sunK+6)),cost:650,it:['3:30 PM: meet at the main gate','4:30 PM: boating','6:00 PM: sunset chai','8:00 PM: dinner on the way back'],going:[],int:[],done:false,by:R}],
- events:[{id:'e3',type:'Gathering',title:'Welcome Evening: Panchayat Goes Online',date:ymd(addDays(16)),time:'6:00 PM',venue:'Clubhouse lawn',pub:true,going:[]},
-  {id:'e4',type:'Festival',title:'Winter Bonfire Night',date:ymd(addDays(28)),time:'7:30 PM',venue:'Central park, Palm Paradise',pub:true,going:[]},
-  {id:'e2',type:'Dinner',title:'Potluck Dinner',date:ymd(addDays(9)),time:'8:30 PM',venue:'Clubhouse',pub:false,going:[]}],
- polls:[{id:'p1',q:'Where should we go this Sunday?',opts:['Clubhouse lawn','Terrace','A café in the market','Lakeside promenade'],votes:{},open:true,by:R,ts:now-2*H},
-  {id:'p2',q:'Which destination for the next outing?',opts:['Hill station weekend','Wildlife safari','Heritage city day trip'],votes:{},open:true,by:R,ts:now-3*H}],
- posts:[{id:'x1',by:R,text:'Panchayat ab online hai! Photos daaliye, polls mein vote kijiye aur Sunday Adda ke liye RSVP kijiye. Apni profile mein apna parichay, shauk aur janamdin zaroor bhariye.',ts:now-H,r:{like:[],haha:[],wah:[]},cm:[]}],
- albums:[{id:'g1',title:'Sunday Adda',kind:'adda',n:8,pub:true,date:ymd(addDays(-7)),up:[]},
-  {id:'g5',title:'Diwali Night',kind:'party',n:9,pub:true,date:ymd(addDays(-25)),up:[]},
-  {id:'g2',title:'Outings',kind:'lake',n:10,pub:true,date:ymd(addDays(-60)),up:[]},
-  {id:'g3',title:'Birthday Celebrations',kind:'party',n:6,pub:false,date:ymd(addDays(-90)),up:[]},
-  {id:'g4',title:'Holi Colours',kind:'holi',n:12,pub:true,date:ymd(addDays(-260)),up:[]}],
- ann:[{id:'n1',title:'Welcome to Nayi Panchayat online!',body:'Our WhatsApp chaos now has a proper home. Post photos, vote in polls and RSVP for addas here. Be kind, be funny, no forwards.',by:R,ts:now-2*H,pin:true}],
- chat:{general:[],trips:[],food:[]},
- act:[],
- contact:[]};
+const pb=new PocketBase(location.origin);pb.autoCancellation(false);
+let S={members:[],adda:[],outings:[],events:[],polls:[],posts:[],albums:[],ann:[],chat:{},act:[],contact:[],session:null,active:new Set()},RAW={rx:[],rs:[],tj:[],ej:[],vt:[]};
+const tsOf=r=>Date.parse(String(r&&r.created||'').replace(' ','T'))||Date.now();
+const mapU=u=>({id:u.id,name:u.name||'Member',role:u.role||'member',status:u.status||'approved',c:u.color||'#7B6CF0',bio:u.bio||'',int:Array.isArray(u.interests)?u.interests:[],bday:u.bday||'',rel:u.rel||'',ref:u.ref||'',joined:tsOf(u)});
+const all=(c,o={})=>pb.collection(c).getFullList({batch:500,...o}).catch(e=>{if(e&&e.status&&e.status!==403&&e.status!==404)console.warn(c,e);return[]});
+const furl=(r,f)=>f?pb.files.getURL(r,f):'';
+async function load(){
+ if(pb.authStore.isValid){try{await pb.collection('users').authRefresh()}catch(e){pb.authStore.clear()}}
+ const rec=pb.authStore.isValid?pb.authStore.record:null,appr=!!rec&&rec.status==='approved';
+ S.session=rec?rec.id:null;
+ const [pm,addas,outs,evs,albs,phs]=await Promise.all([all('public_members'),all('addas',{sort:'date'}),all('outings',{sort:'date'}),all('events',{sort:'date'}),all('albums',{sort:'-created'}),all('photos',{sort:'created'})]);
+ let users=[],posts=[],cms=[],rx=[],rs=[],tj=[],ej=[],pl=[],vt=[],an=[],msg=[],ct=[];
+ if(appr)[users,posts,cms,rx,rs,tj,ej,pl,vt,an,msg,ct]=await Promise.all([all('users',{sort:'name'}),all('posts',{sort:'-created'}),all('comments',{sort:'created'}),all('reactions'),all('rsvps'),all('trip_joins'),all('event_joins'),all('polls',{sort:'-created'}),all('votes'),all('announcements',{sort:'-created'}),all('messages',{sort:'created'}),all('contact_messages',{sort:'-created'})]);
+ RAW={rx,rs,tj,ej,vt};
+ S.members=appr?users.map(mapU):pm.map(u=>({...mapU(u),status:'approved'}));
+ if(rec&&!S.members.some(m=>m.id===rec.id))S.members.push(mapU(rec));
+ S.adda=addas.map(a=>({id:a.id,title:a.title,date:a.date,time:a.time,venue:a.venue,note:a.note,by:a.created_by,rsvp:Object.fromEntries(rs.filter(r=>r.adda===a.id).map(r=>[r.user,r.status]))}));
+ S.outings=outs.map(o=>({id:o.id,title:o.title,dest:o.dest,date:o.date,cost:o.cost||0,it:Array.isArray(o.itinerary)?o.itinerary:[],done:!!o.done,by:o.created_by,going:tj.filter(t=>t.outing===o.id&&t.kind==='going').map(t=>t.user),int:tj.filter(t=>t.outing===o.id&&t.kind==='int').map(t=>t.user)}));
+ S.events=evs.map(e=>({id:e.id,type:e.type,title:e.title,date:e.date,time:e.time,venue:e.venue,pub:!!e.pub,going:ej.filter(j=>j.event===e.id).map(j=>j.user)}));
+ S.polls=pl.map(p=>({id:p.id,q:p.q,opts:Array.isArray(p.opts)?p.opts:[],open:!!p.open,by:p.created_by,ts:tsOf(p),votes:Object.fromEntries(vt.filter(v=>v.poll===p.id).map(v=>[v.user,v.choice]))}));
+ S.posts=posts.map(p=>({id:p.id,by:p.author,text:p.text||'',img:furl(p,p.image),ts:tsOf(p),r:Object.fromEntries(['like','haha','wah'].map(k=>[k,rx.filter(x=>x.post===p.id&&x.kind===k).map(x=>x.user)])),cm:cms.filter(c=>c.post===p.id).map(c=>({by:c.author,text:c.text,ts:tsOf(c)}))}));
+ S.albums=albs.map(a=>({id:a.id,title:a.title,kind:a.kind||'adda',pub:!!a.pub,by:a.created_by,date:a.date||ymd(new Date(tsOf(a))),up:phs.filter(p=>p.album===a.id).map(p=>({id:p.id,src:furl(p,p.image),by:p.uploaded_by}))}));
+ S.ann=an.map(n=>({id:n.id,title:n.title,body:n.body,by:n.author,ts:tsOf(n),pin:!!n.pin}));
+ S.chat={general:[],trips:[],food:[]};for(const m of msg)(S.chat[m.channel]=S.chat[m.channel]||[]).push({by:m.author,text:m.text,ts:tsOf(m)});
+ S.contact=ct.map(c=>({name:c.name,email:c.email,msg:c.msg,ts:tsOf(c)}));
+ const nm=id=>M(id).name;
+ S.act=[...posts.map(p=>({ts:tsOf(p),text:nm(p.author)+' shared a post'})),...cms.map(c=>({ts:tsOf(c),text:nm(c.author)+' commented on a post'})),
+  ...rs.filter(r=>r.status==='going').map(r=>({ts:tsOf(r),text:nm(r.user)+' is going to '+((S.adda.find(a=>a.id===r.adda)||{}).title||'an adda')})),
+  ...tj.filter(t=>t.kind==='going').map(t=>({ts:tsOf(t),text:nm(t.user)+' joined '+((S.outings.find(o=>o.id===t.outing)||{}).title||'an outing')})),
+  ...pl.map(p=>({ts:tsOf(p),text:nm(p.created_by)+' started a poll: '+p.q})),
+  ...users.filter(u=>u.status==='approved').map(u=>({ts:tsOf(u),text:(u.name||'A member')+' joined the panchayat'}))].sort((a,b)=>b.ts-a.ts).slice(0,30);
+ S.active=new Set([...posts,...cms,...rs,...tj,...vt,...msg].filter(r=>Date.now()-tsOf(r)<7*864e5).map(r=>r.author||r.user));
 }
-let S;try{S=JSON.parse(localStorage.getItem(K))}catch(e){}
-if(!S||S.v!==3)S=seed();
-const save=()=>{try{localStorage.setItem(K,JSON.stringify(S,(k,v)=>k==='vid'?undefined:v))}catch(e){toast('Browser storage is full, so this change lasts for this visit only')}};
 const M=id=>S.members.find(m=>m.id===id)||{id:'',name:'Former member',c:'#888',int:[],role:'member'};
 const me=()=>S.session?S.members.find(m=>m.id===S.session):null;
 const ok=()=>{const m=me();return m&&m.status==='approved'};
@@ -264,7 +268,7 @@ function art(kind,seed){
  if(kind==='holi'){g+=Array.from({length:9},()=>`<circle cx="${x(160)}" cy="${x(110)}" r="${8+ +x(22)}" fill="${['#FF7849','#FFC857','#8B7CF6','#E0567A','#2F9E8F'][+x(4.9)]}" opacity=".75"/>`).join('')}
  return `<svg viewBox="0 0 160 110" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
 }
-const photos=a=>[...Array.from({length:a.n},(_,i)=>({art:[a.kind,i+a.id.charCodeAt(1)*3]})),...a.up.map(u=>({src:u}))];
+const photos=a=>a.up.length?a.up:[{art:[a.kind,[...a.id].reduce((s,c)=>s+c.charCodeAt(0),0)]}];
 const pic=p=>p.src?`<img src="${esc(p.src)}" alt="Member photo">`:art(p.art[0],p.art[1]);
 
 /* ---------- public site ---------- */
@@ -272,13 +276,13 @@ const PNAV=[['home','Home'],['about','About'],['community','Our Community'],['ev
 const pubEvents=()=>S.events.filter(e=>e.pub&&pd(e.date)>=addDays(-1)).sort((a,b)=>a.date.localeCompare(b.date));
 const nextAdda=()=>S.adda.filter(a=>pd(a.date)>=addDays(-1)).sort((a,b)=>a.date.localeCompare(b.date))[0];
 const futureOut=()=>S.outings.filter(o=>!o.done).sort((a,b)=>a.date.localeCompare(b.date));
-const foot=()=>`<footer><div class="wrap"><div><b style="font-family:var(--fd);font-size:20px;color:#fff">Nayi Panchayat</b><p>अपनी पंचायत, अपनी मस्ती! · nayipanchayat.fun</p></div><p>A private club for Palm Paradise residents and invited friends.<br>Member names are real; photos shown are illustrations until members upload their own.</p></div></footer>`;
+const foot=()=>`<footer><div class="wrap"><div><b style="font-family:var(--fd);font-size:20px;color:#fff">Nayi Panchayat</b><p>अपनी पंचायत, अपनी मस्ती! · nayipanchayat.fun</p></div><p>A private club for Palm Paradise residents and invited friends.<br>Album covers are illustrations until members upload their own photos.</p></div></footer>`;
 const PUB={
-home(){const a=nextAdda(),ap=approved(),ph=S.albums.filter(x=>x.pub).reduce((s,x)=>s+x.n+x.up.length,0),ev=pubEvents();
+home(){const a=nextAdda(),ap=approved(),ph=S.albums.filter(x=>x.pub).reduce((s,x)=>s+x.up.length,0),ev=pubEvents();
  const live=[...ev.slice(0,2).map(e=>({i:'party-popper',c:'',t:e.title,d:`${e.type} · ${fmt(e.date)}, ${e.time}`})),
   ...S.polls.filter(p=>p.open).slice(0,1).map(p=>({i:'vote',c:'p',t:'Members are voting: '+p.q,d:Object.keys(p.votes).length+' votes so far'})),
   ...futureOut().slice(0,1).map(o=>({i:'map',c:'y',t:o.title+' is filling up',d:o.going.length+' going · '+fmt(o.date)})),
-  ...S.albums.filter(x=>x.pub).slice(0,1).map(x=>({i:'images',c:'p',t:'New album: '+x.title,d:(x.n+x.up.length)+' photos'})),
+  ...S.albums.filter(x=>x.pub).slice(0,1).map(x=>({i:'images',c:'p',t:'Album: '+x.title,d:x.up.length+' photos'})),
   {i:'users',c:'y',t:ap.length+' members and counting',d:'Residents, families and invited friends'}];
  return `<section class="hero band"><div class="hin"><div><p class="kick">Palm Paradise ka digital adda</p><h1>NAYI PANCHAYAT</h1><p class="tag">जहाँ मिलते हैं यार, बनती हैं यादें!</p>
  <p class="lead">A small community. Big connections. Unlimited fun. Sunday addas, weekend trips, birthday surprises and the group's best jokes, all in one place for residents and their invited friends.</p>
@@ -310,19 +314,20 @@ events(){return `<section class="band"><div class="wrap"><h2>Events & activities
  <div class="grid" style="margin-top:24px">${pubEvents().map(e=>`<div class="card adda"><div class="dbox"><b>${dnum(e.date)}</b><span>${mon(e.date)}</span></div><div><span class="chip y">${esc(e.type)}</span><h4 style="margin-top:6px">${esc(e.title)}</h4><p class="mut sm">${fmt(e.date)} · ${esc(e.time)}<br>${esc(e.venue)}</p></div></div>`).join('')||'<p class="mut">No public events right now.</p>'}</div>
  <h3 style="margin-top:40px">Upcoming outings</h3><div class="grid" style="margin-top:16px">${futureOut().map(o=>`<div class="card"><span class="ico y">${ic('map')}</span><h4 style="margin-top:10px">${esc(o.title)}</h4><p class="mut sm">${fmt(o.date)} · ${esc(o.dest)}</p><p class="sm" style="margin-top:6px">${o.going.length} going · about ${inr(o.cost)} per head</p></div>`).join('')}</div></div></section>${foot()}`},
 gallery(){return `<section class="band"><div class="wrap"><h2>Photo & video gallery</h2><p class="mut" style="margin:8px 0 24px">Albums the members chose to share publicly. Tap one to open it.</p>${albumTiles(S.albums.filter(x=>x.pub))}</div></section>${foot()}`},
-join(){return `<section class="band"><div class="wrap two" style="align-items:start"><div><h2>Join our community</h2><p class="mut" style="margin-top:10px;max-width:46ch">Send a request and a Community Admin will review it. Once approved, you can log in and see the members' area: feed, Sunday Adda RSVPs, polls, chat and private albums.</p>
+join(){return `<section class="band"><div class="wrap two" style="align-items:start"><div><h2>Join our community</h2><p class="mut" style="margin-top:10px;max-width:46ch">Send a request and an admin will review it. Once approved, log in with your email and password to see the members' area: feed, Sunday Adda RSVPs, polls, chat and private albums.</p>
  <ul class="lst" style="margin-top:20px"><li><span class="ico">${ic('send')}</span>Submit this form</li><li><span class="ico p">${ic('shield-check')}</span>An admin checks who referred you</li><li><span class="ico y">${ic('party-popper')}</span>Approved: welcome to the adda</li></ul></div>
  <form class="card" data-form="join" novalidate><div class="f2"><div class="fld"><label for="jn">Full name *</label><input id="jn" name="name" required autocomplete="name"></div><div class="fld"><label for="je">Email *</label><input id="je" name="email" type="email" required autocomplete="email"></div></div>
  <div class="f2"><div class="fld"><label for="jr">How are you connected? *</label><select id="jr" name="rel"><option>Resident</option><option>Family of a member</option><option>Friend of a member</option></select></div><div class="fld"><label for="jf">Referred by</label><input id="jf" name="ref" placeholder="A member's name"></div></div>
  <div class="fld"><label for="jb">Say hello in two lines *</label><textarea id="jb" name="bio" required maxlength="280"></textarea></div>
  <div class="fld"><label for="ji">Interests (comma separated)</label><input id="ji" name="int" placeholder="Cricket, music, food walks"></div>
+ <div class="f2"><div class="fld"><label for="jp">Password * (8+ characters)</label><input id="jp" name="password" type="password" minlength="8" required autocomplete="new-password"></div><div class="fld"><label for="jp2">Confirm password *</label><input id="jp2" name="password2" type="password" required autocomplete="new-password"></div></div>
  <p class="mut sm" id="jerr" role="alert"></p><button class="btn" type="submit">${ic('send')}Send join request</button></form></div></section>${foot()}`},
-contact(){return `<section class="band"><div class="wrap two" style="align-items:start"><div><h2>Contact the panchayat</h2><p class="mut" style="margin-top:10px">Questions, a collaboration idea, or want to bring a friend to an adda? Leave a message for the admins.</p><p style="margin-top:18px"><b>Planned email:</b> hello@nayipanchayat.fun</p><p class="note">The email address goes live once mail is set up on Hostinger. Until then, messages sent here go to the admin inbox in the members' area.</p></div>
+contact(){return `<section class="band"><div class="wrap two" style="align-items:start"><div><h2>Contact the panchayat</h2><p class="mut" style="margin-top:10px">Questions, a collaboration idea, or want to bring a friend to an adda? Leave a message for the admins.</p><p style="margin-top:18px"><b>Planned email:</b> hello@nayipanchayat.fun</p><p class="note">The email address goes live once mail is set up on Hostinger. Messages sent here reach the admin inbox in the members' area.</p></div>
  <form class="card" data-form="contact" novalidate><div class="fld"><label for="cn">Name *</label><input id="cn" name="name" required></div><div class="fld"><label for="ce">Email *</label><input id="ce" name="email" type="email" required></div><div class="fld"><label for="cm">Message *</label><textarea id="cm" name="msg" required></textarea></div><p class="mut sm" id="cerr" role="alert"></p><button class="btn" type="submit">${ic('send')}Send message</button></form></div></section>${foot()}`},
-login(){const ms=S.members.filter(m=>m.status!=='rejected');return `<section class="band"><div class="wrap" style="max-width:760px"><h2>Member login</h2><p class="mut" style="margin:8px 0 20px">Demo mode: pick an account to see what each role sees. Real email-and-password sign-in through Supabase Auth replaces this picker in Phase 2.</p>
- <div class="grid">${ms.map(m=>`<button class="card act" style="text-align:left;cursor:pointer;font:inherit;color:inherit" data-act="login" data-id="${m.id}">${av(m)}<div><b>${esc(m.name)}</b><p class="sm mut">${m.status==='pending'?'Join request pending':ROLE[m.role]}</p></div></button>`).join('')}</div>
- <p class="note">Not a member yet? <a href="#join">Request to join</a>.</p></div></section>${foot()}`}};
-function albumTiles(list){return `<div class="tiles">${list.map(a=>{const p=photos(a);return `<button class="tile" data-act="album" data-id="${a.id}"><span class="art">${pic(p[p.length-1])}</span><div><b>${esc(a.title)}</b><p class="mut sm">${p.length} photos · ${fmt(a.date)}${a.pub?'':' · members only'}</p></div></button>`}).join('')}</div>`}
+login(){return `<section class="band"><div class="wrap" style="max-width:520px"><h2>Member login</h2><p class="mut" style="margin:8px 0 20px">Sign in with the email and password you joined with.</p>
+ <form class="card" data-form="login"><div class="fld"><label for="le">Email</label><input id="le" name="email" type="email" required autocomplete="email"></div><div class="fld"><label for="lp">Password</label><input id="lp" name="password" type="password" required autocomplete="current-password"></div><p class="mut sm" id="lerr" role="alert"></p><button class="btn" type="submit">${ic('log-in')}Log in</button></form>
+ <p class="note">New here? <a href="#join">Request to join</a>. Forgot your password? Ask the Super Admin to reset it.</p></div></section>${foot()}`}};
+function albumTiles(list){return `<div class="tiles">${list.map(a=>{const p=photos(a);return `<button class="tile" data-act="album" data-id="${a.id}"><span class="art">${pic(p[p.length-1])}</span><div><b>${esc(a.title)}</b><p class="mut sm">${a.up.length} photos · ${fmt(a.date)}${a.pub?'':' · members only'}</p></div></button>`}).join('')}</div>`}
 
 /* ---------- members' area ---------- */
 const SECS=[['home','house','Home'],['feed','newspaper','Feed'],['adda','coffee','Sunday Adda'],['outings','map','Outings'],['events','party-popper','Events'],['polls','vote','Polls'],['members','users','Members'],['gallery','images','Gallery'],['chat','message-circle','Chat'],['announce','megaphone','Announcements'],['profile','settings','Settings']];
@@ -330,16 +335,16 @@ function shell(sec){const m=me(),secs=isAdmin()?[...SECS,['admin','shield-check'
  return `<div class="app"><aside class="side"><a class="logo" href="#home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FF7849"/><path d="M8 27c4-9 20-9 24 0" fill="none" stroke="#FFC857" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="17" r="3.4" fill="#17233B"/><circle cx="20" cy="14" r="3.4" fill="#fff"/><circle cx="27" cy="17" r="3.4" fill="#17233B"/></svg>Nayi Panchayat</a>
  <nav>${secs.map(([k,i,l])=>`<a href="#app-${k}" class="${k===t[0]?'cur':''}">${ic(i)}<span>${l}</span></a>`).join('')}</nav><button class="out" data-act="logout">${ic('log-out')}Log out</button></aside>
  <main class="main"><div class="bar"><h2>${t[0]==='home'?'Dashboard':t[2]}</h2><div class="who">${av(m)}<div><div>${esc(m.name)}</div><span class="chip ${m.role==='member'?'':'o'}">${ROLE[m.role]}</span></div><button class="btn q s" data-act="logout" aria-label="Log out">${ic('log-out')}</button></div></div>
- ${(SEC[t[0]]||SEC.home)()}<p class="demo">Demo mode: everything you do here is saved in this browser only and is visible to nobody else. Shared data, real logins, media storage and live chat arrive when the Supabase backend is connected.</p></main>
+ ${(SEC[t[0]]||SEC.home)()}<p class="demo">Members' area: only approved members can see what is posted here.</p></main>
  <aside class="rp">${right()}</aside></div>`}
 function right(){const a=nextAdda(),soon=approved().filter(m=>m.bday).map(m=>{const[mo,d]=m.bday.split('-').map(Number);let x=new Date(new Date().getFullYear(),mo-1,d,12);if(x<addDays(-1))x.setFullYear(x.getFullYear()+1);return{m,x}}).sort((p,q)=>p.x-q.x).slice(0,4);
  const tr=[...S.posts].sort((p,q)=>(q.cm.length*2+Object.values(q.r).flat().length)-(p.cm.length*2+Object.values(p.r).flat().length)).slice(0,3);
  return `<div class="card"><h4>Next community meetup</h4>${a?`<p style="margin-top:6px"><b>${esc(a.title)}</b></p><p class="mut sm">${fmt(a.date)} · ${esc(a.time)}<br>${esc(a.venue)}</p><a class="btn s" style="margin-top:10px" href="#app-adda">RSVP</a>`:'<p class="mut sm">Nothing planned yet.</p>'}</div>
  <div class="card"><h4>Upcoming birthdays</h4><ul class="lst" style="margin-top:10px">${soon.map(({m,x})=>`<li>${av(m,'xs')}<div><b class="sm">${esc(m.name)}</b><p class="mut sm">${x.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</p></div></li>`).join('')||'<li class="mut sm">No birthdays added yet. Members can add theirs in Settings.</li>'}</ul></div>
- <div class="card"><h4>Online now</h4><div class="row" style="margin-top:10px">${approved().filter(m=>m.on||m.id===S.session).map(m=>`<span style="position:relative">${av(m,'xs')}<i style="position:absolute;right:0;bottom:0;width:10px;height:10px;border-radius:50%;background:#22c55e;border:2px solid var(--card)"></i></span>`).join('')}</div></div>
+ <div class="card"><h4>Active this week</h4><div class="row" style="margin-top:10px">${approved().filter(m=>S.active.has(m.id)).map(m=>av(m,'xs')).join('')||'<span class="mut sm">Be the first to post this week!</span>'}</div></div>
  <div class="card"><h4>Trending discussions</h4><ul class="lst" style="margin-top:10px">${tr.map(p=>`<li><span class="ico p" style="width:34px;height:34px">${ic('trending-up')}</span><a class="sm" href="#app-feed" style="text-decoration:none">${esc(p.text.slice(0,58))}${p.text.length>58?'…':''}</a></li>`).join('')}</ul></div>`}
 const postForm=()=>`<form class="card" data-form="post"><div class="row" style="align-items:flex-start;flex-wrap:nowrap">${av(me())}<textarea name="text" placeholder="Kya chal raha hai, ${esc(first(me().name))}? Share a moment, a joke or a plan." aria-label="Write a post" style="min-height:70px"></textarea></div>
- <div class="row" style="justify-content:space-between;margin-top:10px"><label class="btn q s" style="margin:0">${ic('image-plus')}Photo / video<input type="file" name="file" accept="image/*,video/*" hidden></label><span class="sm mut" id="fname"></span><button class="btn s" type="submit">${ic('send')}Post</button></div></form>`;
+ <div class="row" style="justify-content:space-between;margin-top:10px"><label class="btn q s" style="margin:0">${ic('image-plus')}Photo<input type="file" name="file" accept="image/*" hidden></label><span class="sm mut" id="fname"></span><button class="btn s" type="submit">${ic('send')}Post</button></div></form>`;
 function postHTML(p){const a=M(p.by),m=me(),R=[['like','thumbs-up','Like'],['haha','laugh','Haha'],['wah','sparkles','Wah!']];
  return `<article class="card post"><div class="ph">${av(a)}<div style="flex:1"><b>${esc(a.name)}</b><p class="mut sm">${ago(p.ts)}</p></div>${p.by===m.id||isAdmin()?`<button class="x" data-act="delpost" data-id="${p.id}" aria-label="Delete post">${ic('trash-2')}</button>`:''}</div>
  <p style="white-space:pre-wrap">${esc(p.text)}</p>${p.img?`<div class="media"><img src="${esc(p.img)}" alt="Photo shared by ${esc(a.name)}"></div>`:''}${p.art?`<div class="media">${art(p.art[0],p.art[1])}</div>`:''}${p.vid?`<div class="media"><video src="${esc(p.vid)}" controls></video></div>`:''}
@@ -382,9 +387,9 @@ announce(){return `<div class="col">${isAdmin()?fieldset('ann',`${inp('title','T
  ${[...S.ann].sort((a,b)=>b.pin-a.pin||b.ts-a.ts).map(n=>`<div class="card act"><span class="ico ${n.pin?'':'p'}">${ic(n.pin?'pin':'megaphone')}</span><div style="flex:1"><div class="row" style="justify-content:space-between"><h4>${esc(n.title)}</h4>${n.pin?'<span class="chip o">Pinned</span>':''}</div><p style="margin-top:4px">${esc(n.body)}</p><p class="mut sm" style="margin-top:6px">${esc(M(n.by).name)} · ${ago(n.ts)}</p>${isAdmin()?`<div class="row" style="margin-top:8px"><button class="btn q s" data-act="pin" data-id="${n.id}">${n.pin?'Unpin':'Pin'}</button><button class="btn q s" data-act="delann" data-id="${n.id}">Delete</button></div>`:''}</div></div>`).join('')}</div>`},
 profile(){const m=me();return `<div class="two" style="align-items:start"><form class="card" data-form="profile"><h3 style="margin-bottom:14px">Your profile</h3>${inp('name','Display name *','text','required value="'+esc(m.name)+'"')}<div class="fld"><label for="f-bio">Short introduction</label><textarea id="f-bio" name="bio" maxlength="280">${esc(m.bio)}</textarea></div>${inp('int','Interests (comma separated)','text','value="'+esc(m.int.join(', '))+'"')}
  <div class="f2">${inp('bday','Birthday (day and month)','text','placeholder="MM-DD" value="'+esc(m.bday)+'" pattern="\\d{2}-\\d{2}"')}<div class="fld"><label for="f-c">Avatar colour</label><input id="f-c" name="c" type="color" value="${esc(m.c)}" style="padding:4px"></div></div><button class="btn" type="submit">Save profile</button></form>
- <div class="col"><div class="card"><h3>Build status</h3><div class="scroll"><table class="stack" style="margin-top:10px"><thead><tr><th>Feature</th><th>In this demo</th><th>Needs backend</th></tr></thead><tbody>
- ${[['Public site, 7 pages','Working','No'],['Join request + admin approval','Working','Supabase Auth + profiles table'],['Roles and permissions','Working in UI','Row-level security policies'],['Feed, reactions, comments','Working','posts, reactions, comments tables'],['Photo upload','Stored in this browser','Supabase Storage bucket'],['Video upload','Preview only','Supabase Storage + size limits'],['Adda RSVP, outings, events, polls','Working','Tables + realtime counts'],['Chat','Working, not live','Supabase Realtime'],['Email notifications','Not built','Phase 5']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>
- <div class="card"><h4>Reset demo</h4><p class="mut sm" style="margin:6px 0 10px">Clears everything you changed in this browser and restores the sample community.</p><button class="btn q s" data-act="reset">Reset sample data</button></div></div></div>`},
+ <div class="col"><div class="card"><h3>Your account</h3><p class="mut sm" style="margin-top:6px">Role: ${ROLE[m.role]}. Your email is never shown to other members. Forgot your password? The Super Admin can reset it from the backend dashboard.</p></div>
+ <div class="card"><h3>What's live</h3><div class="scroll"><table class="stack" style="margin-top:10px"><thead><tr><th>Feature</th><th>Status</th></tr></thead><tbody>
+ ${[['Login, join requests, approval','Live'],['Feed, photos, reactions, comments','Live'],['Sunday Adda, outings, events, polls','Live'],['Gallery uploads','Live'],['Chat','Live, updates automatically'],['Video upload','Not yet'],['Email notifications and password reset email','Not yet']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></div></div>`},
 admin(){if(!isAdmin())return '<p>Admins only.</p>';const pend=S.members.filter(m=>m.status==='pending'),sup=me().role==='super';
  return `<div class="col"><div class="card"><h3>Join requests <span class="chip o">${pend.length}</span></h3>${pend.length?pend.map(m=>`<div class="act" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">${av(m)}<div style="flex:1"><b>${esc(m.name)}</b> <span class="chip">${esc(m.rel)}</span><p class="mut sm">${esc(m.email||'')}${m.ref?' · referred by '+esc(m.ref):''} · ${ago(m.joined)}</p><p style="margin-top:4px">${esc(m.bio)}</p><div class="row" style="margin-top:10px"><button class="btn s" data-act="approve" data-id="${m.id}">${ic('check')}Approve</button><button class="btn q s" data-act="reject" data-id="${m.id}">${ic('x')}Decline</button></div></div></div>`).join(''):'<p class="mut" style="margin-top:8px">No pending requests. All caught up!</p>'}</div>
  <div class="card"><h3>Members & roles</h3><p class="mut sm">${sup?'As Super Admin you can change roles.':'Only the Super Admin can change roles.'}</p><div class="scroll"><table class="stack" style="margin-top:10px"><thead><tr><th>Member</th><th>Connection</th><th>Role</th></tr></thead><tbody>${approved().map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.rel)}</td><td>${sup&&m.id!==me().id?`<select data-act="role" data-id="${m.id}" aria-label="Role for ${esc(m.name)}" style="min-height:38px;padding:6px 10px">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}" ${m.role===k?'selected':''}>${v}</option>`).join('')}</select>`:ROLE[m.role]}</td></tr>`).join('')}</tbody></table></div></div>
@@ -397,7 +402,7 @@ let lastRoute='';
 function route(){const h=location.hash.slice(1)||'home',v=$('#view'),same=h===lastRoute,y=scrollY;lastRoute=h;$('#pnav').classList.remove('open');
  if(h.startsWith('app-')){if(!me()){location.hash='login';return}
   $('#top').hidden=true;
-  if(!ok()){v.innerHTML=`<section class="band"><div class="wrap card" style="max-width:640px;text-align:center"><span class="ico y" style="margin:0 auto">${ic('hourglass')}</span><h2 style="margin-top:12px">Almost there, ${esc(first(me().name))}!</h2><p class="mut" style="margin:10px 0 18px">Your join request is waiting for an admin. Once approved, the feed, Sunday Adda and polls open up here. (Demo tip: log in as Dr. Rajeev Kumar Gupta and approve it from the Admin page.)</p><div class="row" style="justify-content:center"><button class="btn" data-act="logout">Back to the public site</button><a class="btn q" href="#login">Switch account</a></div></div></section>`}
+  if(!ok()){v.innerHTML=`<section class="band"><div class="wrap card" style="max-width:640px;text-align:center"><span class="ico y" style="margin:0 auto">${ic('hourglass')}</span><h2 style="margin-top:12px">${me().status==='rejected'?'Sorry, '+esc(first(me().name)):'Almost there, '+esc(first(me().name))+'!'}</h2><p class="mut" style="margin:10px 0 18px">${me().status==='rejected'?'Your join request was not approved. Please contact an admin if you think this is a mistake.':'Your join request is waiting for an admin. Once approved, the feed, Sunday Adda, polls and chat open up here. Check back soon.'}</p><div class="row" style="justify-content:center"><button class="btn" data-act="logout">Back to the public site</button><a class="btn q" href="#login">Switch account</a></div></div></section>`}
   else v.innerHTML=shell(h.slice(4));
  }else{$('#top').hidden=false;v.innerHTML=(PUB[h]||PUB.home)();$('#pnav').innerHTML=PNAV.map(([k,l])=>`<a href="#${k}" class="${k===h?'cur':''}">${l}</a>`).join('')+(me()&&ok()?`<a href="#app-home" class="btn s" style="color:#fff">Dashboard</a>`:`<a href="#login" class="btn s" style="color:#fff">Member login</a>`)}
  window.lucide&&lucide.createIcons();
@@ -407,67 +412,83 @@ const rr=()=>{lastRoute=location.hash.slice(1)||'home';route()};
 addEventListener('hashchange',route);
 
 /* ---------- actions ---------- */
-function openAlbum(id){const a=S.albums.find(x=>x.id===id);if(!a)return;const inApp=location.hash.startsWith('#app-')&&ok();
+/* ---------- actions ---------- */
+const C=n=>pb.collection(n);
+const errMsg=e=>{const d=e&&e.response&&e.response.data;if(d&&typeof d==='object'){const k=Object.keys(d)[0];if(k&&d[k]&&d[k].message)return k+': '+d[k].message}return (e&&e.response&&e.response.message)||(e&&e.message)||'Something went wrong. Please try again.'};
+let busy=false,subbed=false;
+async function act(fn,msg){if(busy)return;busy=true;try{await fn();await load();rr();if(msg)toast(msg)}catch(e){toast(errMsg(e))}finally{busy=false}}
+async function live(){if(subbed||!ok())return;subbed=true;try{await C('messages').subscribe('*',async()=>{if(location.hash==='#app-chat'&&!busy){await load();rr()}})}catch(e){subbed=false}}
+function openAlbum(id){const a=S.albums.find(x=>x.id===id);if(!a)return;const inApp=location.hash.startsWith('#app-')&&ok(),m=me();
  $('#dlgT').textContent=a.title;
- $('#dlgB').innerHTML=`<p class="mut sm" style="margin-bottom:12px">${fmt(a.date)} · ${a.pub?'Shown on public site':'Members only'}</p><div class="tiles">${photos(a).map(p=>`<div class="tile" style="cursor:default"><span class="art">${pic(p)}</span></div>`).join('')}</div>
- ${inApp?`<div class="row" style="margin-top:16px"><label class="btn s" style="margin:0">${ic('image-plus')}Add photos<input type="file" accept="image/*" multiple hidden data-up="${a.id}"></label>${isAdmin()?`<button class="btn q s" data-act="albpub" data-id="${a.id}">${a.pub?'Make members-only':'Show on public site'}</button>`:''}</div><p class="note">Photos are resized and kept in this browser for the demo. With the backend they go to Supabase Storage.</p>`:''}`;
+ $('#dlgB').innerHTML=`<p class="mut sm" style="margin-bottom:12px">${fmt(a.date)} · ${a.up.length} photos · ${a.pub?'Shown on public site':'Members only'}</p>${a.up.length?`<div class="tiles">${a.up.map(p=>`<div class="tile" style="cursor:default"><span class="art">${pic(p)}</span>${inApp&&(p.by===m.id||isAdmin())?`<div><button class="btn q s" data-act="delphoto" data-id="${p.id}" data-al="${a.id}">${ic('trash-2')}Remove</button></div>`:''}</div>`).join('')}</div>`:'<p class="mut">No photos in this album yet.</p>'}
+ ${inApp?`<div class="row" style="margin-top:16px"><label class="btn s" style="margin:0">${ic('image-plus')}Add photos<input type="file" accept="image/*" multiple hidden data-up="${a.id}"></label>${isAdmin()?`<button class="btn q s" data-act="albpub" data-id="${a.id}">${a.pub?'Make members-only':'Show on public site'}</button>`:''}</div><p class="note">Photos are resized before upload and stored on your Hostinger server.</p>`:''}`;
  window.lucide&&lucide.createIcons();if(!$('#dlg').open)$('#dlg').showModal()}
-function shrink(file){return new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>{const i=new Image();i.onload=()=>{const k=Math.min(1,900/i.width),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};i.onerror=rej;i.src=r.result};r.onerror=rej;r.readAsDataURL(file)})}
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),i=new Image();i.onload=()=>{const k=Math.min(1,1400/i.width),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('Could not read that image')),'image/jpeg',.8)};i.onerror=()=>rej(new Error('Could not read that image'));i.src=u})}
 document.addEventListener('click',e=>{
- const b=e.target.closest('[data-act]');if(!b)return;const{act,id}=b.dataset,m=me();
- if(act==='close'){$('#dlg').close();return}
- if(act==='album'){openAlbum(id);return}
- if(act==='login'){S.session=id;save();const u=me();toast(u.status==='approved'?'Welcome back, '+first(u.name)+'!':'Request still pending');location.hash='app-home';if(location.hash==='#app-home')rr();return}
- if(act==='logout'){S.session=null;save();location.hash='home';rr();return}
- if(act==='reset'){S=seed();save();toast('Sample data restored');location.hash='home';rr();return}
+ const b=e.target.closest('[data-act]');if(!b)return;const{act:a,id}=b.dataset,m=me();
+ if(a==='close'){$('#dlg').close();return}
+ if(a==='album'){openAlbum(id);return}
+ if(a==='logout'){pb.authStore.clear();try{pb.realtime.unsubscribe()}catch(err){}subbed=false;load().then(()=>{location.hash='home';rr()});return}
+ if(a==='evf'){ui.ev=b.dataset.v;rr();return}
+ if(a==='mq'){ui.q=b.dataset.v;rr();return}
+ if(a==='ch'){ui.ch=b.dataset.v;rr();return}
+ if(a==='dm'){ui.ch=dmKey(m.id,id);location.hash='app-chat';return}
  if(!ok())return;
- if(act==='react'){const p=S.posts.find(x=>x.id===id),k=b.dataset.r,a=p.r[k];a.includes(m.id)?a.splice(a.indexOf(m.id),1):a.push(m.id)}
- if(act==='delpost'){S.posts=S.posts.filter(x=>x.id!==id);toast('Post deleted')}
- if(act==='rsvp'){const a=S.adda.find(x=>x.id===id),v=b.dataset.v;if(a.rsvp[m.id]===v)delete a.rsvp[m.id];else{a.rsvp[m.id]=v;if(v==='going')log(m.name+' is going to '+a.title)}}
- if(act==='trip'){const o=S.outings.find(x=>x.id===id),k=b.dataset.v,other=k==='going'?'int':'going';o[other]=o[other].filter(x=>x!==m.id);if(o[k].includes(m.id))o[k]=o[k].filter(x=>x!==m.id);else{o[k].push(m.id);if(k==='going')log(m.name+' joined '+o.title)}}
- if(act==='evgo'){const ev=S.events.find(x=>x.id===id);ev.going.includes(m.id)?ev.going=ev.going.filter(x=>x!==m.id):ev.going.push(m.id)}
- if(act==='evpub'&&isAdmin()){const ev=S.events.find(x=>x.id===id);ev.pub=!ev.pub;toast(ev.pub?'Now visible on the public site':'Now members-only')}
- if(act==='evf')ui.ev=b.dataset.v;
- if(act==='vote'){const p=S.polls.find(x=>x.id===id);if(!p.open)return;const i=+b.dataset.i;if(p.votes[m.id]===i)delete p.votes[m.id];else p.votes[m.id]=i}
- if(act==='closepoll'&&isAdmin())S.polls.find(x=>x.id===id).open=false;
- if(act==='mq'){ui.q=b.dataset.v}
- if(act==='ch')ui.ch=b.dataset.v;
- if(act==='dm'){ui.ch=dmKey(m.id,id);location.hash='app-chat';save();return}
- if(act==='pin'&&isAdmin()){const n=S.ann.find(x=>x.id===id);n.pin=!n.pin}
- if(act==='delann'&&isAdmin())S.ann=S.ann.filter(x=>x.id!==id);
- if(act==='albpub'&&isAdmin()){const a=S.albums.find(x=>x.id===id);a.pub=!a.pub;save();rr();openAlbum(id);toast(a.pub?'Album is now public':'Album is now members-only');return}
- if(act==='approve'&&isAdmin()){const u=M(id);u.status='approved';u.joined=Date.now();log(u.name+' joined the panchayat. Swagat hai!');toast(u.name+' approved')}
- if(act==='reject'&&isAdmin()){M(id).status='rejected';toast('Request declined')}
- save();rr()});
+ const u=m.id;
+ if(a==='react'){const k=b.dataset.r,x=RAW.rx.find(r=>r.post===id&&r.user===u&&r.kind===k);act(()=>x?C('reactions').delete(x.id):C('reactions').create({post:id,user:u,kind:k}));return}
+ if(a==='delpost'){act(()=>C('posts').delete(id),'Post deleted');return}
+ if(a==='rsvp'){const v=b.dataset.v,x=RAW.rs.find(r=>r.adda===id&&r.user===u);act(()=>x?(x.status===v?C('rsvps').delete(x.id):C('rsvps').update(x.id,{status:v})):C('rsvps').create({adda:id,user:u,status:v}));return}
+ if(a==='trip'){const v=b.dataset.v,x=RAW.tj.find(r=>r.outing===id&&r.user===u);act(()=>x?(x.kind===v?C('trip_joins').delete(x.id):C('trip_joins').update(x.id,{kind:v})):C('trip_joins').create({outing:id,user:u,kind:v}));return}
+ if(a==='evgo'){const x=RAW.ej.find(r=>r.event===id&&r.user===u);act(()=>x?C('event_joins').delete(x.id):C('event_joins').create({event:id,user:u}));return}
+ if(a==='evpub'&&isAdmin()){const ev=S.events.find(x=>x.id===id);act(()=>C('events').update(id,{pub:!ev.pub}),ev.pub?'Now members-only':'Now on the public site');return}
+ if(a==='vote'){const i=+b.dataset.i,p=S.polls.find(x=>x.id===id);if(!p||!p.open)return;const x=RAW.vt.find(r=>r.poll===id&&r.user===u);act(()=>x?(x.choice===i?C('votes').delete(x.id):C('votes').update(x.id,{choice:i})):C('votes').create({poll:id,user:u,choice:i}));return}
+ if(a==='closepoll'&&isAdmin()){act(()=>C('polls').update(id,{open:false}),'Poll closed');return}
+ if(a==='pin'&&isAdmin()){const n=S.ann.find(x=>x.id===id);act(()=>C('announcements').update(id,{pin:!n.pin}));return}
+ if(a==='delann'&&isAdmin()){act(()=>C('announcements').delete(id),'Announcement deleted');return}
+ if(a==='albpub'&&isAdmin()){const al=S.albums.find(x=>x.id===id);act(()=>C('albums').update(id,{pub:!al.pub}),al.pub?'Album is now members-only':'Album is now public').then(()=>openAlbum(id));return}
+ if(a==='delphoto'){const al=b.dataset.al;act(()=>C('photos').delete(id),'Photo removed').then(()=>openAlbum(al));return}
+ if(a==='approve'&&isAdmin()){act(()=>C('users').update(id,{status:'approved'}),M(id).name+' approved');return}
+ if(a==='reject'&&isAdmin()){act(()=>C('users').update(id,{status:'rejected'}),'Request declined');return}
+});
 document.addEventListener('change',async e=>{const t=e.target;
- if(t.dataset.act==='role'&&me()?.role==='super'){M(t.dataset.id).role=t.value;save();toast('Role updated');rr()}
- if(t.name==='file'&&t.files[0]){$('#fname')&&($('#fname').textContent=t.files[0].name)}
- if(t.dataset.up&&t.files.length){const a=S.albums.find(x=>x.id===t.dataset.up);for(const f of t.files){try{a.up.push(await shrink(f))}catch(err){toast('Could not read '+f.name)}}log(me().name+' added photos to '+a.title);save();rr();openAlbum(a.id);toast('Photos added')}});
+ if(t.dataset.act==='role'&&me()&&me().role==='super'){act(()=>C('users').update(t.dataset.id,{role:t.value}),'Role updated');return}
+ if(t.name==='file'&&t.files[0]&&$('#fname'))$('#fname').textContent=t.files[0].name;
+ if(t.dataset.up&&t.files.length&&ok()){const al=t.dataset.up,files=[...t.files],u=me().id;toast('Uploading '+files.length+' photo(s)…');
+  await act(async()=>{for(const f of files){const fd=new FormData();fd.append('album',al);fd.append('uploaded_by',u);fd.append('image',await shrink(f),'photo.jpg');await C('photos').create(fd)}},'Photos added');openAlbum(al)}});
 document.addEventListener('input',e=>{if(e.target.id==='msearch'){ui.q=e.target.value;$('#mgrid').innerHTML=mgrid();window.lucide&&lucide.createIcons()}});
-document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();const d=Object.fromEntries(new FormData(f)),m=me(),now=Date.now(),list=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean);
- if(k==='join'){const em=/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email||'');if(!d.name.trim()||!em||!d.bio.trim()){$('#jerr').textContent='Please fill in your name, a valid email and a short hello.';return}
-  if(S.members.some(x=>x.email&&x.email.toLowerCase()===d.email.toLowerCase())){$('#jerr').textContent='A request with this email already exists.';return}
-  const nid='m'+uid();S.members.push({id:nid,name:d.name.trim(),email:d.email.trim(),rel:d.rel,ref:d.ref.trim(),bio:d.bio.trim(),int:list(d.int),role:'member',c:['#2E8BC0','#D9466F','#23907F','#7B6CF0'][S.members.length%4],bday:'',on:false,status:'pending',joined:now});save();
-  f.outerHTML=`<div class="card done"><h3>Request sent!</h3><p style="margin-top:6px">Thanks, ${esc(first(d.name))}. An admin will review your request. In this demo you can <button class="btn s q" data-act="login" data-id="${nid}">see your pending account</button> or log in as an admin to approve yourself.</p></div>`;window.lucide&&lucide.createIcons();return}
- if(k==='contact'){if(!d.name.trim()||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email||'')||!d.msg.trim()){$('#cerr').textContent='Please add your name, a valid email and a message.';return}
-  S.contact.unshift({name:d.name.trim(),email:d.email.trim(),msg:d.msg.trim(),ts:now});save();f.outerHTML=`<div class="card done"><h3>Message received</h3><p style="margin-top:6px">It is in the admins' inbox in the members' area. Nothing was emailed; that comes with the backend.</p></div>`;return}
+const COLS=['#E8603A','#7B6CF0','#23907F','#D9466F','#3A6FD0','#C08A0A','#6352D9','#D7701C','#138A72','#B93A2E','#4F6189','#A24DBB','#2E8BC0'];
+document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();
+ const d=Object.fromEntries(new FormData(f)),m=me(),btn=f.querySelector('[type=submit]'),list=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean),em=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s||'').trim());
+ if(k==='login'){$('#lerr').textContent='';btn.disabled=true;try{await C('users').authWithPassword(String(d.email).trim(),d.password);await load();live();location.hash='app-home';rr()}catch(err){$('#lerr').textContent=err&&err.status===400?'Email or password is not correct.':errMsg(err)}finally{btn.disabled=false}return}
+ if(k==='join'){const j=$('#jerr');j.textContent='';
+  if(!String(d.name).trim()||!em(d.email)||!String(d.bio).trim()){j.textContent='Please fill in your name, a valid email and a short hello.';return}
+  if(String(d.password).length<8){j.textContent='Choose a password of at least 8 characters.';return}
+  if(d.password!==d.password2){j.textContent='The two passwords do not match.';return}
+  btn.disabled=true;
+  try{await C('users').create({email:String(d.email).trim(),emailVisibility:false,password:d.password,passwordConfirm:d.password2,name:String(d.name).trim(),rel:d.rel,ref:String(d.ref).trim(),bio:String(d.bio).trim(),interests:list(d.int),role:'member',status:'pending',color:COLS[Math.floor(Math.random()*COLS.length)]});
+   await C('users').authWithPassword(String(d.email).trim(),d.password);await load();location.hash='app-home';rr()}
+  catch(err){j.textContent=/email/i.test(JSON.stringify((err&&err.response&&err.response.data)||{}))?'This email is already registered or not valid. If it is yours, please log in.':errMsg(err)}
+  finally{btn.disabled=false}return}
+ if(k==='contact'){const c=$('#cerr');if(!String(d.name).trim()||!em(d.email)||!String(d.msg).trim()){c.textContent='Please add your name, a valid email and a message.';return}
+  btn.disabled=true;try{await C('contact_messages').create({name:String(d.name).trim(),email:String(d.email).trim(),msg:String(d.msg).trim()});f.outerHTML=`<div class="card done"><h3>Message received</h3><p style="margin-top:6px">Thank you! The admins will read it in the members' area.</p></div>`}catch(err){c.textContent=errMsg(err);btn.disabled=false}return}
  if(!ok())return;
- if(k==='post'){const file=f.file.files[0];if(!d.text.trim()&&!file){toast('Write something or add a photo');return}const p={id:uid(),by:m.id,text:d.text.trim(),ts:now,r:{like:[],haha:[],wah:[]},cm:[]};
-  if(file){if(file.type.startsWith('video/'))p.vid=URL.createObjectURL(file);else{try{p.img=await shrink(file)}catch(err){toast('Could not read that image');return}}}
-  S.posts.unshift(p);log(m.name+' shared a post');toast(p.vid?'Posted. The video is a preview for this visit only.':'Posted!')}
- if(k==='comment'){if(!d.text.trim())return;S.posts.find(x=>x.id===f.dataset.id).cm.push({by:m.id,text:d.text.trim(),ts:now});log(m.name+' commented on a post')}
- if(k==='adda'){S.adda.push({id:uid(),title:d.title,date:d.date,time:d.time,venue:d.venue,note:d.note,rsvp:{[m.id]:'going'}});log(m.name+' planned '+d.title);toast('Adda planned')}
- if(k==='outing'){S.outings.push({id:uid(),title:d.title,dest:d.dest,date:d.date,cost:+d.cost||0,it:d.it.split('\n').map(s=>s.trim()).filter(Boolean),going:[m.id],int:[],done:false,by:m.id});log(m.name+' proposed an outing: '+d.title);toast('Outing proposed')}
- if(k==='event'&&isAdmin()){S.events.push({id:uid(),type:d.type,title:d.title,date:d.date,time:d.time,venue:d.venue,pub:!!d.pub,going:[m.id]});log('New event: '+d.title);toast('Event created')}
- if(k==='poll'){const o=d.opts.split('\n').map(s=>s.trim()).filter(Boolean);if(o.length<2||o.length>6){toast('Add between 2 and 6 options');return}S.polls.unshift({id:uid(),q:d.q,opts:o,votes:{},open:true,by:m.id,ts:now});log(m.name+' started a poll: '+d.q);toast('Poll is live')}
- if(k==='album'){S.albums.unshift({id:'g'+uid(),title:d.title,kind:d.kind,n:0,pub:false,date:ymd(new Date()),up:[]});toast('Album created. Open it to add photos.')}
- if(k==='chat'){if(!d.text.trim())return;(S.chat[ui.ch]=S.chat[ui.ch]||[]).push({by:m.id,text:d.text.trim(),ts:now});save();rr();$('#ml input,[data-form=chat] input')?.focus();return}
- if(k==='ann'&&isAdmin()){S.ann.unshift({id:uid(),title:d.title,body:d.body,by:m.id,ts:now,pin:!!d.pin});toast('Announcement posted')}
- if(k==='profile'){if(!d.name.trim())return;if(d.bday&&!/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d.bday)){toast('Birthday format: MM-DD, for example 08-24');return}Object.assign(m,{name:d.name.trim(),bio:d.bio.trim(),int:list(d.int),bday:d.bday,c:d.c});toast('Profile saved')}
- save();rr()});
+ if(k==='post'){const file=f.querySelector('[name=file]').files[0];if(!String(d.text).trim()&&!file){toast('Write something or add a photo');return}if(file&&!file.type.startsWith('image/')){toast('Only photos can be posted for now');return}
+  act(async()=>{const fd=new FormData();fd.append('author',m.id);fd.append('text',String(d.text).trim());if(file)fd.append('image',await shrink(file),'photo.jpg');await C('posts').create(fd)},'Posted!');return}
+ if(k==='comment'){if(!String(d.text).trim())return;act(()=>C('comments').create({post:f.dataset.id,author:m.id,text:String(d.text).trim()}));return}
+ if(k==='adda'){act(async()=>{const a=await C('addas').create({title:d.title,date:d.date,time:d.time,venue:d.venue,note:d.note,created_by:m.id});await C('rsvps').create({adda:a.id,user:m.id,status:'going'})},'Adda planned');return}
+ if(k==='outing'){act(async()=>{const o=await C('outings').create({title:d.title,dest:d.dest,date:d.date,cost:+d.cost||0,itinerary:String(d.it).split('\n').map(s=>s.trim()).filter(Boolean),done:false,created_by:m.id});await C('trip_joins').create({outing:o.id,user:m.id,kind:'going'})},'Outing proposed');return}
+ if(k==='event'&&isAdmin()){act(()=>C('events').create({type:d.type,title:d.title,date:d.date,time:d.time,venue:d.venue,pub:!!d.pub,created_by:m.id}),'Event created');return}
+ if(k==='poll'){const o=String(d.opts).split('\n').map(s=>s.trim()).filter(Boolean);if(o.length<2||o.length>6){toast('Add between 2 and 6 options');return}act(()=>C('polls').create({q:d.q,opts:o,open:true,created_by:m.id}),'Poll is live');return}
+ if(k==='album'){act(()=>C('albums').create({title:d.title,kind:d.kind,pub:false,date:ymd(new Date()),created_by:m.id}),'Album created. Open it to add photos.');return}
+ if(k==='chat'){if(!String(d.text).trim())return;await act(()=>C('messages').create({channel:ui.ch,text:String(d.text).trim(),author:m.id}));const i=document.querySelector('[data-form=chat] input');if(i)i.focus();return}
+ if(k==='ann'&&isAdmin()){act(()=>C('announcements').create({title:d.title,body:d.body,pin:!!d.pin,author:m.id}),'Announcement posted');return}
+ if(k==='profile'){if(!String(d.name).trim())return;if(d.bday&&!/^(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(d.bday)){toast('Birthday format: MM-DD, for example 08-24');return}
+  act(()=>C('users').update(m.id,{name:String(d.name).trim(),bio:String(d.bio).trim(),interests:list(d.int),bday:d.bday,color:d.c}),'Profile saved');return}
+});
 $('#mbtn').addEventListener('click',()=>{const n=$('#pnav'),o=n.classList.toggle('open');$('#mbtn').setAttribute('aria-expanded',o)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pnav').classList.contains('open'))$('#pnav').classList.remove('open')});
-route();
+$('#view').innerHTML='<section class="band"><div class="wrap"><p class="mut">Panchayat load ho rahi hai…</p></div></section>';
+load().then(()=>{route();live()}).catch(()=>route());
 }
 </script>
 </body>
