@@ -153,6 +153,17 @@ dialog::backdrop{background:#0b1220b3}
 }
 pre,.scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+.tkr{display:flex;background:#17233B;color:#fff;border-radius:14px;overflow:hidden;font-size:15px;line-height:1.4}
+.tkr .tlab{flex:none;display:flex;align-items:center;gap:6px;padding:10px 14px;background:#E8603A;color:#fff;font-weight:700;text-decoration:none;white-space:nowrap}
+.tkr .tlab svg{width:18px;height:18px}
+.tview{overflow:hidden;flex:1;display:flex;align-items:center;min-width:0}
+.ttrack{display:inline-flex;flex:none;white-space:nowrap;padding-left:16px;animation:tkr 80s linear infinite}
+.ttrack a{color:#fff;text-decoration:none}.ttrack a:hover{text-decoration:underline}
+.ttrack>*,.ttrack>span>*{flex:none}.tsep{margin:0 16px;color:#FFC857}
+.tkr:hover .ttrack,.tkr:focus-within .ttrack{animation-play-state:paused}
+@keyframes tkr{to{transform:translateX(-50%)}}
+.nw a.sm{display:inline-block;margin-top:8px;font-weight:600}
+@media(prefers-reduced-motion:reduce){.ttrack{animation:none}.tview{overflow-x:auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -272,7 +283,7 @@ const photos=a=>a.up.length?a.up:[{art:[a.kind,[...a.id].reduce((s,c)=>s+c.charC
 const pic=p=>p.src?`<img src="${esc(p.src)}" alt="Member photo">`:art(p.art[0],p.art[1]);
 
 /* ---------- public site ---------- */
-const PNAV=[['home','Home'],['about','About'],['community','Our Community'],['events','Events'],['gallery','Gallery'],['join','Join'],['contact','Contact']];
+const PNAV=[['home','Home'],['khabar','ताज़ा ख़बर'],['about','About'],['community','Our Community'],['events','Events'],['gallery','Gallery'],['join','Join'],['contact','Contact']];
 const pubEvents=()=>S.events.filter(e=>e.pub&&pd(e.date)>=addDays(-1)).sort((a,b)=>a.date.localeCompare(b.date));
 const nextAdda=()=>S.adda.filter(a=>pd(a.date)>=addDays(-1)).sort((a,b)=>a.date.localeCompare(b.date))[0];
 const futureOut=()=>S.outings.filter(o=>!o.done).sort((a,b)=>a.date.localeCompare(b.date));
@@ -284,7 +295,7 @@ home(){const a=nextAdda(),ap=approved(),ph=S.albums.filter(x=>x.pub).reduce((s,x
   ...futureOut().slice(0,1).map(o=>({i:'map',c:'y',t:o.title+' is filling up',d:o.going.length+' going · '+fmt(o.date)})),
   ...S.albums.filter(x=>x.pub).slice(0,1).map(x=>({i:'images',c:'p',t:'Album: '+x.title,d:x.up.length+' photos'})),
   {i:'users',c:'y',t:ap.length+' members and counting',d:'Residents, families and invited friends'}];
- return `<section class="hero band"><div class="hin"><div><p class="kick">Palm Paradise ka digital adda</p><h1>NAYI PANCHAYAT</h1><p class="tag">जहाँ मिलते हैं यार, बनती हैं यादें!</p>
+ return `${ticker(1)}<section class="hero band"><div class="hin"><div><p class="kick">Palm Paradise ka digital adda</p><h1>NAYI PANCHAYAT</h1><p class="tag">जहाँ मिलते हैं यार, बनती हैं यादें!</p>
  <p class="lead">A small community. Big connections. Unlimited fun. Sunday addas, weekend trips, birthday surprises and the group's best jokes, all in one place for residents and their invited friends.</p>
  <div class="row"><a class="btn" href="#community">${ic('compass')}Explore Community</a><a class="btn alt" href="#join">${ic('user-plus')}Become a Member</a></div></div>
  <div class="hpic">${heroSVG()}</div></div></section>
@@ -302,6 +313,11 @@ home(){const a=nextAdda(),ap=approved(),ph=S.albums.filter(x=>x.pub).reduce((s,x
  <div class="row">${ap.map(m=>`<div style="text-align:center;width:76px">${av(m,'l')}<p class="sm" style="margin-top:4px">${esc(first(m.name))}</p></div>`).join('')}</div>
  <p class="note">Only first names appear publicly. Profiles, chats and private albums stay inside the members' area.</p></div></section>
  <section class="band cta"><div class="wrap"><div><h2>Panchayat mein aapka swagat hai</h2><p>Live in Palm Paradise or know someone who does? Request an invite.</p></div><a class="btn alt" href="#join">Become a Member</a></div></section>${foot()}`},
+khabar(){if(!NEWS)return `<section class="band"><div class="wrap"><h2>आज की ताज़ा ख़बर</h2><p class="mut" style="margin-top:8px">ख़बरें लोड हो रही हैं…</p></div></section>${foot()}`;
+ const tag={local:'o',india:'p',world:'y'},ok=u=>/^https?:\/\//.test(String(u||''));
+ return `<section class="band"><div class="wrap" style="max-width:860px"><p class="kick">दिन में दो बार: सुबह और शाम</p><h2>आज की ताज़ा ख़बर</h2><p class="mut" style="margin-top:8px">${esc(NEWS.edition)} अंक · अपडेट ${esc(nwhen())}</p>
+ ${NEWS.sections.map(s=>`<h3 style="margin-top:32px">${esc(s.title)}</h3><div class="col" style="margin-top:14px">${s.items.map(i=>`<article class="card nw"><span class="chip ${tag[s.id]||''}">${esc(i.place)}</span><h4 style="margin-top:8px">${esc(i.h)}</h4><p class="mut" style="margin-top:4px">${esc(i.s)}</p>${ok(i.url)?`<a class="sm" href="${esc(i.url)}" target="_blank" rel="noopener">पूरी ख़बर: ${esc(i.src)} ↗</a>`:`<p class="sm mut">स्रोत: ${esc(i.src)}</p>`}</article>`).join('')||'<p class="mut">इस हिस्से में अभी कोई ख़बर नहीं।</p>'}</div>`).join('')}
+ <p class="note" style="margin-top:28px">${esc(NEWS.note||'')} अपने गाँव की कोई ख़बर (देवरिया, गौरी बाज़ार, चौरी चौरा, ब्रह्मपुर, बांसगांव, तारामंडल, नौका विहार या कहीं और की) हो तो <a href="#contact">हमें भेजें</a>।</p></div></section>${foot()}`},
 about(){return `<section class="band hero"><div class="wrap"><p class="kick">About us</p><h1 style="font-size:clamp(38px,5vw,60px)">Not a society portal. A Sunday habit.</h1><p class="lead" style="margin-top:14px">Nayi Panchayat began as a handful of Palm Paradise neighbours meeting on the lawn with chai. It grew into birthday surprises, potlucks, road trips and a lot of friendly arguments about where to go next. This site is where that habit lives online.</p></div></section>
  <section class="band"><div class="wrap grid">${[['coffee','Sunday Adda','Every Sunday evening: chai, carrom, gossip and the occasional quiz.'],['map','Outings & trips','Sunset rides, picnics and the odd overnight trip, planned by the group.'],['cake','Celebrations','Birthdays, festivals and dinner parties. Nobody\'s birthday goes unnoticed.'],['vote','Panchayat polls','Big decisions, like samosa or momos, settled democratically.'],['heart-handshake','Friends welcome','Families and invited friends from outside the society are part of it too.'],['shield-check','Private by design','Member details, chats and private photos are never shown publicly.']].map(([i,t,d])=>`<div class="card act"><span class="ico">${ic(i)}</span><div><h4>${t}</h4><p class="mut">${d}</p></div></div>`).join('')}</div></section>
  <section class="band" style="padding-top:0"><div class="wrap card"><h3>What we are not</h3><p style="margin-top:8px">No maintenance bills, no complaint registers, no notices about parking. Those belong elsewhere. Here it is plans, photos and fun.</p></div></section>${foot()}`},
@@ -362,7 +378,7 @@ function pollHTML(p){const n=Object.keys(p.votes).length,mine=p.votes[me().id];
 const fieldset=(id,html,btn)=>`<details class="card"><summary style="cursor:pointer;font:700 18px var(--fd);min-height:28px">${btn}</summary><form data-form="${id}" style="margin-top:14px">${html}<button class="btn" type="submit">Save</button></form></details>`;
 const inp=(n,l,t='text',extra='')=>`<div class="fld"><label for="f-${n}">${l}</label><input id="f-${n}" name="${n}" type="${t}" ${extra}></div>`;
 const SEC={
-home(){const m=me(),a=nextAdda(),p=S.polls.find(x=>x.open);return `<div class="col"><div class="card welcome"><h3>Namaste, ${esc(first(m.name))}! Panchayat is in session.</h3><p style="color:#cfd6e6;margin-top:6px">${S.posts.length} posts, ${S.polls.filter(x=>x.open).length} open polls and ${futureOut().length} outings in the works. Here is what needs you.</p></div>
+home(){const m=me(),a=nextAdda(),p=S.polls.find(x=>x.open);return `<div class="col">${ticker()}<div class="card welcome"><h3>Namaste, ${esc(first(m.name))}! Panchayat is in session.</h3><p style="color:#cfd6e6;margin-top:6px">${S.posts.length} posts, ${S.polls.filter(x=>x.open).length} open polls and ${futureOut().length} outings in the works. Here is what needs you.</p></div>
  ${a?addaCard(a):''}${postForm()}<div class="two"><div>${p?pollHTML(p):''}</div><div class="card"><h4>Community activity</h4><ul class="lst" style="margin-top:12px">${S.act.slice(0,6).map(x=>`<li><span class="ico p" style="width:34px;height:34px">${ic('activity')}</span><div><p class="sm">${esc(x.text)}</p><p class="mut sm">${ago(x.ts)}</p></div></li>`).join('')}</ul></div></div>
  <div class="sh" style="margin:6px 0 0"><h3>Latest posts</h3><a href="#app-feed" class="sm">See all</a></div>${S.posts.slice(0,2).map(postHTML).join('')}</div>`},
 feed(){return `<div class="col">${postForm()}${S.posts.map(postHTML).join('')||'<p class="mut">No posts yet. Start the gupshup!</p>'}</div>`},
@@ -488,6 +504,14 @@ document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.form;i
 $('#mbtn').addEventListener('click',()=>{const n=$('#pnav'),o=n.classList.toggle('open');$('#mbtn').setAttribute('aria-expanded',o)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('#pnav').classList.contains('open'))$('#pnav').classList.remove('open')});
 $('#view').innerHTML='<section class="band"><div class="wrap"><p class="mut">Panchayat load ho rahi hai…</p></div></section>';
+let NEWS=null;
+const newsAll=()=>NEWS&&Array.isArray(NEWS.sections)?NEWS.sections.flatMap(s=>(s.items||[]).map(i=>({...i,sec:s.id}))):[];
+const nwhen=()=>{if(!NEWS)return'';const d=new Date(NEWS.updated);return isNaN(d)?'':d.toLocaleString('hi-IN',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit'})};
+function ticker(wrap){const L=newsAll();if(!L.length)return'';const row=(h)=>L.map(i=>`<a href="#khabar"${h?' tabindex="-1"':''}><b>${esc(i.place)}:</b> ${esc(i.h)}</a>`).join('<span class="tsep">•</span>');
+ const t=`<div class="tkr" role="region" aria-label="आज की ताज़ा ख़बर"><a class="tlab" href="#khabar">${ic('radio')}ताज़ा ख़बर</a><div class="tview"><div class="ttrack">${row()}<span class="tsep">•</span><span aria-hidden="true">${row(1)}<span class="tsep">•</span></span></div></div></div>`;
+ return wrap?`<div class="wrap" style="padding-top:14px">${t}</div>`:t}
+const loadNews=()=>fetch('news.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;NEWS=j;const h=location.hash.slice(1)||'home';if(['home','khabar','app-home'].includes(h))rr()}).catch(()=>{});
+loadNews();setInterval(loadNews,30*60*1000);
 load().then(()=>{route();live()}).catch(()=>route());
 }
 </script>
