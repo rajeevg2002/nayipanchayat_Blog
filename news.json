@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-05T13:50:00+05:30",
-  "edition": "दोपहर",
+  "updated": "2026-12-05T19:10:00+05:30",
+  "edition": "शाम",
   "note": "ख़बरें सार्वजनिक समाचार स्रोतों से चुनकर अपने शब्दों में लिखी गई हैं। पूरी ख़बर के लिए स्रोत का लिंक खोलें।",
   "sections": [
     {
@@ -9,38 +9,38 @@
       "items": [
         {
           "place": "गोरखपुर",
-          "h": "गोरखपुर विश्वविद्यालय की विषम सेमेस्टर परीक्षाएँ 10 दिसंबर से",
-          "s": "विधि, बीफार्मा, बीए, बीएससी, बीकॉम, बीबीए और बीएचएमसीटी समेत कई पाठ्यक्रमों की परीक्षाएँ इसी दिन से शुरू होंगी।",
+          "h": "कल PCS प्रारंभिक परीक्षा: गोरखपुर के 56 केंद्रों पर करीब 26 हज़ार अभ्यर्थी",
+          "s": "रविवार 6 दिसंबर को दो पालियों (सुबह 9:30 और दोपहर 2:30) में परीक्षा होगी। प्रवेश सुबह 8:45 और दोपहर 1:45 के बाद बंद हो जाएगा, इसलिए प्रवेश पत्र, दो फोटो और मूल पहचान पत्र लेकर समय से पहुँचें।",
+          "src": "पत्रिका",
+          "url": "https://www.patrika.com/gorakhpur-news/tight-security-in-pcs-pre-exam-2026-21135442"
+        },
+        {
+          "place": "बांसगांव",
+          "h": "सहजनवा-दोहरीघाट नई रेल लाइन का दूसरा चरण जल्द, बांसगांव को मिलेगा स्टेशन",
+          "s": "करीब 81 किमी लंबी इस लाइन पर लगभग 1320 करोड़ रुपये खर्च होंगे। बांसगांव, उरुवा, गोला और बड़हलगंज के लोगों को अब ट्रेन पकड़ने के लिए गोरखपुर नहीं जाना पड़ेगा; जनवरी के बाद काम तेज़ होने की उम्मीद है।",
           "src": "अमर उजाला",
-          "url": "https://www.amarujala.com/gorakhpur/gorakhpur-universitys-odd-semester-examinations-to-begin-on-december-10-gorakhpur-news-c-7-gkp1062-1538737-2026-12-05"
+          "url": "https://www.amarujala.com/gorakhpur/work-on-second-phase-of-sahjanwa-dohri-ghat-railway-line-to-begin-soon-2026-12-05"
         },
         {
           "place": "गोरखपुर",
-          "h": "डाकघरों में आज से आधार बनाने और सुधारने का विशेष शिविर",
-          "s": "नया आधार बनेगा और नाम-पता जैसी जानकारी सुधरेगी। कलेक्ट्रेट कचहरी, कौड़ीराम, कैंपियरगंज, पीपीगंज, सरदारनगर और रेलवे कॉलोनी के डाकघरों में यह सुविधा नहीं रहेगी।",
+          "h": "दिव्यनगर में नया बिजली उपकेंद्र तैयार, आठ हज़ार घरों को राहत",
+          "s": "लगभग 12 करोड़ की लागत से बने उपकेंद्र का ट्रायल पूरा हो गया है। इससे खोराबार और मोहद्दीपुर उपकेंद्रों का बोझ घटेगा और आसपास बिजली आपूर्ति बेहतर होगी।",
           "src": "अमर उजाला",
-          "url": "https://www.amarujala.com/gorakhpur/special-camps-for-aadhaar-enrollment-and-updates-to-be-held-at-post-offices-starting-today-gorakhpur-news-c-7-gkp1062-1539104-2026-12-05"
+          "url": "https://www.amarujala.com/gorakhpur/divyanagar-power-substation-ready-8000-households-to-get-improved-electricity-supply-2026-12-05"
         },
         {
-          "place": "गाँव",
-          "h": "अपने गाँव की विकास कुंडली अब ऑनलाइन देखिए",
-          "s": "जिले की 1294 ग्राम पंचायतों का रिपोर्ट कार्ड पंचायत उन्नति सूचकांक (PAI 3.0) पोर्टल पर बिना लॉगिन देखा और डाउनलोड किया जा सकेगा।",
+          "place": "गोरखपुर",
+          "h": "विंध्यवासिनी पार्क में सैर के लिए अब 10 रुपये शुल्क",
+          "s": "मोहद्दीपुर स्थित पार्क में पाँच साल से बड़े हर आगंतुक से रोज़ 10 रुपये लिए जाएँगे। उद्यान समिति के अनुसार यह पैसा सफ़ाई कर्मचारियों पर खर्च होगा।",
           "src": "अमर उजाला",
-          "url": "https://www.amarujala.com/gorakhpur/development-records-of-gram-panchayats-will-now-be-accessible-online-gorakhpur-news-c-7-gkp1062-1538738-2026-12-05"
-        },
-        {
-          "place": "गोरखपुर जंक्शन",
-          "h": "कोहरे की मार: गोरखपुर-लखनऊ इंटरसिटी करीब चार घंटे देर से चली",
-          "s": "सुबह 5:45 की ट्रेन 9:39 बजे रवाना हुई। सफ़र से पहले ट्रेन की स्थिति ज़रूर जाँच लें।",
-          "src": "अमर उजाला",
-          "url": "https://www.amarujala.com/gorakhpur/gorakhpur-lucknow-intercity-departs-four-hours-late-passengers-face-inconvenience-gorakhpur-news-c-7-gkp1062-1539208-2026-12-05"
+          "url": "https://www.amarujala.com/gorakhpur/10-daily-fee-for-morning-walk-at-vindhyavasini-park-for-visitors-above-five-years-of-age-2026-12-05"
         },
         {
           "place": "देवरिया",
-          "h": "देवरिया: 72 करोड़ से बनेगा कसया ढाला ओवरब्रिज, धान बिक्री में सत्यापन की अड़चन",
-          "s": "ओवरब्रिज से जाम से राहत की उम्मीद है। उधर सत्यापन के चक्कर में किसानों का धान नहीं बिक पा रहा है।",
+          "h": "देवरिया: 13 अस्पतालों के मेडिकल स्टोरों को नोटिस, दवाओं का हिसाब ऑनलाइन करना होगा",
+          "s": "औषधि विभाग ने कहा है कि हर स्टोर अपनी वेबसाइट पर लाइसेंस, फार्मासिस्ट, दवाओं का स्टॉक और ख़रीद-बिक्री के दाम दिखाए और उसका QR कोड लगाए। नियम न मानने पर कार्रवाई होगी।",
           "src": "अमर उजाला",
-          "url": "https://www.amarujala.com/uttar-pradesh/deoria/current-running-along-bamboo-strips-deoria-news-c-208-1-deo1051-198065-2026-12-04"
+          "url": "https://www.amarujala.com/uttar-pradesh/deoria/notices-issued-to-medical-stores-at-13-hospitals-2026-12-05"
         }
       ]
     },
@@ -50,24 +50,24 @@
       "items": [
         {
           "place": "देश",
-          "h": "RBI ने रेपो रेट 0.50% बढ़ाकर 6% किया",
-          "s": "महँगाई 6% की सीमा पार करने के बाद यह लगातार दूसरी बढ़ोतरी है। होम और कार लोन की EMI बढ़ सकती है।",
-          "src": "Particle News",
-          "url": "https://particle.news/story/rbi-raises-repo-rate-50-basis-points-to-6-after-inflation-crosses-6"
+          "h": "संसद का शीतकालीन सत्र 21 से 30 दिसंबर तक",
+          "s": "सत्र की तारीख़ें तय हो गई हैं। इस छोटे सत्र में कई अहम विधेयकों पर सरकार और विपक्ष के बीच बहस होने की संभावना है।",
+          "src": "आज तक",
+          "url": "https://www.aajtak.in/india/politics/story/parliament-winter-session-2026-dates-announced-from-december-21-to-30-ntc-rlch-rpti-2714294-2026-12-04"
         },
         {
           "place": "उत्तर प्रदेश",
-          "h": "हाईकोर्ट ने UPPSC की PCS-2026 प्रारंभिक परीक्षा पर रोक से इनकार किया",
-          "s": "इलाहाबाद हाईकोर्ट के फ़ैसले के बाद परीक्षा की तैयारी कर रहे अभ्यर्थी अपनी तैयारी जारी रखें।",
-          "src": "TNI News",
-          "url": "https://enewsinsight.com/tni-morning-news-headlines-december-4-2026/"
+          "h": "रविवार को प्रदेश के सभी 75 ज़िलों में UPPSC PCS प्री परीक्षा",
+          "s": "हर केंद्र पर मजिस्ट्रेट, पुलिस और CCTV निगरानी रहेगी। देर से पहुँचने वालों को प्रवेश नहीं मिलेगा।",
+          "src": "पत्रिका",
+          "url": "https://www.patrika.com/gorakhpur-news/tight-security-in-pcs-pre-exam-2026-21135442"
         },
         {
-          "place": "ओडिशा",
-          "h": "बालेश्वर में ज़हरीली शराब से मरने वालों की संख्या 32 हुई",
-          "s": "क्राइम ब्रांच ने जाँच के लिए चार टीमें बनाई हैं।",
-          "src": "TNI News",
-          "url": "https://enewsinsight.com/tni-evening-news-headlines-december-4-2026/"
+          "place": "पश्चिम बंगाल",
+          "h": "तृणमूल के चुनाव चिह्न विवाद पर चुनाव आयोग ने दोनों गुटों को 14 दिसंबर को बुलाया",
+          "s": "पार्टी और उसके निशान पर दावे को लेकर दोनों गुटों को दिल्ली में सुनवाई के लिए बुलाया गया है।",
+          "src": "यूएनआई",
+          "url": "https://www.uniindia.com/east-india/politics-wb-tmc-symbol-eci/267563"
         }
       ]
     },
@@ -76,32 +76,25 @@
       "title": "दुनिया",
       "items": [
         {
-          "place": "रूस",
-          "h": "रूस के परमाणु हथियार अनुसंधान केंद्र में धमाका, पाँच की मौत",
-          "s": "अधिकारियों का कहना है कि घटना से आसपास कोई ख़तरा नहीं है।",
-          "src": "Euronews / Yahoo News",
-          "url": "https://www.yahoo.com/news/world/articles/latest-news-bulletin-december-4th-170026468.html"
+          "place": "वेनेज़ुएला",
+          "h": "विपक्षी नेता एडमुंडो गोंज़ालेज़ दो साल बाद स्वदेश लौटे",
+          "s": "स्पेन से कराकस पहुँचने पर विपक्षी नेता मारिया कोरीना मचाडो और भारी भीड़ ने उनका स्वागत किया। वे सितंबर 2024 से निर्वासन में थे।",
+          "src": "जमैका ग्लीनर",
+          "url": "https://jamaica-gleaner.com/article/world-news/20261205/presidente-chants-greet-edmundo-gonzalezs-return-exile"
         },
         {
-          "place": "गाज़ा",
-          "h": "गाज़ा के अस्पतालों में ईंधन की कमी से ऑक्सीजन संकट",
-          "s": "डॉक्टरों के मुताबिक़ अस्पताल कुछ ही दिन और ज़रूरी सेवाएँ दे पाएँगे।",
-          "src": "Democracy Now!",
-          "url": "https://www.democracynow.org/2026/12/4/headlines"
+          "place": "स्विट्ज़रलैंड",
+          "h": "क्रिस्टीन लगार्ड विश्व आर्थिक मंच (WEF) की नई प्रमुख चुनी गईं",
+          "s": "यूरोपीय केंद्रीय बैंक की निवर्तमान अध्यक्ष लगार्ड के मार्च के दूसरे पखवाड़े में पद संभालने की उम्मीद है।",
+          "src": "कोरिया टाइम्स",
+          "url": "https://www.koreatimes.co.kr/world/20261205/christine-lagarde-elected-as-next-world-economic-forum-chair"
         },
         {
-          "place": "अमेरिका",
-          "h": "पूर्व अमेरिकी सुरक्षा सलाहकार जॉन बोल्टन को छह महीने की जेल",
-          "s": "गोपनीय दस्तावेज़ों को ग़लत ढंग से रखने के मामले में सज़ा सुनाई गई।",
-          "src": "Euronews / Yahoo News",
-          "url": "https://www.yahoo.com/news/world/articles/latest-news-bulletin-december-4th-170026468.html"
-        },
-        {
-          "place": "अफ़्रीका",
-          "h": "सेनेगल से स्पेन जा रही नाव डूबी, 100 से ज़्यादा लापता",
-          "s": "नाव में 300 से अधिक लोग सवार थे। हादसा मॉरिटानिया के पास हुआ।",
-          "src": "Morning Star",
-          "url": "https://morningstaronline.co.uk/article/wibs"
+          "place": "फ़्रांस-रूस",
+          "h": "मैक्रों की कथित फ़र्ज़ी बातचीत पर फ़्रांस ने रूसी राजनयिक को तलब किया",
+          "s": "फ़्रांस और ब्रिटेन ने एक कथित बातचीत के लिखित ब्योरे को जाली बताया है, जबकि रूस इस खंडन को नहीं मान रहा। दोनों ओर से राजदूत तलब किए गए हैं।",
+          "src": "यूरोन्यूज़",
+          "url": "https://www.euronews.com/2026/12/04/france-summons-russian-envoy-over-crude-forgery-of-macron-burnham-call"
         }
       ]
     }
