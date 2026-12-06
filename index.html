@@ -151,6 +151,17 @@ dialog::backdrop{background:#0b1220b3}
 .chat{grid-template-columns:1fr;height:auto}.chl{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}.chl button{white-space:nowrap}.ml{height:52vh}
 .adda{grid-template-columns:1fr}.dbox{display:inline-block}
 }
+/* zaika */
+.zhero{background:linear-gradient(120deg,#2a1208,#5a2a15);color:#fff}.zhero .lead{color:#f1dccb;max-width:52ch}
+.zin{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}.zin svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.zin{grid-template-columns:1fr}}
+.ztabs{display:flex;gap:8px;flex-wrap:wrap}
+.zgrid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr))}
+.zd{display:flex;flex-direction:column;padding:0;overflow:hidden}.zd .zart{border:0;padding:0;background:none;cursor:pointer;display:block;aspect-ratio:16/10}.zd .zart svg{width:100%;height:100%;display:block}
+.zd .zb{padding:14px 18px 18px;display:flex;flex-direction:column;gap:8px;flex:1}.zd .zb>.row:last-child{margin-top:auto}
+.zing{columns:2 200px;margin:8px 0 0;padding-left:20px}.zing li{break-inside:avoid;margin-bottom:4px}.zsteps{margin:8px 0 0;padding-left:22px}.zsteps li{margin-bottom:8px}
+.zr{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}.zr a{font-weight:600}
+.ztier{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
 pre,.scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
 .tkr{display:flex;background:#17233B;color:#fff;border-radius:14px;overflow:hidden;font-size:15px;line-height:1.4}
@@ -177,6 +188,7 @@ pre,.scroll{overflow-x:auto}
 <dialog id="dlg"><div class="dh"><h3 id="dlgT"></h3><button class="x" data-act="close" aria-label="Close"><i data-lucide="x"></i></button></div><div class="db" id="dlgB"></div></dialog>
 <div id="toast" role="status"></div>
 
+<script src="khana.js"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script src="pocketbase.umd.js"></script>
 <script>
@@ -239,7 +251,8 @@ const approved=()=>S.members.filter(m=>m.status==='approved');
 const av=(m,c='')=>`<span class="av ${c}" style="--c:${esc(m.c)}" title="${esc(m.name)}">${esc(ini(m.name))}</span>`;
 const ic=n=>`<i data-lucide="${n}"></i>`;
 const log=t=>{S.act.unshift({ts:Date.now(),text:t});S.act=S.act.slice(0,40)};
-let ui={ev:'All',q:'',ch:'general'};
+let ui={ev:'All',q:'',ch:'general',zc:'fish',zr:'सभी',zq:''};
+S.zaikaPub=true;S.zrec=[];
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)}
 
 /* ---------- pictures ---------- */
@@ -283,7 +296,7 @@ const photos=a=>a.up.length?a.up:[{art:[a.kind,[...a.id].reduce((s,c)=>s+c.charC
 const pic=p=>p.src?`<img src="${esc(p.src)}" alt="Member photo">`:art(p.art[0],p.art[1]);
 
 /* ---------- public site ---------- */
-const PNAV=[['home','Home'],['khabar','ताज़ा ख़बर'],['about','About'],['community','Our Community'],['events','Events'],['gallery','Gallery'],['join','Join'],['contact','Contact']];
+const PNAV=[['home','Home'],['khabar','ताज़ा ख़बर'],['about','About'],['community','Our Community'],['events','Events'],['gallery','Gallery'],['zaika','ज़ायका'],['join','Join'],['contact','Contact']];
 const pubEvents=()=>S.events.filter(e=>e.pub&&pd(e.date)>=addDays(-1)).sort((a,b)=>a.date.localeCompare(b.date));
 const nextAdda=()=>S.adda.filter(a=>pd(a.date)>=addDays(-1)).sort((a,b)=>a.date.localeCompare(b.date))[0];
 const futureOut=()=>S.outings.filter(o=>!o.done).sort((a,b)=>a.date.localeCompare(b.date));
@@ -312,6 +325,7 @@ home(){const a=nextAdda(),ap=approved(),ph=S.albums.filter(x=>x.pub).reduce((s,x
  <section class="band" style="padding-top:0"><div class="wrap card"><div class="sh"><h3>The people of the panchayat</h3><a class="sm" href="#community">How it works</a></div>
  <div class="row">${ap.map(m=>`<div style="text-align:center;width:76px">${av(m,'l')}<p class="sm" style="margin-top:4px">${esc(first(m.name))}</p></div>`).join('')}</div>
  <p class="note">Only first names appear publicly. Profiles, chats and private albums stay inside the members' area.</p></div></section>
+ ${S.zaikaPub?`<section class="band" style="padding-top:0"><div class="wrap card act" style="align-items:center;flex-wrap:wrap"><span class="ico">${ic('utensils')}</span><div style="flex:1;min-width:220px"><h3>ज़ायका: मछली, चिकन और मटन</h3><p class="mut">${(window.ZAIKA||{D:[]}).D.length} व्यंजन, घर पर बनाने की विधि, और गोरखपुर से देश भर तक के ठिकाने।</p></div><a class="btn" href="#zaika">${ic('chef-hat')}ज़ायका खोलें</a></div></section>`:''}
  <section class="band cta"><div class="wrap"><div><h2>Panchayat mein aapka swagat hai</h2><p>Live in Palm Paradise or know someone who does? Request an invite.</p></div><a class="btn alt" href="#join">Become a Member</a></div></section>${foot()}`},
 khabar(){if(!NEWS)return `<section class="band"><div class="wrap"><h2>आज की ताज़ा ख़बर</h2><p class="mut" style="margin-top:8px">ख़बरें लोड हो रही हैं…</p></div></section>${foot()}`;
  const tag={local:'o',india:'p',world:'y'},ok=u=>/^https?:\/\//.test(String(u||''));
@@ -340,13 +354,14 @@ join(){return `<section class="band"><div class="wrap two" style="align-items:st
  <p class="mut sm" id="jerr" role="alert"></p><button class="btn" type="submit">${ic('send')}Send join request</button></form></div></section>${foot()}`},
 contact(){return `<section class="band"><div class="wrap two" style="align-items:start"><div><h2>Contact the panchayat</h2><p class="mut" style="margin-top:10px">Questions, a collaboration idea, or want to bring a friend to an adda? Leave a message for the admins.</p><p style="margin-top:18px"><b>Planned email:</b> hello@nayipanchayat.fun</p><p class="note">The email address goes live once mail is set up on Hostinger. Messages sent here reach the admin inbox in the members' area.</p></div>
  <form class="card" data-form="contact" novalidate><div class="fld"><label for="cn">Name *</label><input id="cn" name="name" required></div><div class="fld"><label for="ce">Email *</label><input id="ce" name="email" type="email" required></div><div class="fld"><label for="cm">Message *</label><textarea id="cm" name="msg" required></textarea></div><p class="mut sm" id="cerr" role="alert"></p><button class="btn" type="submit">${ic('send')}Send message</button></form></div></section>${foot()}`},
+zaika(){return zaikaHTML(false)+foot()},
 login(){return `<section class="band"><div class="wrap" style="max-width:520px"><h2>Member login</h2><p class="mut" style="margin:8px 0 20px">Sign in with the email and password you joined with.</p>
  <form class="card" data-form="login"><div class="fld"><label for="le">Email</label><input id="le" name="email" type="email" required autocomplete="email"></div><div class="fld"><label for="lp">Password</label><input id="lp" name="password" type="password" required autocomplete="current-password"></div><p class="mut sm" id="lerr" role="alert"></p><button class="btn" type="submit">${ic('log-in')}Log in</button></form>
  <p class="note">New here? <a href="#join">Request to join</a>. Forgot your password? Ask the Super Admin to reset it.</p></div></section>${foot()}`}};
 function albumTiles(list){return `<div class="tiles">${list.map(a=>{const p=photos(a);return `<button class="tile" data-act="album" data-id="${a.id}"><span class="art">${pic(p[p.length-1])}</span><div><b>${esc(a.title)}</b><p class="mut sm">${a.up.length} photos · ${fmt(a.date)}${a.pub?'':' · members only'}</p></div></button>`}).join('')}</div>`}
 
 /* ---------- members' area ---------- */
-const SECS=[['home','house','Home'],['feed','newspaper','Feed'],['adda','coffee','Sunday Adda'],['outings','map','Outings'],['events','party-popper','Events'],['polls','vote','Polls'],['members','users','Members'],['gallery','images','Gallery'],['chat','message-circle','Chat'],['announce','megaphone','Announcements'],['profile','settings','Settings']];
+const SECS=[['home','house','Home'],['feed','newspaper','Feed'],['adda','coffee','Sunday Adda'],['outings','map','Outings'],['events','party-popper','Events'],['polls','vote','Polls'],['members','users','Members'],['gallery','images','Gallery'],['zaika','utensils','ज़ायका'],['chat','message-circle','Chat'],['announce','megaphone','Announcements'],['profile','settings','Settings']];
 function shell(sec){const m=me(),secs=isAdmin()?[...SECS,['admin','shield-check','Admin']]:SECS,t=secs.find(s=>s[0]===sec)||secs[0];
  return `<div class="app"><aside class="side"><a class="logo" href="#home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FF7849"/><path d="M8 27c4-9 20-9 24 0" fill="none" stroke="#FFC857" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="17" r="3.4" fill="#17233B"/><circle cx="20" cy="14" r="3.4" fill="#fff"/><circle cx="27" cy="17" r="3.4" fill="#17233B"/></svg>Nayi Panchayat</a>
  <nav>${secs.map(([k,i,l])=>`<a href="#app-${k}" class="${k===t[0]?'cur':''}">${ic(i)}<span>${l}</span></a>`).join('')}</nav><button class="out" data-act="logout">${ic('log-out')}Log out</button></aside>
@@ -406,12 +421,66 @@ profile(){const m=me();return `<div class="two" style="align-items:start"><form 
  <div class="col"><div class="card"><h3>Your account</h3><p class="mut sm" style="margin-top:6px">Role: ${ROLE[m.role]}. Your email is never shown to other members. Forgot your password? The Super Admin can reset it from the backend dashboard.</p></div>
  <div class="card"><h3>What's live</h3><div class="scroll"><table class="stack" style="margin-top:10px"><thead><tr><th>Feature</th><th>Status</th></tr></thead><tbody>
  ${[['Login, join requests, approval','Live'],['Feed, photos, reactions, comments','Live'],['Sunday Adda, outings, events, polls','Live'],['Gallery uploads','Live'],['Chat','Live, updates automatically'],['Video upload','Not yet'],['Email notifications and password reset email','Not yet']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></div></div>`},
+zaika(){return zaikaHTML(true)},
 admin(){if(!isAdmin())return '<p>Admins only.</p>';const pend=S.members.filter(m=>m.status==='pending'),sup=me().role==='super';
  return `<div class="col"><div class="card"><h3>Join requests <span class="chip o">${pend.length}</span></h3>${pend.length?pend.map(m=>`<div class="act" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">${av(m)}<div style="flex:1"><b>${esc(m.name)}</b> <span class="chip">${esc(m.rel)}</span><p class="mut sm">${esc(m.email||'')}${m.ref?' · referred by '+esc(m.ref):''} · ${ago(m.joined)}</p><p style="margin-top:4px">${esc(m.bio)}</p><div class="row" style="margin-top:10px"><button class="btn s" data-act="approve" data-id="${m.id}">${ic('check')}Approve</button><button class="btn q s" data-act="reject" data-id="${m.id}">${ic('x')}Decline</button></div></div></div>`).join(''):'<p class="mut" style="margin-top:8px">No pending requests. All caught up!</p>'}</div>
  <div class="card"><h3>Members & roles</h3><p class="mut sm">${sup?'As Super Admin you can change roles.':'Only the Super Admin can change roles.'}</p><div class="scroll"><table class="stack" style="margin-top:10px"><thead><tr><th>Member</th><th>Connection</th><th>Role</th></tr></thead><tbody>${approved().map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.rel)}</td><td>${sup&&m.id!==me().id?`<select data-act="role" data-id="${m.id}" aria-label="Role for ${esc(m.name)}" style="min-height:38px;padding:6px 10px">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}" ${m.role===k?'selected':''}>${v}</option>`).join('')}</select>`:ROLE[m.role]}</td></tr>`).join('')}</tbody></table></div></div>
  <div class="card"><h3>Contact messages</h3>${S.contact.length?S.contact.map(c=>`<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><b>${esc(c.name)}</b> <span class="mut sm">${esc(c.email)} · ${ago(c.ts)}</span><p>${esc(c.msg)}</p></div>`).join(''):'<p class="mut" style="margin-top:8px">No messages from the contact page yet.</p>'}</div></div>`}};
 const dmKey=(a,b)=>'dm-'+[a,b].sort().join('-');
 function mgrid(){const q=ui.q.toLowerCase().trim();return approved().filter(m=>!q||m.name.toLowerCase().includes(q)||m.int.some(i=>i.toLowerCase().includes(q))).map(m=>`<div class="card"><div class="row">${av(m,'l')}<div><h4>${esc(m.name)}</h4><span class="chip ${m.role==='member'?'':'o'}">${ROLE[m.role]}</span> <span class="chip">${esc(m.rel)}</span></div></div><p style="margin-top:10px">${m.bio?esc(m.bio):'<span class="mut">Introduction not added yet.</span>'}</p><div class="row" style="margin-top:10px;gap:6px">${m.int.map(i=>`<span class="chip y">${esc(i)}</span>`).join('')}</div>${m.id!==S.session?`<button class="btn q s" style="margin-top:12px" data-act="dm" data-id="${m.id}">${ic('message-circle')}Message</button>`:''}</div>`).join('')||'<p class="mut">No one matches that search.</p>'}
+
+/* ---------- zaika ---------- */
+const ZC=[['fish','मछली','Fish','fish'],['chicken','चिकन','Chicken','drumstick'],['mutton','मटन','Mutton','beef']];
+const ZT=[['g','गोरखपुर','map-pin',''],['u','उत्तर प्रदेश','landmark','p'],['i','पूरा भारत','globe','y']];
+const SPL={1:'हल्का तीखा',2:'मध्यम तीखा',3:'तेज़ तीखा'};
+const maps=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const imgQ=q=>'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(q+' dish');
+const ytQ=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q+' recipe');
+const ZBG={fish:['#1d6a6c','#0c3335'],chicken:['#9a4617','#4f1f0a'],mutton:['#5b2615','#250d06']};
+const PC={fish:'#efd3a4',chicken:'#b9581f',mutton:'#6b2f17'};
+const Zd=()=>window.ZAIKA||{R:{},D:[]};
+const zAll=()=>[...Zd().D,...(S.zrec||[])];
+function zPiece(cat,x,y,s,col){const t=`translate(${x} ${y}) scale(${s})`;
+ if(cat==='fish')return `<g transform="${t}"><ellipse rx="17" ry="11" fill="${col}" stroke="#0003"/><path d="M-11 0H11M-6-6V6M0-7V7M6-6V6" stroke="#fff" stroke-opacity=".45" stroke-width="1.5"/></g>`;
+ if(cat==='chicken')return `<g transform="${t} rotate(-25)"><rect x="10" y="-3" width="16" height="6" rx="3" fill="#f3e6cf"/><circle cx="27" cy="-3.5" r="4" fill="#f3e6cf"/><circle cx="27" cy="3.5" r="4" fill="#f3e6cf"/><ellipse rx="16" ry="12" fill="${col}" stroke="#0003"/><ellipse cx="-4" cy="-4" rx="7" ry="3" fill="#fff" opacity=".2"/></g>`;
+ return `<g transform="${t}"><rect x="-15" y="-11" width="30" height="22" rx="9" fill="${col}" stroke="#0003"/><circle cx="7" cy="-2" r="4.5" fill="#f3e6cf" stroke="#c9b08a"/><ellipse cx="-5" cy="-5" rx="6" ry="2.5" fill="#fff" opacity=".18"/></g>`}
+function zDraw(d){const c=d.col||'#B5652C',cat=d.c,pc=PC[cat]||PC.mutton,P=(a,col)=>a.map(([x,y,s])=>zPiece(cat,x,y,s||1,col||pc)).join(''),leaf=(x,y)=>`<ellipse cx="${x}" cy="${y}" rx="5" ry="2.6" fill="#4a9a3c" transform="rotate(${(x*7)%60-30} ${x} ${y})"/>`;
+ const steam=[130,160,190].map((x,i)=>`<path class="bulb" style="animation-delay:${i*.5}s" d="M${x} 74q-8-12 0-24t0-24" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="3" stroke-linecap="round"/>`).join('');
+ const bowl=inner=>`<ellipse cx="160" cy="168" rx="100" ry="14" fill="#0005"/><path d="M68 112Q74 172 160 172Q246 172 252 112Z" fill="#ece5d8"/><path d="M74 122Q84 166 160 170" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="3"/><ellipse cx="160" cy="112" rx="92" ry="22" fill="#f7f2e8"/>${inner}`;
+ const plate=inner=>`<ellipse cx="160" cy="162" rx="118" ry="18" fill="#0005"/><ellipse cx="160" cy="146" rx="116" ry="30" fill="#f7f2e8"/><ellipse cx="160" cy="146" rx="94" ry="22" fill="#ebe3d3"/>${inner}<path d="M232 152a14 14 0 0 1 28 0z" fill="#f2d33a" stroke="#c9a91d"/><ellipse cx="92" cy="152" rx="13" ry="6" fill="none" stroke="#c76a99" stroke-width="3"/><ellipse cx="100" cy="158" rx="11" ry="5" fill="none" stroke="#c76a99" stroke-width="3"/>`;
+ let g='';
+ if(d.ty==='handi')g=`<ellipse cx="160" cy="178" rx="80" ry="10" fill="#ff7a2a" opacity=".55"/><ellipse cx="160" cy="176" rx="90" ry="12" fill="#0005"/><ellipse cx="160" cy="128" rx="74" ry="52" fill="#8d4a28"/><path d="M98 110q62 30 124 0" stroke="#6c3519" stroke-width="3" fill="none"/><ellipse cx="132" cy="118" rx="16" ry="30" fill="#fff" opacity=".1"/><rect x="118" y="70" width="84" height="18" fill="#7d3f20"/><ellipse cx="160" cy="70" rx="46" ry="11" fill="#a95d34"/><ellipse cx="160" cy="70" rx="46" ry="11" fill="none" stroke="#efe2c4" stroke-width="7"/><ellipse cx="160" cy="62" rx="36" ry="9" fill="#93502c"/><circle cx="160" cy="54" r="6" fill="#7d3f20"/>${[0,1,2].map(i=>`<path class="bulb" style="animation-delay:${i*.6}s" d="M${140+i*20} 42q-6-10 0-20t0-20" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="3" stroke-linecap="round"/>`).join('')}`;
+ else if(d.ty==='rice')g=bowl(`<path d="M76 112Q100 70 160 66Q220 70 244 112Q160 132 76 112Z" fill="#f5ecd4"/>${Array.from({length:40},(_,i)=>{const x=92+(i*37)%136,y=80+(i*13)%32;return `<path d="M${x} ${y}l6 -2" stroke="${i%5?'#e3d3a8':'#f0a020'}" stroke-width="2.4" stroke-linecap="round"/>`}).join('')}${P([[128,98,.8],[190,94,.8]])}${leaf(150,80)}${leaf(206,104)}${leaf(110,108)}`);
+ else if(d.ty==='fry')g=plate(P([[120,140,1],[160,132,1.1],[200,142,1],[150,152,.9],[186,154,.9]],c)+Array.from({length:14},(_,i)=>`<circle cx="${112+(i*29)%96}" cy="${130+(i*11)%24}" r="1.6" fill="#fff8"/>`).join(''));
+ else if(d.ty==='kebab')g=plate([130,146,162].map((y,i)=>`<path d="M66 ${y-8}L252 ${y+4}" stroke="#9aa3ad" stroke-width="3"/><rect x="${100+i*6}" y="${y-11}" width="${110-i*10}" height="13" rx="6.5" fill="${c}" stroke="#0003" transform="rotate(4 155 ${y})"/>`).join('')+leaf(140,168)+leaf(196,130));
+ else g=bowl(`<ellipse cx="160" cy="113" rx="82" ry="17" fill="${c}"/><ellipse cx="138" cy="108" rx="40" ry="5" fill="#fff" opacity=".14"/>${P([[124,111,.85],[162,106,.9],[198,113,.85],[152,120,.75]])}${d.ty==='dry'?Array.from({length:10},(_,i)=>`<circle cx="${108+(i*23)%104}" cy="${106+(i*7)%14}" r="3.4" fill="#5fae3f"/>`).join(''):''}${leaf(140,104)}${leaf(182,118)}${leaf(110,116)}${leaf(212,106)}`);
+ return (d.ty==='handi'?'':steam)+g}
+function dishArt(d){const b=ZBG[d.c]||ZBG.mutton,id='zg'+String(d.id).replace(/\W/g,'');return `<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${esc(d.hi)} का चित्र"><defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${b[0]}"/><stop offset="1" stop-color="${b[1]}"/></linearGradient></defs><rect width="320" height="200" fill="url(#${id})"/><rect y="150" width="320" height="50" fill="#0003"/>${zDraw(d)}</svg>`}
+function zHero(){const D=Zd().D,g=id=>D.find(x=>x.id===id);if(!g('m1')||!g('f9')||!g('c2'))return '';return `<svg viewBox="0 0 600 380" role="img" aria-label="केले के पत्ते पर हांडी मटन, मछली करी और तंदूरी चिकन"><rect width="600" height="380" rx="28" fill="#2a1208"/>${[[60,40],[150,70],[420,36],[540,80],[300,24]].map(([x,y],i)=>`<circle class="bulb" style="animation-delay:${i*.4}s" cx="${x}" cy="${y}" r="5" fill="${['#FFC857','#FF7849'][i%2]}"/>`).join('')}<rect y="250" width="600" height="130" fill="#6b3a1e"/><path d="M0 250H600" stroke="#8a5530" stroke-width="4"/><ellipse cx="300" cy="302" rx="282" ry="62" fill="#3f8a3a"/><ellipse cx="300" cy="302" rx="252" ry="48" fill="#4ea347"/><path d="M40 302H560" stroke="#3f8a3a" stroke-width="3"/><g transform="translate(-10 40) scale(1.15)">${zDraw(g('m1'))}</g><g transform="translate(290 70)">${zDraw(g('f9'))}</g><g transform="translate(140 150) scale(1.05)">${zDraw(g('c2'))}</g></svg>`}
+function zRest(id){const r=Zd().R[id];if(!r)return '';return `<div class="zr"><span class="ico p" style="width:34px;height:34px">${ic('utensils')}</span><div><a href="${esc(maps(r.q))}" target="_blank" rel="noopener">${esc(r.n)}</a><p class="mut sm">${esc(r.a)} · ${esc(r.k)}</p></div></div>`}
+function zList(){const inCat=zAll().filter(d=>d.c===ui.zc),q=ui.zq.trim().toLowerCase();return inCat.filter(d=>(ui.zr==='सभी'||d.reg===ui.zr)&&(!q||(d.hi+' '+d.en+' '+d.fam).toLowerCase().includes(q)))}
+function zCard(d){return `<article class="card zd"><button class="zart" data-act="zdish" data-id="${esc(d.id)}" aria-label="${esc(d.hi)} की रेसिपी खोलें">${dishArt(d)}</button><div class="zb"><div class="row" style="gap:6px"><span class="chip y">${esc(d.reg)}</span><span class="chip">${SPL[d.sp]||''}</span>${d.by?'<span class="chip o">सदस्य की रेसिपी</span>':''}</div><h3>${esc(d.hi)}</h3><p class="mut sm" style="margin-top:-4px">${esc(d.en)} · ${esc(d.fam)}</p><p class="sm">${esc(d.d)}</p><div class="row"><button class="btn s" data-act="zdish" data-id="${esc(d.id)}">${ic('chef-hat')}रेसिपी और ठिकाने</button><a class="btn q s" href="${esc(imgQ(d.en))}" target="_blank" rel="noopener">${ic('image')}फ़ोटो</a></div></div></article>`}
+const zGrid=()=>zList().map(zCard).join('')||'<p class="mut">इस खोज से कोई व्यंजन नहीं मिला। कोई और नाम या शहर लिखकर देखिए।</p>';
+function zPubCard(){return false?`<div class="card act" style="align-items:center;flex-wrap:wrap"><span class="ico y">${ic('utensils')}</span><div style="flex:1;min-width:200px"><h4>ज़ायका सेक्शन: ${S.zaikaPub?'सबके लिए खुला':'सिर्फ़ सदस्यों के लिए'}</h4><p class="mut sm">${S.zaikaPub?'पब्लिक वेबसाइट पर कोई भी इसे देख सकता है।':'पब्लिक पेज पर लॉगिन का संदेश दिखता है।'}</p></div><button class="btn s ${S.zaikaPub?'q':''}" data-act="zpub">${S.zaikaPub?'सिर्फ़ सदस्यों के लिए करें':'सबके लिए खोलें'}</button></div>`:''}
+function zaikaHTML(app){const Z=Zd(),cat=ZC.find(c=>c[0]===ui.zc)||ZC[0],all=zAll(),inCat=all.filter(d=>d.c===cat[0]),regs=['सभी',...new Set(inCat.map(d=>d.reg))];if(!regs.includes(ui.zr))ui.zr='सभी';
+ const rids=[...new Set(Z.D.filter(d=>d.c===cat[0]).flatMap(d=>d.r))];
+ const head=app?zPubCard():`<section class="band zhero"><div class="zin"><div><p class="kick">पंचायत की रसोई</p><h1 style="font-size:clamp(44px,6vw,76px);color:#fff">ज़ायका</h1><p style="font:700 clamp(22px,3vw,30px)/1.25 var(--fd);color:var(--ye);margin:6px 0 14px">मछली, चिकन और मटन: पूरे हिंदुस्तान की थाली</p><p class="lead">${Z.D.length} मशहूर व्यंजन। हर एक का इलाक़ा, स्वाद, घर पर बनाने की पूरी विधि, फ़ोटो और वीडियो के लिंक, और गोरखपुर, यूपी व देश के वे ठिकाने जहाँ ये सबसे ज़्यादा मशहूर हैं।</p><div class="row" style="margin-top:20px">${ZC.map(([k,h,e,i])=>`<button class="btn ${k===cat[0]?'alt':'gh'}" data-act="ztab" data-v="${k}">${ic(i)}${h}</button>`).join('')}</div></div><div>${zHero()}</div></div></section>`;
+ return `${head}<section class="${app?'':'band'}" style="${app?'margin-top:18px':''}"><div class="wrap"><div class="sh"><div class="ztabs" role="tablist" aria-label="व्यंजन की श्रेणी">${ZC.map(([k,h,e,i])=>`<button class="btn ${k===cat[0]?'on':'q'}" role="tab" aria-selected="${k===cat[0]}" data-act="ztab" data-v="${k}">${ic(i)}${h} <span class="sm" style="opacity:.75">${all.filter(d=>d.c===k).length}</span></button>`).join('')}</div><input id="zsearch" placeholder="व्यंजन या शहर खोजें" aria-label="व्यंजन या शहर खोजें" value="${esc(ui.zq)}" style="max-width:300px"></div>
+ <div class="row" style="margin-bottom:18px">${regs.map(r=>`<button class="chip" style="border:0;cursor:pointer;min-height:34px;${r===ui.zr?'background:var(--or);color:#fff':''}" data-act="zreg" data-v="${esc(r)}">${esc(r)}</button>`).join('')}</div>
+ <div class="zgrid" id="zgrid">${zGrid()}</div><p class="note">चित्र सांकेतिक हैं। असली फ़ोटो के लिए कार्ड पर "फ़ोटो" दबाएँ; वह Google Images में खुलेगा।</p>
+ ${(app&&window.ZREC_FORM)?`<div style="margin-top:18px">${fieldset('zrec',`<div class="f2"><div class="fld"><label for="f-zc">श्रेणी *</label><select id="f-zc" name="c">${ZC.map(([k,h])=>`<option value="${k}" ${k===cat[0]?'selected':''}>${h}</option>`).join('')}</select></div>${inp('hi','व्यंजन का नाम *','text','required')}${inp('fam','कहाँ का या किसके घर का','text','placeholder="जैसे: नानी के घर, देवरिया"')}${inp('tm','समय','text','placeholder="1 घंटा"')}</div><div class="fld"><label for="f-zd">दो लाइन में परिचय *</label><textarea id="f-zd" name="d" required maxlength="300"></textarea></div><div class="fld"><label for="f-zi">सामग्री, हर लाइन में एक *</label><textarea id="f-zi" name="ing" required></textarea></div><div class="fld"><label for="f-zp">विधि, हर लाइन में एक कदम *</label><textarea id="f-zp" name="p" required></textarea></div>`,'अपने घर की रेसिपी जोड़ें')}</div>`:''}</div></section>
+ <section class="${app?'card':'band'}" style="${app?'margin-top:24px':'background:var(--soft2)'}"><div class="wrap"><div class="sh"><h2>कहाँ खाएँ: ${cat[1]} के ठिकाने</h2><p class="mut">नाम दबाएँ, Google Maps में खुलेगा</p></div>
+ <div class="ztier">${ZT.map(([t,l,i,cl])=>{const rs=rids.filter(id=>Z.R[id]&&Z.R[id].t===t);return `<div class="card"><h3 style="display:flex;gap:10px;align-items:center;margin-bottom:6px"><span class="ico ${cl}">${ic(i)}</span>${l}</h3>${rs.map(zRest).join('')||'<p class="mut sm">इस श्रेणी में अभी कोई ठिकाना नहीं जोड़ा गया।</p>'}${t==='g'?`<a class="btn q s" style="margin-top:10px" href="${esc(maps(cat[2]+' restaurant Gorakhpur'))}" target="_blank" rel="noopener">${ic('map-pin')}गोरखपुर में और ढूँढें</a>`:''}</div>`}).join('')}</div>
+ <p class="note">ठिकानों की सूची Swiggy, EazyDiner, District और दूसरी सार्वजनिक लिस्टिंग से दिसंबर 2026 में बनाई गई है। यह कोई विज्ञापन या रेटिंग नहीं है; जाने से पहले खुलने का समय और पता Maps पर जाँच लें।</p></div></section>`}
+function openDish(id){const Z=Zd(),d=zAll().find(x=>x.id===id);if(!d)return;const ing=String(d.ing||'').split('|').filter(Boolean),st=String(d.p||'').split('|').filter(Boolean),rs=(d.r||[]).filter(r=>Z.R[r]),m=me();
+ $('#dlgT').textContent=d.hi+' · '+d.en;
+ $('#dlgB').innerHTML=`<div style="border-radius:16px;overflow:hidden;aspect-ratio:16/7">${dishArt(d)}</div><p style="margin-top:14px">${esc(d.d)}</p>
+ <div class="row" style="margin-top:10px;gap:6px"><span class="chip y">${ic('map-pin')}${esc(d.fam)}</span><span class="chip">${ic('clock')}${esc(d.tm)}</span><span class="chip">${ic('users')}${esc(d.sv)} लोगों के लिए</span>${d.sp?`<span class="chip o">${SPL[d.sp]}</span>`:''}</div>
+ <div class="two" style="margin-top:18px;align-items:start"><div><h4>सामग्री</h4><ul class="zing">${ing.map(i=>`<li>${esc(i)}</li>`).join('')}</ul></div><div><h4>बनाने की विधि</h4><ol class="zsteps">${st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol>${d.tip?`<p class="done sm" style="margin-top:10px"><b>पंचायत टिप:</b> ${esc(d.tip)}</p>`:''}</div></div>
+ <div class="row" style="margin-top:16px"><a class="btn q s" href="${esc(imgQ(d.en))}" target="_blank" rel="noopener">${ic('image')}फ़ोटो देखें</a><a class="btn q s" href="${esc(ytQ(d.en))}" target="_blank" rel="noopener">${ic('video')}वीडियो रेसिपी</a><a class="btn q s" href="${esc(maps(d.en+' Gorakhpur'))}" target="_blank" rel="noopener">${ic('map-pin')}गोरखपुर में ढूँढें</a></div>
+ ${rs.length?`<h4 style="margin-top:20px">जहाँ यह मशहूर है</h4>${ZT.map(([t,l])=>{const x=rs.filter(r=>Z.R[r].t===t);return x.length?`<p class="mut sm" style="margin-top:10px;font-weight:700">${l}</p>${x.map(zRest).join('')}`:''}).join('')}`:''}
+ ${d.by?`<p class="note">यह रेसिपी ${esc(M(d.by).name)} ने जोड़ी है।</p>${m&&ok()&&(d.by===m.id||isAdmin())?`<button class="btn q s" data-act="zdel" data-id="${esc(d.id)}">${ic('trash-2')}रेसिपी हटाएँ</button>`:''}`:''}`;
+ window.lucide&&lucide.createIcons();if(!$('#dlg').open)$('#dlg').showModal()}
 
 /* ---------- routing ---------- */
 let lastRoute='';
@@ -444,6 +513,9 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;const{act:a,id}=b.dataset,m=me();
  if(a==='close'){$('#dlg').close();return}
  if(a==='album'){openAlbum(id);return}
+ if(a==='ztab'){ui.zc=b.dataset.v;ui.zr='सभी';rr();return}
+ if(a==='zreg'){ui.zr=b.dataset.v;rr();return}
+ if(a==='zdish'){openDish(id);return}
  if(a==='logout'){pb.authStore.clear();try{pb.realtime.unsubscribe()}catch(err){}subbed=false;load().then(()=>{location.hash='home';rr()});return}
  if(a==='evf'){ui.ev=b.dataset.v;rr();return}
  if(a==='mq'){ui.q=b.dataset.v;rr();return}
@@ -471,7 +543,7 @@ document.addEventListener('change',async e=>{const t=e.target;
  if(t.name==='file'&&t.files[0]&&$('#fname'))$('#fname').textContent=t.files[0].name;
  if(t.dataset.up&&t.files.length&&ok()){const al=t.dataset.up,files=[...t.files],u=me().id;toast('Uploading '+files.length+' photo(s)…');
   await act(async()=>{for(const f of files){const fd=new FormData();fd.append('album',al);fd.append('uploaded_by',u);fd.append('image',await shrink(f),'photo.jpg');await C('photos').create(fd)}},'Photos added');openAlbum(al)}});
-document.addEventListener('input',e=>{if(e.target.id==='msearch'){ui.q=e.target.value;$('#mgrid').innerHTML=mgrid();window.lucide&&lucide.createIcons()}});
+document.addEventListener('input',e=>{if(e.target.id==='zsearch'){ui.zq=e.target.value;$('#zgrid').innerHTML=zGrid();window.lucide&&lucide.createIcons();return}if(e.target.id==='msearch'){ui.q=e.target.value;$('#mgrid').innerHTML=mgrid();window.lucide&&lucide.createIcons()}});
 const COLS=['#E8603A','#7B6CF0','#23907F','#D9466F','#3A6FD0','#C08A0A','#6352D9','#D7701C','#138A72','#B93A2E','#4F6189','#A24DBB','#2E8BC0'];
 document.addEventListener('submit',async e=>{const f=e.target,k=f.dataset.form;if(!k)return;e.preventDefault();
  const d=Object.fromEntries(new FormData(f)),m=me(),btn=f.querySelector('[type=submit]'),list=s=>String(s||'').split(',').map(x=>x.trim()).filter(Boolean),em=s=>/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(s||'').trim());
