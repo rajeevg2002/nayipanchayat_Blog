@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nayi Panchayat</title>
 <meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="नई पंचायत: गाँव की मिट्टी, शहर की महफ़िल">
 <meta name="description" content="नई पंचायत: गाँव की मिट्टी, शहर की महफ़िल। लोकगीत, लोक-व्यंजन, तीज-त्योहार और चौपाल की गपशप, शहर की सोसाइटी के बीच। सबके लिए खुला।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap">
@@ -174,6 +175,14 @@ dialog::backdrop{background:#0b1220b3}
 .zfx{position:absolute;top:6px;right:6px;width:36px;height:36px;z-index:2}
 @media(max-width:480px){#zflash{grid-template-columns:92px minmax(0,1fr)}.zfb .btn.s{padding:0 10px;font-size:14px}}
 @media(prefers-reduced-motion:reduce){#zflash{transition:none}#zflash.in{animation:none}}
+/* sanskriti */
+.sthero{background:linear-gradient(120deg,#22351a,#5b4416);color:#fff}.sthero .lead{color:#efe6cf;max-width:56ch}
+.stin{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,48px);align-items:center}.stin svg{width:100%;height:auto;display:block}
+@media(max-width:760px){.stin{grid-template-columns:1fr}}
+.sttabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}.sttabs .btn{flex:none}
+.tyo{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:start;padding:14px 0;border-top:1px solid var(--line)}.tyo .m{font:700 16px/1.25 var(--fd);color:light-dark(#9a5a00,#ffd877)}
+@media(max-width:560px){.tyo{grid-template-columns:1fr;gap:4px}}
+.word{display:flex;flex-direction:column;gap:6px;background:linear-gradient(120deg,#5b4416,#22351a);color:#fff;border:0}.word b{font:800 clamp(34px,6vw,52px)/1.05 var(--fd);color:var(--ye)}
 pre,.scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
 .tkr{display:flex;background:#17233B;color:#fff;border-radius:14px;overflow:hidden;font-size:15px;line-height:1.4}
@@ -201,6 +210,7 @@ pre,.scroll{overflow-x:auto}
 <div id="toast" role="status"></div>
 
 <script src="khana.js"></script>
+<script src="sanskriti.js"></script>
 <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
 <script src="pocketbase.umd.js"></script>
 <script>
@@ -263,7 +273,7 @@ const approved=()=>S.members.filter(m=>m.status==='approved');
 const av=(m,c='')=>`<span class="av ${c}" style="--c:${esc(m.c)}" title="${esc(m.name)}">${esc(ini(m.name))}</span>`;
 const ic=n=>`<i data-lucide="${n}"></i>`;
 const log=t=>{S.act.unshift({ts:Date.now(),text:t});S.act=S.act.slice(0,40)};
-let ui={ev:'All',q:'',ch:'general',zc:'fish',zr:'सभी',zq:''};
+let ui={ev:'All',q:'',ch:'general',zc:'fish',zr:'सभी',zq:'',st:'kahani',pre:''};
 S.zaikaPub=true;S.zrec=[];
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2600)}
 
@@ -308,7 +318,7 @@ const photos=a=>a.up.length?a.up:[{art:[a.kind,[...a.id].reduce((s,c)=>s+c.charC
 const pic=p=>p.src?`<img src="${esc(p.src)}" alt="Member photo">`:art(p.art[0],p.art[1]);
 
 /* ---------- public site ---------- */
-const PNAV=[['home','Home'],['khabar','ताज़ा ख़बर'],['about','About'],['community','Our Community'],['events','Events'],['gallery','Gallery'],['zaika','ज़ायका'],['join','Join'],['contact','Contact']];
+const PNAV=[['home','Home'],['khabar','ताज़ा ख़बर'],['about','About'],['community','Our Community'],['events','Events'],['gallery','Gallery'],['zaika','ज़ायका'],['sanskriti','संस्कृति'],['join','Join'],['contact','Contact']];
 const pubEvents=()=>S.events.filter(e=>e.pub&&pd(e.date)>=addDays(-1)).sort((a,b)=>a.date.localeCompare(b.date));
 const nextAdda=()=>S.adda.filter(a=>pd(a.date)>=addDays(-1)).sort((a,b)=>a.date.localeCompare(b.date))[0];
 const futureOut=()=>S.outings.filter(o=>!o.done).sort((a,b)=>a.date.localeCompare(b.date));
@@ -337,7 +347,7 @@ home(){const a=nextAdda(),ap=approved(),ph=S.albums.filter(x=>x.pub).reduce((s,x
  <section class="band" style="padding-top:0"><div class="wrap card"><div class="sh"><h3>The people of the panchayat</h3><a class="sm" href="#community">How it works</a></div>
  <div class="row">${ap.map(m=>`<div style="text-align:center;width:76px">${av(m,'l')}<p class="sm" style="margin-top:4px">${esc(first(m.name))}</p></div>`).join('')}</div>
  <p class="note">Only first names appear publicly. Profiles, chats and private albums stay inside the members' area.</p></div></section>
- ${S.zaikaPub?`<section class="band" style="padding-top:0"><div class="wrap card act" style="align-items:center;flex-wrap:wrap"><span class="ico">${ic('utensils')}</span><div style="flex:1;min-width:220px"><h3>ज़ायका: मछली, चिकन और मटन</h3><p class="mut">${(window.ZAIKA||{D:[]}).D.length} व्यंजन, घर पर बनाने की विधि, और गोरखपुर से देश भर तक के ठिकाने।</p></div><a class="btn" href="#zaika">${ic('chef-hat')}ज़ायका खोलें</a></div></section>`:''}
+ ${stHomeBand()}${S.zaikaPub?`<section class="band" style="padding-top:0"><div class="wrap card act" style="align-items:center;flex-wrap:wrap"><span class="ico">${ic('utensils')}</span><div style="flex:1;min-width:220px"><h3>ज़ायका: मछली, चिकन और मटन</h3><p class="mut">${(window.ZAIKA||{D:[]}).D.length} व्यंजन, घर पर बनाने की विधि, और गोरखपुर से देश भर तक के ठिकाने।</p></div><a class="btn" href="#zaika">${ic('chef-hat')}ज़ायका खोलें</a></div></section>`:''}
  <section class="band cta"><div class="wrap"><div><h2>Panchayat mein aapka swagat hai</h2><p>Live in Palm Paradise or know someone who does? Request an invite.</p></div><a class="btn alt" href="#join">Become a Member</a></div></section>${foot()}`},
 khabar(){if(!NEWS)return `<section class="band"><div class="wrap"><h2>आज की ताज़ा ख़बर</h2><p class="mut" style="margin-top:8px">ख़बरें लोड हो रही हैं…</p></div></section>${foot()}`;
  const tag={local:'o',india:'p',world:'y'},ok=u=>/^https?:\/\//.test(String(u||''));
@@ -367,13 +377,14 @@ join(){return `<section class="band"><div class="wrap two" style="align-items:st
 contact(){return `<section class="band"><div class="wrap two" style="align-items:start"><div><h2>Contact the panchayat</h2><p class="mut" style="margin-top:10px">Questions, a collaboration idea, or want to bring a friend to an adda? Leave a message for the admins.</p><p style="margin-top:18px"><b>Planned email:</b> hello@nayipanchayat.fun</p><p class="note">The email address goes live once mail is set up on Hostinger. Messages sent here reach the admin inbox in the members' area.</p></div>
  <form class="card" data-form="contact" novalidate><div class="fld"><label for="cn">Name *</label><input id="cn" name="name" required></div><div class="fld"><label for="ce">Email *</label><input id="ce" name="email" type="email" required></div><div class="fld"><label for="cm">Message *</label><textarea id="cm" name="msg" required></textarea></div><p class="mut sm" id="cerr" role="alert"></p><button class="btn" type="submit">${ic('send')}Send message</button></form></div></section>${foot()}`},
 zaika(){return zaikaHTML(false)+foot()},
+sanskriti(){return stHTML(false)+foot()},
 login(){return `<section class="band"><div class="wrap" style="max-width:520px"><h2>Member login</h2><p class="mut" style="margin:8px 0 20px">Sign in with the email and password you joined with.</p>
  <form class="card" data-form="login"><div class="fld"><label for="le">Email</label><input id="le" name="email" type="email" required autocomplete="email"></div><div class="fld"><label for="lp">Password</label><input id="lp" name="password" type="password" required autocomplete="current-password"></div><p class="mut sm" id="lerr" role="alert"></p><button class="btn" type="submit">${ic('log-in')}Log in</button></form>
  <p class="note">New here? <a href="#join">Request to join</a>. Forgot your password? Ask the Super Admin to reset it.</p></div></section>${foot()}`}};
 function albumTiles(list){return `<div class="tiles">${list.map(a=>{const p=photos(a);return `<button class="tile" data-act="album" data-id="${a.id}"><span class="art">${pic(p[p.length-1])}</span><div><b>${esc(a.title)}</b><p class="mut sm">${a.up.length} photos · ${fmt(a.date)}${a.pub?'':' · members only'}</p></div></button>`}).join('')}</div>`}
 
 /* ---------- members' area ---------- */
-const SECS=[['home','house','Home'],['feed','newspaper','Feed'],['adda','coffee','Sunday Adda'],['outings','map','Outings'],['events','party-popper','Events'],['polls','vote','Polls'],['members','users','Members'],['gallery','images','Gallery'],['zaika','utensils','ज़ायका'],['chat','message-circle','Chat'],['announce','megaphone','Announcements'],['profile','settings','Settings']];
+const SECS=[['home','house','Home'],['feed','newspaper','Feed'],['adda','coffee','Sunday Adda'],['outings','map','Outings'],['events','party-popper','Events'],['polls','vote','Polls'],['members','users','Members'],['gallery','images','Gallery'],['zaika','utensils','ज़ायका'],['sanskriti','landmark','संस्कृति'],['chat','message-circle','Chat'],['announce','megaphone','Announcements'],['profile','settings','Settings']];
 function shell(sec){const m=me(),secs=isAdmin()?[...SECS,['admin','shield-check','Admin']]:SECS,t=secs.find(s=>s[0]===sec)||secs[0];
  return `<div class="app"><aside class="side"><a class="logo" href="#home"><svg class="mark" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#FF7849"/><path d="M8 27c4-9 20-9 24 0" fill="none" stroke="#FFC857" stroke-width="3" stroke-linecap="round"/><circle cx="13" cy="17" r="3.4" fill="#17233B"/><circle cx="20" cy="14" r="3.4" fill="#fff"/><circle cx="27" cy="17" r="3.4" fill="#17233B"/></svg>Nayi Panchayat</a>
  <nav>${secs.map(([k,i,l])=>`<a href="#app-${k}" class="${k===t[0]?'cur':''}">${ic(i)}<span>${l}</span></a>`).join('')}</nav><button class="out" data-act="logout">${ic('log-out')}Log out</button></aside>
@@ -386,7 +397,7 @@ function right(){const a=nextAdda(),soon=approved().filter(m=>m.bday).map(m=>{co
  <div class="card"><h4>Upcoming birthdays</h4><ul class="lst" style="margin-top:10px">${soon.map(({m,x})=>`<li>${av(m,'xs')}<div><b class="sm">${esc(m.name)}</b><p class="mut sm">${x.toLocaleDateString('en-IN',{day:'numeric',month:'short'})}</p></div></li>`).join('')||'<li class="mut sm">No birthdays added yet. Members can add theirs in Settings.</li>'}</ul></div>
  <div class="card"><h4>Active this week</h4><div class="row" style="margin-top:10px">${approved().filter(m=>S.active.has(m.id)).map(m=>av(m,'xs')).join('')||'<span class="mut sm">Be the first to post this week!</span>'}</div></div>
  <div class="card"><h4>Trending discussions</h4><ul class="lst" style="margin-top:10px">${tr.map(p=>`<li><span class="ico p" style="width:34px;height:34px">${ic('trending-up')}</span><a class="sm" href="#app-feed" style="text-decoration:none">${esc(p.text.slice(0,58))}${p.text.length>58?'…':''}</a></li>`).join('')}</ul></div>`}
-const postForm=()=>`<form class="card" data-form="post"><div class="row" style="align-items:flex-start;flex-wrap:nowrap">${av(me())}<textarea name="text" placeholder="Kya chal raha hai, ${esc(first(me().name))}? Share a moment, a joke or a plan." aria-label="Write a post" style="min-height:70px"></textarea></div>
+const postForm=()=>`<form class="card" data-form="post"><div class="row" style="align-items:flex-start;flex-wrap:nowrap">${av(me())}<textarea name="text" placeholder="Kya chal raha hai, ${esc(first(me().name))}? Share a moment, a joke or a plan." aria-label="Write a post" style="min-height:70px">${esc(ui.pre||'')}</textarea></div>
  <div class="row" style="justify-content:space-between;margin-top:10px"><label class="btn q s" style="margin:0">${ic('image-plus')}Photo<input type="file" name="file" accept="image/*" hidden></label><span class="sm mut" id="fname"></span><button class="btn s" type="submit">${ic('send')}Post</button></div></form>`;
 function postHTML(p){const a=M(p.by),m=me(),R=[['like','thumbs-up','Like'],['haha','laugh','Haha'],['wah','sparkles','Wah!']];
  return `<article class="card post"><div class="ph">${av(a)}<div style="flex:1"><b>${esc(a.name)}</b><p class="mut sm">${ago(p.ts)}</p></div>${p.by===m.id||isAdmin()?`<button class="x" data-act="delpost" data-id="${p.id}" aria-label="Delete post">${ic('trash-2')}</button>`:''}</div>
@@ -433,7 +444,8 @@ profile(){const m=me();return `<div class="two" style="align-items:start"><form 
  <div class="col"><div class="card"><h3>Your account</h3><p class="mut sm" style="margin-top:6px">Role: ${ROLE[m.role]}. Your email is never shown to other members. Forgot your password? The Super Admin can reset it from the backend dashboard.</p></div>
  <div class="card"><h3>What's live</h3><div class="scroll"><table class="stack" style="margin-top:10px"><thead><tr><th>Feature</th><th>Status</th></tr></thead><tbody>
  ${[['Login, join requests, approval','Live'],['Feed, photos, reactions, comments','Live'],['Sunday Adda, outings, events, polls','Live'],['Gallery uploads','Live'],['Chat','Live, updates automatically'],['Video upload','Not yet'],['Email notifications and password reset email','Not yet']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></div></div>`},
-zaika(){return zaikaHTML(true)},
+zaika(){return zaikaHTML(true)+rasoiBand()},
+sanskriti(){return stHTML(true)},
 admin(){if(!isAdmin())return '<p>Admins only.</p>';const pend=S.members.filter(m=>m.status==='pending'),sup=me().role==='super';
  return `<div class="col">${visitCard()}<div class="card"><h3>Join requests <span class="chip o">${pend.length}</span></h3>${pend.length?pend.map(m=>`<div class="act" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">${av(m)}<div style="flex:1"><b>${esc(m.name)}</b> <span class="chip">${esc(m.rel)}</span><p class="mut sm">${esc(m.email||'')}${m.ref?' · referred by '+esc(m.ref):''} · ${ago(m.joined)}</p><p style="margin-top:4px">${esc(m.bio)}</p><div class="row" style="margin-top:10px"><button class="btn s" data-act="approve" data-id="${m.id}">${ic('check')}Approve</button><button class="btn q s" data-act="reject" data-id="${m.id}">${ic('x')}Decline</button></div></div></div>`).join(''):'<p class="mut" style="margin-top:8px">No pending requests. All caught up!</p>'}</div>
  <div class="card"><h3>Members & roles</h3><p class="mut sm">${sup?'As Super Admin you can change roles.':'Only the Super Admin can change roles.'}</p><div class="scroll"><table class="stack" style="margin-top:10px"><thead><tr><th>Member</th><th>Connection</th><th>Role</th></tr></thead><tbody>${approved().map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.rel)}</td><td>${sup&&m.id!==me().id?`<select data-act="role" data-id="${m.id}" aria-label="Role for ${esc(m.name)}" style="min-height:38px;padding:6px 10px">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}" ${m.role===k?'selected':''}>${v}</option>`).join('')}</select>`:ROLE[m.role]}</td></tr>`).join('')}</tbody></table></div></div>
@@ -493,6 +505,43 @@ function openDish(id){const Z=Zd(),d=zAll().find(x=>x.id===id);if(!d)return;cons
  ${rs.length?`<h4 style="margin-top:20px">जहाँ यह मशहूर है</h4>${ZT.map(([t,l])=>{const x=rs.filter(r=>Z.R[r].t===t);return x.length?`<p class="mut sm" style="margin-top:10px;font-weight:700">${l}</p>${x.map(zRest).join('')}`:''}).join('')}`:''}
  ${d.by?`<p class="note">यह रेसिपी ${esc(M(d.by).name)} ने जोड़ी है।</p>${m&&ok()&&(d.by===m.id||isAdmin())?`<button class="btn q s" data-act="zdel" data-id="${esc(d.id)}">${ic('trash-2')}रेसिपी हटाएँ</button>`:''}`:''}`;
  window.lucide&&lucide.createIcons();if(!$('#dlg').open)$('#dlg').showModal()}
+
+/* ---------- sanskriti ---------- */
+const SK=()=>window.SANSKRITI||{kahani:[],geet:[],tyohar:[],shabd:[],sair:[],khel:[]};
+const ST=[['kahani','गाँव-जवार की कहानी','book-open','#गाँवकीकहानी'],['geet','लोकगीत कोना','music','#लोकगीत'],['tyohar','तीज-त्योहार','calendar-heart',''],['shabd','भोजपुरी शब्द','languages',''],['sair','गाँव की सैर','map',''],['khel','गाँव के खेल','dice-5',''],['tabab','तब और अब','images','#तबऔरअब']];
+const doy=()=>{const n=new Date(),s=new Date(n.getFullYear(),0,0);return Math.floor((n-s)/864e5)};
+const wordToday=()=>{const W=SK().shabd;return W.length?W[doy()%W.length]:null};
+const ytS=q=>'https://www.youtube.com/results?search_query='+encodeURIComponent(q);
+const mapS=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const ext=(href,label,icon)=>`<a class="btn q s" href="${esc(href)}" target="_blank" rel="noopener">${ic(icon)}${label}</a>`;
+function shareBtn(tag,label){return ok()?`<button class="btn s" data-act="share" data-v="${esc(tag)}">${ic('send')}${label}</button>`:`<a class="btn s" href="#join">${ic('user-plus')}सदस्य बनकर ${label}</a>`}
+function tagPosts(tag,title){if(!ok())return `<p class="note">सदस्यों की भेजी चीज़ें लॉगिन करने पर यहाँ दिखती हैं।</p>`;const L=S.posts.filter(p=>String(p.text||'').includes(tag));
+ return `<h3 style="margin:26px 0 12px">${title}</h3>${L.length?`<div class="col">${L.slice(0,12).map(postHTML).join('')}</div>`:`<p class="mut">अभी कुछ नहीं आया। पहले आप भेजिए!</p>`}`}
+function stHero(){return `<svg viewBox="0 0 600 340" role="img" aria-label="एक तरफ़ गाँव की झोपड़ी, पेड़ और खेत, दूसरी तरफ़ शहर की इमारतें, बीच में जोड़ता पुल"><defs><linearGradient id="stsk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffcf7a"/><stop offset="1" stop-color="#f08a4b"/></linearGradient></defs><rect width="600" height="340" rx="26" fill="url(#stsk)"/><circle cx="300" cy="120" r="46" fill="#fff3c4"/>
+ <g fill="#3f5a3a"><rect x="360" y="150" width="46" height="120"/><rect x="414" y="110" width="40" height="160"/><rect x="462" y="170" width="54" height="100"/><rect x="524" y="130" width="40" height="140"/></g>
+ <g fill="#ffe7a8" opacity=".8">${[0,1,2,3,4,5].map(i=>`<rect x="${370+(i%2)*16}" y="${165+Math.floor(i/2)*26}" width="8" height="12"/><rect x="${424+(i%2)*14}" y="${125+Math.floor(i/2)*30}" width="8" height="12"/><rect x="${534+(i%2)*14}" y="${148+Math.floor(i/2)*30}" width="8" height="12"/>`).join('')}</g>
+ <path d="M0 262Q150 236 300 258T600 262V340H0Z" fill="#6c8f3a"/><path d="M0 286Q150 266 300 284T600 290V340H0Z" fill="#4f7a2c"/>
+ ${Array.from({length:9},(_,i)=>`<path d="M${20+i*30} 300l10-16l10 16" fill="none" stroke="#a9c65a" stroke-width="3"/>`).join('')}
+ <path d="M120 270V196" stroke="#5a3a1e" stroke-width="9"/><circle cx="120" cy="178" r="44" fill="#2f6b2a"/><circle cx="92" cy="196" r="28" fill="#3a7d31"/><circle cx="150" cy="194" r="30" fill="#3a7d31"/>
+ <rect x="170" y="222" width="80" height="48" fill="#c98b4f"/><path d="M160 226L210 186L260 226Z" fill="#8a5a2b"/><rect x="198" y="240" width="20" height="30" fill="#5a3a1e"/>
+ <path d="M240 262Q300 214 360 262" fill="none" stroke="#7a4a20" stroke-width="7"/><path d="M240 262H360" stroke="#7a4a20" stroke-width="5"/>${[0,1,2,3,4].map(i=>`<path d="M${252+i*24} 262V${246-Math.abs(i-2)*7}" stroke="#7a4a20" stroke-width="3"/>`).join('')}
+ <g transform="translate(286 236)"><circle r="7" cy="-18" fill="#8d5a3b"/><path d="M-8 6Q0 -14 8 6Z" fill="#FF7849"/></g><g transform="translate(312 236)"><circle r="7" cy="-18" fill="#c68b59"/><path d="M-8 6Q0 -14 8 6Z" fill="#8B7CF6"/></g>
+ </svg>`}
+function stHomeBand(){const w=wordToday();return `<section class="band" style="padding-top:0"><div class="wrap two">
+ ${w?`<div class="card word"><span class="sm" style="opacity:.85">आज का भोजपुरी शब्द</span><b>${esc(w[0])}</b><span>मतलब: ${esc(w[1])}</span><a class="btn alt s" style="align-self:flex-start;margin-top:6px" href="#sanskriti" data-act="sttab" data-v="shabd">और शब्द देखें</a></div>`:''}
+ <div class="card act" style="align-items:center;flex-wrap:wrap"><span class="ico">${ic('landmark')}</span><div style="flex:1;min-width:200px"><h3>संस्कृति: गाँव-जवार</h3><p class="mut">कहानियाँ, लोकगीत, तीज-त्योहार, गाँव की सैर, पुराने खेल और "तब और अब" की तस्वीरें।</p></div><a class="btn" href="#sanskriti">${ic('compass')}देखें</a></div></div></section>`}
+function stBody(app){const K=SK(),t=ui.st,tab=ST.find(x=>x[0]===t)||ST[0];let body='';
+ if(t==='kahani')body=`<div class="sh"><p class="mut">गोरखपुर और आसपास के गाँव-जवार की वो कहानियाँ जो शहर के बच्चों को भी पता होनी चाहिए।</p>${shareBtn(tab[3],'अपने गाँव की कहानी भेजें')}</div><div class="grid">${K.kahani.map(x=>`<div class="card"><span class="chip y">${ic('map-pin')}${esc(x.s)}</span><h3 style="margin:10px 0 6px">${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="row" style="margin-top:12px">${ext(mapS(x.q),'नक़्शे पर','map')}</div></div>`).join('')}</div>${tagPosts(tab[3],'सदस्यों की भेजी कहानियाँ')}`;
+ if(t==='geet')body=`<div class="sh"><p class="mut">पूर्वांचल के लोकगीतों की पहचान। सुनने के लिए "सुनें" दबाएँ, YouTube पर खुलेगा।</p>${shareBtn(tab[3],'अपना गाया लोकगीत भेजें')}</div><div class="grid">${K.geet.map(x=>`<div class="card"><span class="chip y">${ic('calendar')}${esc(x.w)}</span><h3 style="margin:10px 0 6px">${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="row" style="margin-top:12px">${ext(ytS(x.q),'सुनें','play')}</div></div>`).join('')}</div><p class="note">अपनी आवाज़ में गाया गीत भेजना हो तो उसे YouTube या Google Drive पर डालकर लिंक पोस्ट में लिखें, साथ में #लोकगीत लिखें।</p>${tagPosts(tab[3],'सदस्यों के गीत')}`;
+ if(t==='tyohar')body=`<p class="mut" style="margin-bottom:8px">साल भर के गाँव वाले त्योहार। तारीख़ें पंचांग के हिसाब से हर साल बदलती हैं; यहाँ अंदाज़न महीना दिया है।</p><div>${K.tyohar.map(x=>`<div class="tyo"><span class="m">${esc(x.m)}</span><div><h3>${esc(x.t)}</h3><p style="margin-top:4px">${esc(x.d)}</p><p class="mut sm" style="margin-top:4px">${ic('chef-hat')} पकवान: ${esc(x.k)}</p></div></div>`).join('')}</div><div class="row" style="margin-top:16px">${ok()?`<a class="btn s" href="#app-events">${ic('party-popper')}त्योहार की योजना बनाएँ</a>`:''}</div>`;
+ if(t==='shabd'){const w=wordToday();body=`${w?`<div class="card word" style="margin-bottom:18px"><span class="sm" style="opacity:.85">आज का शब्द</span><b>${esc(w[0])}</b><span>मतलब: ${esc(w[1])}</span></div>`:''}<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))">${K.shabd.map(([a,b])=>`<div class="card" style="padding:14px 16px"><b style="font:700 22px var(--fd)">${esc(a)}</b><p class="mut sm">${esc(b)}</p></div>`).join('')}</div><p class="note">होम पेज पर हर दिन एक नया शब्द आता है। कोई शब्द जोड़ना हो तो Feed में #भोजपुरीशब्द लिखकर भेजें।</p>`}
+ if(t==='sair')body=`<div class="sh"><p class="mut">शहर से एक दिन की सैर: ताल, जंगल, मेले और इतिहास।</p>${ok()?`<a class="btn s" href="#app-outings">${ic('map')}Outing प्रस्ताव करें</a>`:''}</div><div class="grid">${K.sair.map(x=>`<div class="card"><span class="chip y">${ic('map-pin')}${esc(x.s)}</span><h3 style="margin:10px 0 6px">${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="row" style="margin-top:12px">${ext(mapS(x.q),'रास्ता देखें','navigation')}</div></div>`).join('')}</div>`;
+ if(t==='khel')body=`<p class="mut" style="margin-bottom:14px">सोसाइटी के बच्चों के लिए गाँव के पुराने खेल। मोबाइल छोड़कर मैदान में!</p><div class="grid">${K.khel.map(x=>`<div class="card"><span class="chip">${ic('users')}${esc(x.n)}</span><h3 style="margin:10px 0 6px">${esc(x.t)}</h3><p>${esc(x.d)}</p></div>`).join('')}</div>`;
+ if(t==='tabab')body=`<div class="card act" style="align-items:center;flex-wrap:wrap"><span class="ico y">${ic('images')}</span><div style="flex:1;min-width:220px"><h3>तब और अब</h3><p class="mut">अपने गाँव या शहर की कोई पुरानी फ़ोटो और आज की फ़ोटो भेजिए: वही घर, वही पेड़, वही चौराहा, सालों बाद। पोस्ट में फ़ोटो लगाइए और #तबऔरअब लिखिए।</p></div>${shareBtn(tab[3],'फ़ोटो भेजें')}</div>${tagPosts(tab[3],'सदस्यों की "तब और अब" तस्वीरें')}`;
+ return `<div class="sttabs" role="tablist" aria-label="संस्कृति के हिस्से">${ST.map(([k,l,i])=>`<button class="btn s ${k===t?'on':'q'}" role="tab" aria-selected="${k===t}" data-act="sttab" data-v="${k}">${ic(i)}${l}</button>`).join('')}</div><h2 style="margin-bottom:12px">${tab[1]}</h2>${body}`}
+function stHTML(app){const head=app?'':`<section class="band sthero"><div class="stin"><div><p class="kick">गाँव की मिट्टी, शहर की महफ़िल</p><h1 style="font-size:clamp(44px,6vw,76px);color:#fff">संस्कृति</h1><p style="font:700 clamp(20px,2.6vw,28px)/1.25 var(--fd);color:var(--ye);margin:6px 0 14px">गाँव-जवार की कहानियाँ, गीत, त्योहार और खेल</p><p class="lead">शहर में रहते हुए गाँव का रस: पूर्वांचल की लोक संस्कृति एक जगह। पढ़िए, सुनिए, और सदस्य बनकर अपनी कहानियाँ, गीत और तस्वीरें जोड़िए।</p></div><div>${stHero()}</div></div></section>`;
+ return `${head}<section class="${app?'':'band'}"><div class="wrap">${stBody(app)}</div></section>`}
+function rasoiBand(){return `<div class="card" style="margin-top:24px"><div class="sh" style="margin-bottom:6px"><div><h3>दादी-नानी की रसोई</h3><p class="mut sm">घर की पुरानी रेसिपी: फ़ोटो के साथ Feed में डालिए और #रसोई लिखिए, यहाँ दिख जाएगी।</p></div>${shareBtn('#रसोई','अपनी रेसिपी भेजें')}</div>${tagPosts('#रसोई','सदस्यों की रेसिपी')}</div>`}
 
 /* ---------- zaika photos + flash ---------- */
 const WT={f1:['Macher_jhol','Fish_curry'],f2:['Shorshe_ilish','Ilish'],f3:['Goan_fish_curry','Xitti_kodi','Fish_curry'],f4:['Amritsari_fish','Fish_pakora'],f5:['Meen_moilee','Fish_moilee','Moilee'],f6:['Chepala_pulusu','Fish_curry'],f7:['Fish_koliwada','Koliwada'],f8:['Meen_kuzhambu','Chettinad_cuisine'],f9:['Fish_curry'],f10:['Fish_tikka','Tikka_(food)'],
@@ -579,6 +628,8 @@ document.addEventListener('click',e=>{
  if(a==='close'){$('#dlg').close();return}
  if(a==='album'){openAlbum(id);return}
  if(a==='vload'){if(isAdmin())loadVisits();return}
+ if(a==='sttab'){ui.st=b.dataset.v;if(location.hash==='#sanskriti'||location.hash==='#app-sanskriti')rr();return}
+ if(a==='share'){if(!ok()){location.hash='join';return}ui.pre=b.dataset.v+' ';if(location.hash==='#app-feed')rr();else location.hash='app-feed';setTimeout(()=>{const t=document.querySelector('[data-form=post] textarea');if(t){t.focus();t.setSelectionRange(t.value.length,t.value.length)}ui.pre=''},200);return}
  if(a==='ztab'){ui.zc=b.dataset.v;ui.zr='सभी';rr();return}
  if(a==='zreg'){ui.zr=b.dataset.v;rr();return}
  if(a==='zdish'){openDish(id);return}
