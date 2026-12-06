@@ -1,6 +1,6 @@
 {
-  "updated": "2026-12-06T07:05:00+05:30",
-  "edition": "सुबह",
+  "updated": "2026-12-06T18:55:00+05:30",
+  "edition": "शाम",
   "note": "ख़बरें सार्वजनिक समाचार स्रोतों से चुनकर अपने शब्दों में लिखी गई हैं। पूरी ख़बर के लिए स्रोत का लिंक खोलें।",
   "sections": [
     {
@@ -8,46 +8,39 @@
       "title": "गोरखपुर और आसपास के गाँव-कस्बे",
       "items": [
         {
-          "place": "गोरखपुर",
-          "h": "PCS परीक्षा आज: अभ्यर्थियों के लिए स्पेशल ट्रेनें और 100 बसें",
-          "s": "परीक्षा के बाद लौटने के लिए आज शाम 7:15 बजे गोरखपुर–लखनऊ और रात 8 बजे गोरखपुर–वाराणसी सिटी अनारक्षित स्पेशल ट्रेन चलेगी। रोडवेज़ ने भी करीब 100 अतिरिक्त बसें लगाई हैं।",
+          "place": "चौरी चौरा (देवकहिया)",
+          "h": "एसिड रिसाव के बाद खाद फ़ैक्ट्री का काम बंद",
+          "s": "प्रदूषण नियंत्रण बोर्ड की जाँच में देवकहिया स्थित फ़र्टिलाइज़र प्लांट में कई कमियाँ मिलीं, इसलिए सुधार होने तक संचालन रोक दिया गया है। अवधपुर और देवीपुर के ग्रामीणों ने फ़सल नुक़सान और तकलीफ़ की शिकायत की थी; एसडीएम चौरी चौरा ने आगे कार्रवाई की बात कही है।",
           "src": "अमर उजाला",
-          "url": "https://www.amarujala.com/gorakhpur/railways-to-run-three-pairs-of-special-trains-for-the-pcs-examination-four-passenger-trains-will-remain-cancelled-gorakhpur-news-c-7-gkp1038-1539632-2026-12-06"
-        },
-        {
-          "place": "गोरखपुर–नरकटियागंज रूट",
-          "h": "12 दिसंबर तक चार पैसेंजर ट्रेनें रद्द रहेंगी",
-          "s": "कप्तानगंज–पिपराइच खंड पर रेल लाइन का काम चलने से नरकटियागंज और गोरखपुर कैंट के बीच की चार पैसेंजर ट्रेनें 12 दिसंबर तक नहीं चलेंगी। सफ़र से पहले ट्रेन की स्थिति ज़रूर देख लें।",
-          "src": "अमर उजाला",
-          "url": "https://www.amarujala.com/gorakhpur/railways-to-run-three-pairs-of-special-trains-for-the-pcs-examination-four-passenger-trains-will-remain-cancelled-gorakhpur-news-c-7-gkp1038-1539632-2026-12-06"
+          "url": "https://www.amarujala.com/gorakhpur/multiple-irregularities-found-during-inspection-of-asian-fertilizers-pollution-control-board-halts-its-operations-gorakhpur-news-c-7-1-gkp1072-1539518-2026-12-05"
         },
         {
           "place": "गोरखपुर",
-          "h": "मौसम: दिन में भी ठंड, 11 दिसंबर तक सूखा रहेगा पूर्वांचल",
-          "s": "शनिवार को अधिकतम तापमान 25.2 और न्यूनतम 11.2 डिग्री रहा। अगले दो दिन तेज़ पछुआ हवा चलेगी, सुबह हल्का से मध्यम कोहरा रह सकता है, बारिश की संभावना नहीं।",
+          "h": "16 से 20 दिसंबर तक राष्ट्रीय स्कूली कबड्डी प्रतियोगिता",
+          "s": "वीर बहादुर सिंह स्पोर्ट्स कॉलेज में देशभर के अंडर-17 छात्र-छात्राएँ खेलेंगे। कमिश्नर ने बैठक कर ठहरने, पानी, सफ़ाई, एंबुलेंस और ट्रैफ़िक की तैयारी पहले से पूरी करने को कहा।",
           "src": "अमर उजाला",
-          "url": "https://www.amarujala.com/gorakhpur/maximum-temperature-12-degrees-below-normal-strong-westerly-winds-expected-over-the-next-two-days-gorakhpur-news-c-7-gkp1038-1540272-2026-12-06"
+          "url": "https://www.amarujala.com/gorakhpur/commissioner-reviewed-preparations-for-the-national-kabaddi-tournament-and-issued-instructions-gorakhpur-news-c-7-gkp1038-1539701-2026-12-06"
         },
         {
-          "place": "गोरखपुर",
-          "h": "कॉलेज शिविर में 492 छात्रों ने मतदाता बनने का फ़ॉर्म भरा",
-          "s": "एमजी पीजी कॉलेज के विशेष शिविर में युवाओं ने फ़ॉर्म-6 भरा। जो 1 जनवरी 2027 तक 18 साल के हो जाएँगे, वे 16 दिसंबर तक बीएलओ, चुनाव आयोग के पोर्टल या ऐप से नाम जुड़वा सकते हैं।",
+          "place": "गोरखपुर (दिव्यनगर)",
+          "h": "दिव्यनगर बिजली उपकेंद्र तैयार, 8 हज़ार घरों को फ़ायदा",
+          "s": "करीब 12 करोड़ रुपये से बना उपकेंद्र खोराबार और मोहद्दीपुर उपकेंद्रों का बोझ घटाएगा। तकनीकी जाँच पूरी होते ही यहाँ से बिजली मिलने लगेगी, जिससे कम वोल्टेज और ट्रिपिंग की दिक़्क़त घटेगी।",
           "src": "अमर उजाला",
-          "url": "https://www.amarujala.com/gorakhpur/492-students-filled-out-forms-to-become-voters-gorakhpur-news-c-7-gkp1038-1539550-2026-12-06"
+          "url": "https://www.amarujala.com/gorakhpur/divyanagar-power-substation-ready-8000-households-to-get-improved-electricity-supply-2026-12-05"
         },
         {
-          "place": "गोरखपुर विश्वविद्यालय",
-          "h": "नाथ पंथ की भूमिका पर अंतरराष्ट्रीय संगोष्ठी शुरू",
-          "s": "गुरु गोरखनाथ शोधपीठ में शुरू हुई संगोष्ठी में भारत और नेपाल के विद्वान सामाजिक-सांस्कृतिक इतिहास में नाथ पंथ के योगदान पर चर्चा कर रहे हैं। मौके पर तीन पुस्तकों का विमोचन भी हुआ।",
+          "place": "देवरिया / गौरी बाज़ार",
+          "h": "13 अस्पतालों के मेडिकल स्टोर को नोटिस: दवा के दाम वेबसाइट पर बताने होंगे",
+          "s": "औषधि विभाग ने गौरी बाज़ार समेत ज़िले के 13 अस्पतालों के मेडिकल स्टोर को नोटिस दिया है। उन्हें दवाओं का स्टॉक, ख़रीद और बिक्री का दाम वेबसाइट पर डालना होगा और दुकान में उसका QR कोड लगाना होगा।",
           "src": "अमर उजाला",
-          "url": "https://www.amarujala.com/gorakhpur/international-seminar-inaugurated-at-gorakhpur-university-gorakhpur-news-c-7-gkp1038-1539921-2026-12-06"
+          "url": "https://www.amarujala.com/uttar-pradesh/deoria/notices-issued-to-medical-stores-at-13-hospitals-2026-12-05"
         },
         {
-          "place": "देवरिया (पथरदेवा)",
-          "h": "पथरदेवा के छात्र को यूपी अंडर-19 फ़ुटबॉल टीम की कप्तानी",
-          "s": "महाराणा प्रताप इंटर कॉलेज के खिलाड़ी को बलिया में प्रशिक्षण शिविर के बाद प्रदेश टीम का कप्तान चुना गया। टीम 12 से 20 दिसंबर तक अंडमान-निकोबार में राष्ट्रीय स्कूली प्रतियोगिता खेलेगी।",
+          "place": "गोरखपुर मंडल",
+          "h": "अयोध्या में सब-जूनियर बालिका हॉकी: मंडल टीम में गोरखपुर की 8 खिलाड़ी",
+          "s": "6 से 11 दिसंबर तक चलने वाली प्रदेश स्तरीय प्रतियोगिता के लिए 16 सदस्यीय मंडल टीम रवाना हुई। इसमें महराजगंज और देवरिया की भी चार-चार खिलाड़ी हैं।",
           "src": "अमर उजाला",
-          "url": "https://www.amarujala.com/uttar-pradesh/deoria/ram-singh-has-been-given-charge-of-the-up-under-19-football-team-deoria-news-c-208-1-deo1036-198193-2026-12-06"
+          "url": "https://www.amarujala.com/gorakhpur/eight-players-from-gorakhpur-to-showcase-their-skills-in-the-sub-junior-girls-hockey-tournament-gorakhpur-news-c-7-1-gkp1057-1540175-2026-12-06"
         }
       ]
     },
@@ -57,38 +50,31 @@
       "items": [
         {
           "place": "उत्तर प्रदेश",
-          "h": "आज 75 ज़िलों में PCS प्रारंभिक परीक्षा, करीब 8.79 लाख अभ्यर्थी",
-          "s": "1,978 केंद्रों पर परीक्षा होगी और AI आधारित कैमरों से निगरानी की जाएगी। प्रमुख स्टेशनों पर रेलवे ने भी अतिरिक्त इंतज़ाम किए हैं।",
-          "src": "टाइम्स नाउ हिंदी",
-          "url": "https://www.timesnowhindi.com/india/aaj-ki-taza-khabar-05-december-2026-hindi-news-latest-breaking-news-or-mukhya-samachar-us-f16-crash-dmk-mla-arrest-nitin-nabin-up-visit-tunisia-coast-boat-sinks-23-african-migrants-dead-liveblog-156615212"
+          "h": "PCS प्रारंभिक परीक्षा दो पालियों में संपन्न",
+          "s": "करीब 8.79 लाख अभ्यर्थियों के लिए 75 ज़िलों में 1,978 केंद्र बनाए गए थे। हाईकोर्ट ने परीक्षा पर रोक से इनकार करते हुए कहा था कि आरक्षण से जुड़ा विवाद परिणाम के समय देखा जाएगा।",
+          "src": "आज तक",
+          "url": "https://www.aajtak.in/education/news/story/up-pcs-preliminary-exam-2026-reservation-controversy-prayagraj-protest-ngix-dskc-2715314-2026-12-06"
+        },
+        {
+          "place": "उत्तर प्रदेश",
+          "h": "मौसम: सुबह घना कोहरा, बारिश के आसार नहीं",
+          "s": "मौसम विभाग के अनुसार सोमवार सुबह पूर्वी और पश्चिमी यूपी में घना कोहरा छा सकता है, पर मौसम सूखा रहेगा। 10 दिसंबर की रात से नया पश्चिमी विक्षोभ असर दिखा सकता है।",
+          "src": "यूपी तक",
+          "url": "https://www.uptak.in/apna-up/story/up-weather-what-will-the-weather-be-like-in-up-tomorrow-december-7-check-out-the-latest-update-from-the-imd-3566534-2026-12-06"
         },
         {
           "place": "लखनऊ",
-          "h": "यूपी विधानसभा का शीतकालीन सत्र 11 दिसंबर से",
-          "s": "सत्र में महिला आरक्षण से जुड़े संविधान संशोधन के अनुमोदन और 50 हज़ार करोड़ रुपये से अधिक के अनुपूरक बजट पर विचार हो सकता है।",
-          "src": "नवभारत लाइव",
-          "url": "https://navbharatlive.com/latest-news/top-10-news-uttar-pradesh-today-05-december-2026-you-should-not-miss-read-npp09"
+          "h": "बसपा ने 2027 चुनाव अकेले लड़ने का ऐलान किया",
+          "s": "महापरिनिर्वाण दिवस पर लखनऊ की रैली में मायावती ने कहा कि पार्टी बिना गठबंधन चुनाव लड़ेगी। उन्होंने बैलेट पेपर से चुनाव और प्रदेश को चार हिस्सों में बाँटने की पुरानी माँग भी दोहराई।",
+          "src": "टीएनपी न्यूज़",
+          "url": "https://tnpnews.in/state/mayawati-sounded-battle-cry-electoral-arena-announcing-bsp-contest-elections-alone-32347"
         },
         {
-          "place": "बस्ती मंडल",
-          "h": "बस्ती, संत कबीर नगर और सिद्धार्थनगर में 50 हज़ार से ज़्यादा छात्रों को टैबलेट",
-          "s": "स्वामी विवेकानंद युवा सशक्तिकरण योजना के तहत मुख्यमंत्री ने छात्रों और प्रशिक्षुओं को टैबलेट बाँटे।",
-          "src": "नवभारत लाइव",
-          "url": "https://navbharatlive.com/latest-news/top-10-news-uttar-pradesh-today-05-december-2026-you-should-not-miss-read-npp09"
-        },
-        {
-          "place": "दिल्ली",
-          "h": "संसद का शीतकालीन सत्र 21 से 30 दिसंबर तक",
-          "s": "राष्ट्रपति ने सत्र बुलाने की मंज़ूरी दे दी है।",
-          "src": "टाइम्स नाउ हिंदी",
-          "url": "https://www.timesnowhindi.com/india/aaj-ki-taza-khabar-05-december-2026-hindi-news-latest-breaking-news-or-mukhya-samachar-us-f16-crash-dmk-mla-arrest-nitin-nabin-up-visit-tunisia-coast-boat-sinks-23-african-migrants-dead-liveblog-156615212"
-        },
-        {
-          "place": "ओडिशा",
-          "h": "बालासोर में ज़हरीली शराब से मरने वालों की संख्या 37 पहुँची",
-          "s": "अस्पताल में भर्ती कुछ और लोगों की शनिवार को मौत हो गई। कच्ची या अवैध शराब से दूर रहना ही सुरक्षित है।",
-          "src": "टाइम्स नाउ हिंदी",
-          "url": "https://www.timesnowhindi.com/india/aaj-ki-taza-khabar-05-december-2026-hindi-news-latest-breaking-news-or-mukhya-samachar-us-f16-crash-dmk-mla-arrest-nitin-nabin-up-visit-tunisia-coast-boat-sinks-23-african-migrants-dead-liveblog-156615212"
+          "place": "देश",
+          "h": "डॉ. आंबेडकर को महापरिनिर्वाण दिवस पर श्रद्धांजलि",
+          "s": "बाबासाहेब की पुण्यतिथि पर देशभर में कार्यक्रम हुए। प्रधानमंत्री ने कहा कि सामाजिक न्याय, बराबरी और सम्मान के उनके विचार विकसित भारत की राह दिखाएँगे।",
+          "src": "डेली एक्सेलसियर",
+          "url": "https://www.dailyexcelsior.com/pm-modi-pays-homage-to-ambedkar-on-mahaparinirvan-diwas-says-ideals-will-guide-viksit-bharat/"
         }
       ]
     },
@@ -97,32 +83,25 @@
       "title": "दुनिया",
       "items": [
         {
-          "place": "होर्मुज़ जलडमरूमध्य",
-          "h": "अमेरिकी F-16 लड़ाकू विमान दुर्घटनाग्रस्त, पायलट सुरक्षित",
-          "s": "राष्ट्रपति ट्रंप के अनुसार पायलट को बचा लिया गया है। विमान हमले से गिरा या तकनीकी ख़राबी से, यह अभी साफ़ नहीं है।",
-          "src": "द टाइम्स ऑफ़ इज़राइल",
-          "url": "https://www.timesofisrael.com/liveblog-december-05-2026/"
+          "place": "क़तर",
+          "h": "दोहा फ़ोरम शुरू: ईरान युद्ध रोकने की कोशिशें जारी",
+          "s": "क़तर के प्रधानमंत्री ने कहा कि मध्यस्थ युद्ध ख़त्म कराने के लिए हर कोशिश कर रहे हैं, पर समझौता अभी नहीं हुआ। संयुक्त राष्ट्र महासचिव ने होर्मुज़ में जहाज़ों की आवाजाही और परमाणु मुद्दे को अहम बताया।",
+          "src": "Factioz",
+          "url": "https://factioz.com/news/qatar-says-mediators-trying-everything-on-iran-war-as-doha-forum-opens-guterres-cites-hormuz-and-nuclear-issues"
         },
         {
-          "place": "सऊदी अरब",
-          "h": "रियाद की ओर दागी गई हूती मिसाइल रोकी गई",
-          "s": "सऊदी नेतृत्व वाले गठबंधन ने मिसाइल नष्ट करने का दावा किया; रियाद में थोड़ी देर अलर्ट के बाद सब सामान्य घोषित हुआ।",
-          "src": "द टाइम्स ऑफ़ इज़राइल",
-          "url": "https://www.timesofisrael.com/liveblog-december-05-2026/"
+          "place": "ग़ाज़ा",
+          "h": "इसराइल का दावा: हमास की सैन्य शाखा का प्रमुख मारा गया",
+          "s": "इसराइल ने कहा कि ग़ाज़ा शहर में एक इमारत पर हमले में हमास की सशस्त्र शाखा का प्रमुख मारा गया। अस्पताल सूत्रों के मुताबिक़ हमले में कम से कम चार लोगों की जान गई।",
+          "src": "अल जज़ीरा",
+          "url": "https://www.aljazeera.com/news/2026/12/6/israel-says-it-killed-hamas-commander-nafez-sabih-in-gaza-attack"
         },
         {
           "place": "यूक्रेन",
-          "h": "कीव पर रूसी मिसाइल हमला, दो की मौत",
-          "s": "रात में हुए बैलिस्टिक मिसाइल हमले में कम से कम 17 लोग घायल भी हुए।",
-          "src": "टाइम्स नाउ हिंदी",
-          "url": "https://www.timesnowhindi.com/india/aaj-ki-taza-khabar-05-december-2026-hindi-news-latest-breaking-news-or-mukhya-samachar-us-f16-crash-dmk-mla-arrest-nitin-nabin-up-visit-tunisia-coast-boat-sinks-23-african-migrants-dead-liveblog-156615212"
-        },
-        {
-          "place": "ट्यूनीशिया",
-          "h": "प्रवासियों से भरी नाव डूबी, कम से कम 23 की मौत",
-          "s": "अफ़्रीकी प्रवासियों को ले जा रही नाव ट्यूनीशिया के तट के पास डूब गई।",
-          "src": "टाइम्स नाउ हिंदी",
-          "url": "https://www.timesnowhindi.com/india/aaj-ki-taza-khabar-05-december-2026-hindi-news-latest-breaking-news-or-mukhya-samachar-us-f16-crash-dmk-mla-arrest-nitin-nabin-up-visit-tunisia-coast-boat-sinks-23-african-migrants-dead-liveblog-156615212"
+          "h": "ज़ापोरिज़्ज़िया पर रूसी हमले, 5 की मौत, 40 घायल",
+          "s": "यूक्रेन की आपात सेवा के अनुसार ज़ापोरिज़्ज़िया शहर और आसपास हुए हमलों में घायलों में छह बच्चे भी हैं। एक दो-मंज़िला रिहायशी इमारत आंशिक रूप से ढह गई।",
+          "src": "Ukrinform",
+          "url": "https://ukrinform.net/rubric-ato/4192216-five-killed-40-injured-in-russian-attacks-on-zaporizhzhia-over-past-day.html"
         }
       ]
     }
