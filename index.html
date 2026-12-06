@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nayi Panchayat</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Nayi Panchayat: Palm Paradise ka digital adda. अपनी पंचायत, अपनी मस्ती!">
+<meta name="description" content="नई पंचायत: गाँव की मिट्टी, शहर की महफ़िल। लोकगीत, लोक-व्यंजन, तीज-त्योहार और चौपाल की गपशप, शहर की सोसाइटी के बीच। सबके लिए खुला।">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Mukta:wght@400;500;600;700&display=swap">
 <style>
@@ -312,7 +312,7 @@ const PNAV=[['home','Home'],['khabar','ताज़ा ख़बर'],['about','
 const pubEvents=()=>S.events.filter(e=>e.pub&&pd(e.date)>=addDays(-1)).sort((a,b)=>a.date.localeCompare(b.date));
 const nextAdda=()=>S.adda.filter(a=>pd(a.date)>=addDays(-1)).sort((a,b)=>a.date.localeCompare(b.date))[0];
 const futureOut=()=>S.outings.filter(o=>!o.done).sort((a,b)=>a.date.localeCompare(b.date));
-const foot=()=>`<footer><div class="wrap"><div><b style="font-family:var(--fd);font-size:20px;color:#fff">Nayi Panchayat</b><p>अपनी पंचायत, अपनी मस्ती! · nayipanchayat.fun</p></div><p>A private club for Palm Paradise residents and invited friends.<br>Album covers are illustrations until members upload their own photos.</p></div></footer>`;
+const foot=()=>`<footer><div class="wrap"><div><b style="font-family:var(--fd);font-size:20px;color:#fff">Nayi Panchayat</b><p>अपनी पंचायत, अपनी मस्ती! · nayipanchayat.fun</p></div><p>सबके लिए खुला: गाँव की संस्कृति, शहर का साथ।<br>हम सिर्फ़ यह गिनते हैं कि साइट कब और कितनी बार खोली गई; नाम सिर्फ़ लॉग-इन सदस्यों का जुड़ता है।</p></div></footer>`;
 const PUB={
 home(){const a=nextAdda(),ap=approved(),ph=S.albums.filter(x=>x.pub).reduce((s,x)=>s+x.up.length,0),ev=pubEvents();
  const live=[...ev.slice(0,2).map(e=>({i:'party-popper',c:'',t:e.title,d:`${e.type} · ${fmt(e.date)}, ${e.time}`})),
@@ -320,8 +320,8 @@ home(){const a=nextAdda(),ap=approved(),ph=S.albums.filter(x=>x.pub).reduce((s,x
   ...futureOut().slice(0,1).map(o=>({i:'map',c:'y',t:o.title+' is filling up',d:o.going.length+' going · '+fmt(o.date)})),
   ...S.albums.filter(x=>x.pub).slice(0,1).map(x=>({i:'images',c:'p',t:'Album: '+x.title,d:x.up.length+' photos'})),
   {i:'users',c:'y',t:ap.length+' members and counting',d:'Residents, families and invited friends'}];
- return `${ticker(1)}<section class="hero band"><div class="hin"><div><p class="kick">Palm Paradise ka digital adda</p><h1>NAYI PANCHAYAT</h1><p class="tag">जहाँ मिलते हैं यार, बनती हैं यादें!</p>
- <p class="lead">A small community. Big connections. Unlimited fun. Sunday addas, weekend trips, birthday surprises and the group's best jokes, all in one place for residents and their invited friends.</p>
+ return `${ticker(1)}<section class="hero band"><div class="hin"><div><p class="kick">गाँव की मिट्टी, शहर की महफ़िल</p><h1>NAYI PANCHAYAT</h1><p class="tag">जहाँ मिलते हैं यार, बनती हैं यादें!</p>
+ <p class="lead">नई पंचायत गाँव और शहर को जोड़ने की एक कोशिश है: लोकगीत, लोक-व्यंजन, तीज-त्योहार और चौपाल की गपशप, शहर की सोसाइटी के बीच। Sunday adda, outings, ज़ायका और ताज़ा ख़बर, सब सबके लिए खुला। जुड़कर हिस्सा लेने के लिए सदस्य बनिए।</p>
  <div class="row"><a class="btn" href="#community">${ic('compass')}Explore Community</a><a class="btn alt" href="#join">${ic('user-plus')}Become a Member</a></div></div>
  <div class="hpic">${heroSVG()}</div></div></section>
  <section class="band" style="padding-block:28px 0"><div class="stats">
@@ -344,9 +344,9 @@ khabar(){if(!NEWS)return `<section class="band"><div class="wrap"><h2>आज क
  return `<section class="band"><div class="wrap" style="max-width:860px"><p class="kick">दिन में दो बार: सुबह और शाम</p><h2>आज की ताज़ा ख़बर</h2><p class="mut" style="margin-top:8px">${esc(NEWS.edition)} अंक · अपडेट ${esc(nwhen())}</p>
  ${NEWS.sections.map(s=>`<h3 style="margin-top:32px">${esc(s.title)}</h3><div class="col" style="margin-top:14px">${s.items.map(i=>`<article class="card nw"><span class="chip ${tag[s.id]||''}">${esc(i.place)}</span><h4 style="margin-top:8px">${esc(i.h)}</h4><p class="mut" style="margin-top:4px">${esc(i.s)}</p>${ok(i.url)?`<a class="sm" href="${esc(i.url)}" target="_blank" rel="noopener">पूरी ख़बर: ${esc(i.src)} ↗</a>`:`<p class="sm mut">स्रोत: ${esc(i.src)}</p>`}</article>`).join('')||'<p class="mut">इस हिस्से में अभी कोई ख़बर नहीं।</p>'}</div>`).join('')}
  <p class="note" style="margin-top:28px">${esc(NEWS.note||'')} अपने गाँव की कोई ख़बर (देवरिया, गौरी बाज़ार, चौरी चौरा, ब्रह्मपुर, बांसगांव, तारामंडल, नौका विहार या कहीं और की) हो तो <a href="#contact">हमें भेजें</a>।</p></div></section>${foot()}`},
-about(){return `<section class="band hero"><div class="wrap"><p class="kick">About us</p><h1 style="font-size:clamp(38px,5vw,60px)">Not a society portal. A Sunday habit.</h1><p class="lead" style="margin-top:14px">Nayi Panchayat began as a handful of Palm Paradise neighbours meeting on the lawn with chai. It grew into birthday surprises, potlucks, road trips and a lot of friendly arguments about where to go next. This site is where that habit lives online.</p></div></section>
- <section class="band"><div class="wrap grid">${[['coffee','Sunday Adda','Every Sunday evening: chai, carrom, gossip and the occasional quiz.'],['map','Outings & trips','Sunset rides, picnics and the odd overnight trip, planned by the group.'],['cake','Celebrations','Birthdays, festivals and dinner parties. Nobody\'s birthday goes unnoticed.'],['vote','Panchayat polls','Big decisions, like samosa or momos, settled democratically.'],['heart-handshake','Friends welcome','Families and invited friends from outside the society are part of it too.'],['shield-check','Private by design','Member details, chats and private photos are never shown publicly.']].map(([i,t,d])=>`<div class="card act"><span class="ico">${ic(i)}</span><div><h4>${t}</h4><p class="mut">${d}</p></div></div>`).join('')}</div></section>
- <section class="band" style="padding-top:0"><div class="wrap card"><h3>What we are not</h3><p style="margin-top:8px">No maintenance bills, no complaint registers, no notices about parking. Those belong elsewhere. Here it is plans, photos and fun.</p></div></section>${foot()}`},
+about(){return `<section class="band hero"><div class="wrap"><p class="kick">हमारे बारे में</p><h1 style="font-size:clamp(38px,5vw,60px)">गाँव की मिट्टी, शहर की महफ़िल</h1><p class="lead" style="margin-top:14px">नई पंचायत की शुरुआत Palm Paradise के कुछ पड़ोसियों की चाय वाली Sunday adda से हुई। अब इसका मक़सद बड़ा है: पूर्वांचल के गाँवों की लोक संस्कृति, यानी लोकगीत, खान-पान, तीज-त्योहार, खेल और बोली, शहर की सोसाइटी तक लाना, ताकि शहर में रहने वाले भी गाँव का रस लें और गाँव से आए लोग शहर में अपनापन पाएँ। गाँव और शहर मिलकर एक नई, हाइब्रिड संस्कृति बनाएँ, यही नई पंचायत है।</p><div class="row" style="margin-top:20px"><a class="btn" href="#join">${ic('user-plus')}सदस्य बनें</a><a class="btn gh" href="#zaika">${ic('chef-hat')}ज़ायका देखें</a></div></div></section>
+ <section class="band"><div class="wrap grid">${[['music','लोकगीत और संगीत','बिरहा, कजरी, चैता, फगुआ और भोजपुरी मस्ती, साइट की धुनों से लेकर adda की महफ़िल तक।'],['chef-hat','ज़ायका','गाँव और देश के व्यंजन, घर की रेसिपी और गोरखपुर के ठिकाने।'],['coffee','चौपाल: Sunday Adda','हर रविवार चाय, गपशप, क़िस्से और अगली योजना।'],['sparkles','तीज-त्योहार','होली, छठ, खिचड़ी मेला और दीवाली, गाँव वाले अंदाज़ में, शहर के साथ।'],['newspaper','गाँव-शहर की ख़बर','गोरखपुर, देवरिया, चौरी चौरा से लेकर देश-दुनिया तक, सुबह और शाम।'],['map','सैर-सपाटा','गाँव, ताल, मेले और खेत, शहर से एक दिन की यात्राएँ।'],['users','सबके लिए खुला','कोई भी साइट देख सकता है। सदस्य बनकर पोस्ट, वोट, RSVP और चैट कर सकते हैं।'],['shield-check','प्राइवेसी का ध्यान','सदस्यों की जानकारी, चैट और निजी एल्बम बाहर नहीं दिखते।']].map(([i,t,d])=>`<div class="card act"><span class="ico">${ic(i)}</span><div><h4>${t}</h4><p class="mut">${d}</p></div></div>`).join('')}</div></section>
+ <section class="band" style="padding-top:0"><div class="wrap card"><h3>पंचायत कैसे चलती है</h3><p style="margin-top:8px">शुरुआत में सब कुछ सबके लिए खुला है। सदस्य बनने के लिए Join फ़ॉर्म भरिए; एडमिन मंज़ूरी देते हैं। आगे चलकर कुछ ख़ास एडमिन बनाए जाएँगे, जो नए लोगों को जोड़ेंगे और गतिविधियाँ सँभालेंगे।</p></div></section>${foot()}`},
 community(){return `<section class="band"><div class="wrap"><h2>How the community works</h2><p class="mut" style="margin-top:8px;max-width:60ch">An approval-based club: anyone can browse these public pages, and members get the full dashboard once an admin approves them.</p>
  <div class="grid" style="margin-top:24px">${[['crown','Super Admin','Full website and member management, roles and settings.'],['shield','Community Admin','Approves members, manages events, posts and announcements.'],['user','Member','Posts, RSVPs, votes, chats and shares memories.'],['eye','Guest','Sees public pages and can request membership.']].map(([i,t,d],k)=>`<div class="card"><span class="ico ${['','p','y',''][k]}">${ic(i)}</span><h4 style="margin-top:12px">${t}</h4><p class="mut">${d}</p></div>`).join('')}</div></div></section>
  <section class="band" style="background:var(--soft2)"><div class="wrap two"><div><h2>Our weekly rhythm</h2><ul class="lst" style="margin-top:18px">${[['Sunday','Adda on the lawn or terrace, 5:30 PM in winter'],['Midweek','Polls decide the venue, the food and the next trip'],['Weekends','Outings, potlucks and birthday plans'],['Always','Photos, jokes and memories in the feed']].map(([a,b])=>`<li><span class="chip o" style="min-width:86px;justify-content:center">${a}</span><span>${b}</span></li>`).join('')}</ul></div>
@@ -435,7 +435,7 @@ profile(){const m=me();return `<div class="two" style="align-items:start"><form 
  ${[['Login, join requests, approval','Live'],['Feed, photos, reactions, comments','Live'],['Sunday Adda, outings, events, polls','Live'],['Gallery uploads','Live'],['Chat','Live, updates automatically'],['Video upload','Not yet'],['Email notifications and password reset email','Not yet']].map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div></div></div>`},
 zaika(){return zaikaHTML(true)},
 admin(){if(!isAdmin())return '<p>Admins only.</p>';const pend=S.members.filter(m=>m.status==='pending'),sup=me().role==='super';
- return `<div class="col"><div class="card"><h3>Join requests <span class="chip o">${pend.length}</span></h3>${pend.length?pend.map(m=>`<div class="act" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">${av(m)}<div style="flex:1"><b>${esc(m.name)}</b> <span class="chip">${esc(m.rel)}</span><p class="mut sm">${esc(m.email||'')}${m.ref?' · referred by '+esc(m.ref):''} · ${ago(m.joined)}</p><p style="margin-top:4px">${esc(m.bio)}</p><div class="row" style="margin-top:10px"><button class="btn s" data-act="approve" data-id="${m.id}">${ic('check')}Approve</button><button class="btn q s" data-act="reject" data-id="${m.id}">${ic('x')}Decline</button></div></div></div>`).join(''):'<p class="mut" style="margin-top:8px">No pending requests. All caught up!</p>'}</div>
+ return `<div class="col">${visitCard()}<div class="card"><h3>Join requests <span class="chip o">${pend.length}</span></h3>${pend.length?pend.map(m=>`<div class="act" style="margin-top:16px;padding-top:16px;border-top:1px solid var(--line)">${av(m)}<div style="flex:1"><b>${esc(m.name)}</b> <span class="chip">${esc(m.rel)}</span><p class="mut sm">${esc(m.email||'')}${m.ref?' · referred by '+esc(m.ref):''} · ${ago(m.joined)}</p><p style="margin-top:4px">${esc(m.bio)}</p><div class="row" style="margin-top:10px"><button class="btn s" data-act="approve" data-id="${m.id}">${ic('check')}Approve</button><button class="btn q s" data-act="reject" data-id="${m.id}">${ic('x')}Decline</button></div></div></div>`).join(''):'<p class="mut" style="margin-top:8px">No pending requests. All caught up!</p>'}</div>
  <div class="card"><h3>Members & roles</h3><p class="mut sm">${sup?'As Super Admin you can change roles.':'Only the Super Admin can change roles.'}</p><div class="scroll"><table class="stack" style="margin-top:10px"><thead><tr><th>Member</th><th>Connection</th><th>Role</th></tr></thead><tbody>${approved().map(m=>`<tr><td>${esc(m.name)}</td><td>${esc(m.rel)}</td><td>${sup&&m.id!==me().id?`<select data-act="role" data-id="${m.id}" aria-label="Role for ${esc(m.name)}" style="min-height:38px;padding:6px 10px">${Object.entries(ROLE).map(([k,v])=>`<option value="${k}" ${m.role===k?'selected':''}>${v}</option>`).join('')}</select>`:ROLE[m.role]}</td></tr>`).join('')}</tbody></table></div></div>
  <div class="card"><h3>Contact messages</h3>${S.contact.length?S.contact.map(c=>`<div style="margin-top:12px;padding-top:12px;border-top:1px solid var(--line)"><b>${esc(c.name)}</b> <span class="mut sm">${esc(c.email)} · ${ago(c.ts)}</span><p>${esc(c.msg)}</p></div>`).join(''):'<p class="mut" style="margin-top:8px">No messages from the contact page yet.</p>'}</div></div>`}};
 const dmKey=(a,b)=>'dm-'+[a,b].sort().join('-');
@@ -515,6 +515,38 @@ function zFlash(d){d=d||zFlashPick();if(!d||!S.zaikaPub&&!ok())return;window.__z
  el.classList.remove('in');void el.offsetWidth;el.classList.add('in');zFlashPos();window.lucide&&lucide.createIcons()}
 addEventListener('hashchange',zFlashPos);addEventListener('resize',zFlashPos);
 
+/* ---------- visit tracking ---------- */
+const VID=(()=>{try{let v=localStorage.getItem('np-vid');if(!v){v=Math.random().toString(36).slice(2,12);localStorage.setItem('np-vid',v)}return v}catch(e){return 'x'}})();
+let lastTrack='',lastTrackT=0;
+function npTrack(){const p=(location.hash.slice(1)||'home').replace(/[^a-z0-9\-]/gi,'').slice(0,30),now=Date.now();if(p===lastTrack&&now-lastTrackT<60000)return;lastTrack=p;lastTrackT=now;
+ const body=JSON.stringify({v:VID,p,r:document.referrer||'',m:S.session||''});
+ try{if(navigator.sendBeacon&&navigator.sendBeacon('visit.php',new Blob([body],{type:'text/plain'})))return}catch(e){}
+ fetch('visit.php',{method:'POST',body,keepalive:true}).catch(()=>{})}
+addEventListener('hashchange',()=>setTimeout(npTrack,50));
+const PG={home:'Home',khabar:'ताज़ा ख़बर',about:'About',community:'Community',events:'Events',gallery:'Gallery',zaika:'ज़ायका',join:'Join',contact:'Contact',login:'Login'};
+const pgName=p=>PG[p]||(p.startsWith('app-')?'डैशबोर्ड: '+p.slice(4):p);
+const tfmt=t=>new Date(t*1000).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'});
+let VREP=null;
+function visitCard(){return isAdmin()?`<div class="card"><div class="sh" style="margin-bottom:10px"><h3>विज़िटर रिपोर्ट</h3><button class="btn s" data-act="vload">${ic('refresh-cw')}${VREP?'ताज़ा करें':'रिपोर्ट देखें'}</button></div><div id="vrep">${VREP?vrepHTML(VREP):'<p class="mut sm">कौन, कब और कितनी बार साइट पर आया। गिनती आज से शुरू हुई है।</p>'}</div></div>`:''}
+function vrepHTML(R){const rows=(R.rows||[]).filter(r=>r&&r.t),now=R.now||Date.now()/1000,day=86400;
+ const st=new Date();st.setHours(0,0,0,0);const today=st.getTime()/1000;
+ const inT=rows.filter(r=>r.t>=today),in7=rows.filter(r=>r.t>=now-7*day),uniq=a=>new Set(a.map(r=>r.v||r.i)).size;
+ const mem={};for(const r of rows)if(r.m){const x=mem[r.m]=mem[r.m]||{n:0,last:0};x.n++;x.last=Math.max(x.last,r.t)}
+ const ml=Object.entries(mem).sort((a,b)=>b[1].last-a[1].last);
+ const refs={};for(const r of in7)if(r.r&&!/nayipanchayat/.test(r.r))refs[r.r]=(refs[r.r]||0)+1;
+ const pages={};for(const r of in7)pages[r.p]=(pages[r.p]||0)+1;
+ const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]).slice(0,6);
+ const who=r=>r.m?esc(M(r.m).name):'मेहमान #'+esc(String(r.v||r.i).slice(0,4));
+ return `<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin:0 0 14px">
+ <div class="stat"><b>${inT.length}</b>आज के पेज-व्यू</div><div class="stat"><b>${uniq(inT)}</b>आज आए लोग</div><div class="stat"><b>${uniq(in7)}</b>7 दिन में लोग</div><div class="stat"><b>${uniq(rows)}</b>अब तक कुल लोग</div></div>
+ <div class="two"><div><h4>कौन से सदस्य आए</h4>${ml.length?`<ul class="lst" style="margin-top:8px">${ml.slice(0,15).map(([id,x])=>`<li>${av(M(id),'xs')}<div><b class="sm">${esc(M(id).name)}</b><p class="mut sm">आख़िरी बार ${tfmt(x.last)} · ${x.n} बार</p></div></li>`).join('')}</ul>`:'<p class="mut sm" style="margin-top:6px">अभी तक कोई लॉग-इन सदस्य नहीं आया।</p>'}</div>
+ <div><h4>सबसे ज़्यादा देखे गए पेज (7 दिन)</h4><ul style="margin:8px 0 0;padding-left:18px">${top(pages).map(([p,n])=>`<li>${esc(pgName(p))}: ${n}</li>`).join('')||'<li class="mut">अभी कुछ नहीं</li>'}</ul>${top(refs).length?`<h4 style="margin-top:12px">कहाँ से आए</h4><ul style="margin:8px 0 0;padding-left:18px">${top(refs).map(([p,n])=>`<li>${esc(p)}: ${n}</li>`).join('')}</ul>`:''}</div></div>
+ <h4 style="margin-top:16px">हाल के विज़िट</h4><div class="scroll"><table class="stack" style="margin-top:8px"><thead><tr><th>समय</th><th>कौन</th><th>पेज</th><th>डिवाइस</th></tr></thead><tbody>${rows.slice(-60).reverse().map(r=>`<tr><td>${tfmt(r.t)}</td><td>${who(r)}</td><td>${esc(pgName(r.p||''))}</td><td>${esc(r.d||'')}</td></tr>`).join('')||'<tr><td colspan="4" class="mut">अभी कोई विज़िट दर्ज नहीं हुआ।</td></tr>'}</tbody></table></div>
+ <p class="note">मेहमानों के नाम पता नहीं चलते; हर ब्राउज़र को एक गुमनाम नंबर मिलता है। नाम सिर्फ़ लॉग-इन सदस्यों के दिखते हैं।</p>`}
+async function loadVisits(){const el=$('#vrep');if(el)el.innerHTML='<p class="mut sm">लोड हो रहा है…</p>';
+ try{const r=await fetch('visit.php',{headers:{'X-Np-Token':pb.authStore.token},cache:'no-store'});if(!r.ok)throw new Error(r.status===403?'सिर्फ़ एडमिन देख सकते हैं।':'रिपोर्ट नहीं खुली ('+r.status+')');VREP=await r.json();const e2=$('#vrep');if(e2)e2.innerHTML=vrepHTML(VREP);const b=document.querySelector('[data-act=vload]');if(b)b.lastChild.textContent='ताज़ा करें'}
+ catch(e){const e2=$('#vrep');if(e2)e2.innerHTML=`<p class="mut sm">${esc(e.message||'रिपोर्ट नहीं खुली')}</p>`}}
+
 /* ---------- routing ---------- */
 let lastRoute='';
 function route(){const h=location.hash.slice(1)||'home',v=$('#view'),same=h===lastRoute,y=scrollY;lastRoute=h;$('#pnav').classList.remove('open');
@@ -546,6 +578,7 @@ document.addEventListener('click',e=>{
  const b=e.target.closest('[data-act]');if(!b)return;const{act:a,id}=b.dataset,m=me();
  if(a==='close'){$('#dlg').close();return}
  if(a==='album'){openAlbum(id);return}
+ if(a==='vload'){if(isAdmin())loadVisits();return}
  if(a==='ztab'){ui.zc=b.dataset.v;ui.zr='सभी';rr();return}
  if(a==='zreg'){ui.zr=b.dataset.v;rr();return}
  if(a==='zdish'){openDish(id);return}
@@ -619,7 +652,7 @@ function ticker(wrap){const L=newsAll();if(!L.length)return'';const row=(h)=>L.m
  return wrap?`<div class="wrap" style="padding-top:14px">${t}</div>`:t}
 const loadNews=()=>fetch('news.json?v='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{if(!j)return;NEWS=j;const h=location.hash.slice(1)||'home';if(['home','khabar','app-home'].includes(h))rr()}).catch(()=>{});
 loadNews();setInterval(loadNews,30*60*1000);
-load().then(()=>{route();live()}).catch(()=>route()).finally(()=>setTimeout(()=>zFlash(),2500));
+load().then(()=>{route();live()}).catch(()=>route()).finally(()=>{npTrack();setTimeout(()=>zFlash(),2500)});
 }
 </script>
 
